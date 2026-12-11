@@ -1,15 +1,8 @@
-const CACHE = "listing-advisor-shell-v2";
-const SHELL = [
-  "./",
-  "./manifest.webmanifest",
-  "./icon-192.png",
-  "./icon-512.png"
-];
+const CACHE = "listing-advisor-shell-v4";
+const SHELL = ["./", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting())
-  );
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", event => {
@@ -23,11 +16,9 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
-
   if (request.method !== "GET") return;
   if (url.origin !== self.location.origin) return;
   if (url.hostname === "api.deepseek.com") return;
-
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)

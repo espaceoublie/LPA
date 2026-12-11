@@ -7,7 +7,7 @@
 .chartpanel{background:#fff;border:1px solid var(--line);border-radius:7px;padding:18px;margin-bottom:15px;box-shadow:0 4px 18px #20342e08}
 .chartpanel h3{font:500 22px Georgia,serif;margin:6px 0 4px}
 .chartwrap{position:relative;margin-top:14px;background:#fbfcfa;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-#chart{display:block;width:100%;height:auto;aspect-ratio:16/10;min-height:380px;cursor:grab;touch-action:none;background:radial-gradient(ellipse at 50% 40%,#ffffff,#f2f5f1 70%);user-select:none}
+#chart{display:block;width:100%;height:auto;aspect-ratio:16/10;min-height:380px;cursor:grab;touch-action:none;background:#ffffff;user-select:none}
 #chart.drag{cursor:grabbing}
 #chart text{font-family:Inter,system-ui,sans-serif;pointer-events:none}
 .legend{display:flex;gap:16px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);background:white;font-size:10.5px;color:#5e6d67}
@@ -37,10 +37,10 @@
 <script>
 const STORE="listing-advisor.comps.v1", KEY="listing-advisor.deepseek-key.v1", API="https://api.deepseek.com/chat/completions";
 const TYPES={house:"House",apartment:"Apartment",land:"Land",shophouse:"Shophouse",commercial:"Commercial",other:"Other"};
-const METRICS={price:{label:"Asking price",get:c=>Number(c.askingPrice)||0,fmt:v=>money(v),tick:v=>v>=1e9?(v/1e9).toFixed(v%1e9===0?0:1)+" M":v>=1e6?(v/1e6).toFixed(v%1e6===0?0:1)+" jt":String(Math.round(v))},land:{label:"Land area (m²)",get:c=>Number(c.landAreaSqm)||0,fmt:v=>fmt(v)+" m²",tick:v=>Math.round(v)+""},building:{label:"Building area (m²)",get:c=>Number(c.buildingAreaSqm)||0,fmt:v=>fmt(v)+" m²",tick:v=>Math.round(v)+""},rooms:{label:"Bedrooms",get:c=>Number(c.bedrooms)||0,fmt:v=>fmt(v)+" KT",tick:v=>Math.round(v)+""},baths:{label:"Bathrooms",get:c=>Number(c.bathrooms)||0,fmt:v=>fmt(v)+" KM",tick:v=>Math.round(v)+""}};
+const METRICS={price:{label:"Asking price",get:c=>Number(c.askingPrice)||0,fmt:v=>money(v),tick:v=>v>=1e9?(v/1e9).toFixed(v%1e9===0?0:2)+" M":v>=1e6?(v/1e6).toFixed(v%1e6===0?0:1)+" jt":String(Math.round(v))},land:{label:"Land area (m²)",get:c=>Number(c.landAreaSqm)||0,fmt:v=>fmt(v)+" m²",tick:v=>Number(v).toFixed(v%1===0?0:1)},building:{label:"Building area (m²)",get:c=>Number(c.buildingAreaSqm)||0,fmt:v=>fmt(v)+" m²",tick:v=>Number(v).toFixed(v%1===0?0:1)},rooms:{label:"Bedrooms",get:c=>Number(c.bedrooms)||0,fmt:v=>fmt(v)+" KT",tick:v=>Number(v).toFixed(v%1===0?0:1)},baths:{label:"Bathrooms",get:c=>Number(c.bathrooms)||0,fmt:v=>fmt(v)+" KM",tick:v=>Number(v).toFixed(v%1===0?0:1)}};
 const COLORS={price:"#315f69",land:"#c78239",building:"#35785f",rooms:"#8a5a9e",baths:"#a24b4b",subject:"#e0a100"};
 let comps=read(STORE,[]), lastResult=null;
-const chart={tilt:0.55,spin:-0.35,zoom:1,xMetric:"land",yMetric:"price",colorMetric:"rooms",visible:{price:true,land:true,building:true,rooms:true,baths:true}};
+const chart={panX:0,panY:0,zoom:1,xMetric:"land",yMetric:"price",colorMetric:"rooms",visible:{price:true,land:true,building:true,rooms:true,baths:true}};
 function read(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}function save(){localStorage.setItem(STORE,JSON.stringify(comps));render()}
 function money(v){return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(v)||0)}function fmt(v){return v==null||v===""?"—":new Intl.NumberFormat("id-ID").format(v)}function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function loc(x){return [x.subdistrict,x.district,x.city].filter(Boolean).join(", ")||"Location not specified"}function toast(s){const t=document.getElementById("toast");t.textContent=s;t.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.hidden=true,4500)}
 function field(label,key,value,type="text",options){return `<label class="field">${label}${options?`<select data-key="${key}">${options.map(([v,l])=>`<option value="${v}" ${String(value??"")===v?"selected":""}>${l}</option>`).join("")}</select>`:`<input data-key="${key}" type="${type}" value="${esc(value??"")}" ${type==="number"?'min="0"':''}>`}</label>`}
@@ -61,106 +61,132 @@ document.getElementById("goEstimate").onclick=()=>showTab("estimate");document.g
 const NS="http://www.w3.org/2000/svg";
 function metricValue(metric,item){const m=METRICS[metric];return m?Number(m.get(item))||0:0}
 function visibleOk(){if(!chart.visible[chart.xMetric]||!chart.visible[chart.yMetric])return"Enable both plotted axes in the legend to draw the chart.";if(!chart.visible[chart.colorMetric])return"Enable the colour dimension or pick another enabled one.";return""}
-function project(x,y,w,h){
-  const cx=x-0.5,cy=y-0.5;
-  const cy1=Math.cos(chart.spin),sy1=Math.sin(chart.spin);
-  const cx1=Math.cos(chart.tilt),sx1=Math.sin(chart.tilt);
-  const x1=cx*cy1;
-  const z1=cx*sy1;
-  const y1=cy*cx1-z1*sx1;
-  const z2=cy*sx1+z1*cx1;
-  const scale=Math.min(w,h*1.15)*0.40*chart.zoom;
-  const persp=1/(1+z2*0.30);
-  return{x:w/2+x1*scale*persp,y:h/2+y1*scale*persp+h*0.06};
+function el(tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e}
+
+function niceStep(span,pixels,targetPx){
+  if(span<=0)span=1;
+  const maxTicks=Math.max(2,Math.floor(pixels/targetPx));
+  const raw=span/maxTicks;
+  const mag=Math.pow(10,Math.floor(Math.log10(raw)));
+  const norm=raw/mag;
+  const step=(norm<1.5?1:norm<3?2:norm<7?5:10)*mag;
+  return step;
 }
-function niceTicks(lo,hi,n){
-  if(lo===hi){hi=lo+1}
-  const span=hi-lo,raw=span/n,mag=Math.pow(10,Math.floor(Math.log10(raw))),res=raw/mag;
-  const step=(res<1.5?1:res<3?2:res<7?5:10)*mag;
-  const start=Math.ceil(lo/step)*step,end=Math.floor(hi/step)*step,out=[];
-  for(let v=start;v<=end+step*0.001;v+=step)out.push(Math.round(v*1e6)/1e6);
-  return{lo:start,end,step,ticks:out};
+function buildTicks(lo,hi,pixels,targetPx){
+  const step=niceStep(hi-lo,pixels,targetPx);
+  const start=Math.floor(lo/step)*step;
+  const end=Math.ceil(hi/step)*step;
+  const ticks=[];
+  const eps=step*0.001;
+  for(let v=start;v<=end+eps;v+=step)ticks.push(Math.round(v/step)*step);
+  return{lo:start,hi:end,step,ticks};
 }
-function el(tag,attrs,text){
-  const e=document.createElementNS(NS,tag);
-  for(const k in attrs)e.setAttribute(k,attrs[k]);
-  if(text!=null)e.textContent=text;
-  return e;
-}
+
 function renderChart(){
   const host=document.getElementById("chart");if(!host||!lastResult)return;
   const w=host.clientWidth||host.parentElement.clientWidth||800,h=host.clientHeight||Math.round(w*0.625);
   host.setAttribute("viewBox",`0 0 ${w} ${h}`);
   while(host.firstChild)host.removeChild(host.firstChild);
   const err=visibleOk();
-  if(err){const t=el("text",{x:w/2,y:h/2,"text-anchor":"middle",fill:"#87918c","font-size":"13"},err);host.append(t);return}
+  if(err){host.append(el("text",{x:w/2,y:h/2,"text-anchor":"middle",fill:"#87918c","font-size":"13"},err));return}
+
+  const padL=64,padR=18,padT=18,padB=48;
+  const plotW=w-padL-padR,plotH=h-padT-padB;
+
   const xk=chart.xMetric,yk=chart.yMetric,ck=chart.colorMetric;
   const items=comps.slice(0,250);
   const all=items.concat(lastResult.subject?[{__subject:true,...lastResult.subject,askingPrice:lastResult.ask}]:[]);
-  const ranges={};
-  for(const k of new Set([xk,yk,ck])){
-    let lo=Infinity,hi=-Infinity;
-    for(const it of all){const val=metricValue(k,it);if(!isFinite(val))continue;lo=Math.min(lo,val);hi=Math.max(hi,val)}
-    if(!isFinite(lo)){lo=0;hi=1}
-    ranges[k]={lo,hi}
+
+  let xLo=Infinity,xHi=-Infinity,yLo=Infinity,yHi=-Infinity,cLo=Infinity,cHi=-Infinity;
+  for(const it of all){
+    const xv=metricValue(xk,it),yv=metricValue(yk,it),cv=metricValue(ck,it);
+    if(isFinite(xv)){xLo=Math.min(xLo,xv);xHi=Math.max(xHi,xv)}
+    if(isFinite(yv)){yLo=Math.min(yLo,yv);yHi=Math.max(yHi,yv)}
+    if(isFinite(cv)){cLo=Math.min(cLo,cv);cHi=Math.max(cHi,cv)}
   }
-  const normVal=(k,val)=>{const r=ranges[k];return r?Math.max(0,Math.min(1,(val-r.lo)/(r.hi-r.lo))):0.5};
-  const xt=niceTicks(ranges[xk].lo,ranges[xk].hi,5),yt=niceTicks(ranges[yk].lo,ranges[yk].hi,5);
-  const xRange={lo:xt.lo,hi:xt.end},yRange={lo:yt.lo,hi:yt.end};
-  const pn=(v,r)=>Math.max(0,Math.min(1,(v-r.lo)/(r.hi-r.lo||1)));
+  if(!isFinite(xLo)){xLo=0;xHi=1}
+  if(!isFinite(yLo)){yLo=0;yHi=1}
+  if(!isFinite(cLo)){cLo=0;cHi=1}
+  if(xLo===xHi)xHi=xLo+1;
+  if(yLo===yHi)yHi=yLo+1;
+  if(cLo===cHi)cHi=cLo+1;
+
+  const xPad=(xHi-xLo)*0.06||1,yPad=(yHi-yLo)*0.06||1;
+  xLo-=xPad;xHi+=xPad;yLo-=yPad;yHi+=yPad;
+  if(xLo>0&&xLo<(xHi-xLo)*0.25)xLo=0;
+  if(yLo>0&&yLo<(yHi-yLo)*0.25)yLo=0;
+
+  const cxData=(xLo+xHi)/2,cyData=(yLo+yHi)/2;
+  const baseSpanX=xHi-xLo,baseSpanY=yHi-yLo;
+  const spanX=baseSpanX/chart.zoom,spanY=baseSpanY/chart.zoom;
+  const viewXLo=cxData-spanX/2+chart.panX*spanX;
+  const viewXHi=cxData+spanX/2+chart.panX*spanX;
+  const viewYLo=cyData-spanY/2+chart.panY*spanY;
+  const viewYHi=cyData+spanY/2+chart.panY*spanY;
+
+  const xt=buildTicks(viewXLo,viewXHi,plotW,90);
+  const yt=buildTicks(viewYLo,viewYHi,plotH,64);
+  const axLo=xt.lo,axHi=xt.hi,ayLo=yt.lo,ayHi=yt.hi;
+
+  const xToPx=v=>padL+((v-axLo)/(axHi-axLo||1))*plotW;
+  const yToPx=v=>padT+plotH-((v-ayLo)/(ayHi-ayLo||1))*plotH;
+
   const g=el("g",{});
   host.append(g);
-  const p00=project(0,0,w,h),p10=project(1,0,w,h),p01=project(0,1,w,h),p11=project(1,1,w,h);
-  g.append(el("path",{d:`M${p00.x},${p00.y} L${p10.x},${p10.y} L${p11.x},${p11.y} L${p01.x},${p01.y} Z`,fill:"#ffffff",stroke:"none",opacity:"0.55"}));
+
+  g.append(el("rect",{x:padL,y:padT,width:plotW,height:plotH,fill:"#ffffff",stroke:"#e0e5df","stroke-width":1}));
+
+  const xMajorSet=new Set(xt.ticks.map(t=>t));
   for(const t of xt.ticks){
-    const x=pn(t,xRange);
-    const a=project(x,0,w,h),b=project(x,1,w,h);
-    const major=t===xt.lo||t===xt.end;
-    g.append(el("line",{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:major?"#cfd8d0":"#e8eee7","stroke-width":major?1.2:1}));
-    const c=project(x,0,w,h);
-    const label=el("text",{x:c.x,y:c.y+16,"text-anchor":"middle",fill:major?"#5e6d67":"#8b9690","font-size":"10.5","font-weight":major?"600":"400"},METRICS[xk].tick(t));
-    g.append(label);
+    const x=xToPx(t);
+    if(x<padL-0.5||x>padL+plotW+0.5)continue;
+    const isZero=Math.abs(t)<1e-9;
+    g.append(el("line",{x1:x,y1:padT,x2:x,y2:padT+plotH,stroke:isZero?"#b9c5bd":"#eef1ec","stroke-width":isZero?1.3:1}));
+    g.append(el("line",{x1:x,y1:padT+plotH,x2:x,y2:padT+plotH+4,stroke:"#c3cec5","stroke-width":1}));
+    g.append(el("text",{x,y:padT+plotH+18,"text-anchor":"middle",fill:isZero?"#5e6d67":"#87918c","font-size":"10.5"},METRICS[xk].tick(t)));
   }
   for(const t of yt.ticks){
-    const y=pn(t,yRange);
-    const a=project(0,y,w,h),b=project(1,y,w,h);
-    const major=t===yt.lo||t===yt.end;
-    g.append(el("line",{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:major?"#cfd8d0":"#e8eee7","stroke-width":major?1.2:1}));
-    const c=project(0,y,w,h);
-    const label=el("text",{x:c.x-10,y:c.y+3.5,"text-anchor":"end",fill:major?"#5e6d67":"#8b9690","font-size":"10.5","font-weight":major?"600":"400"},METRICS[yk].tick(t));
-    g.append(label);
+    const y=yToPx(t);
+    if(y<padT-0.5||y>padT+plotH+0.5)continue;
+    const isZero=Math.abs(t)<1e-9;
+    g.append(el("line",{x1:padL,y1:y,x2:padL+plotW,y2:y,stroke:isZero?"#b9c5bd":"#eef1ec","stroke-width":isZero?1.3:1}));
+    g.append(el("line",{x1:padL-4,y1:y,x2:padL,y2:y,stroke:"#c3cec5","stroke-width":1}));
+    g.append(el("text",{x:padL-8,y:y+3.5,"text-anchor":"end",fill:isZero?"#5e6d67":"#87918c","font-size":"10.5"},METRICS[yk].tick(t)));
   }
-  g.append(el("path",{d:`M${p00.x},${p00.y} L${p10.x},${p10.y} L${p11.x},${p11.y} L${p01.x},${p01.y} Z`,fill:"none",stroke:"#c3cec5","stroke-width":"1.4"}));
-  const colorFor=(it)=>{if(it.__subject)return COLORS.subject;const t=normVal(ck,metricValue(ck,it));const hue=200-160*t;return `hsl(${hue} 45% ${50-12*t}%)`};
+
+  const colorFor=(it)=>{if(it.__subject)return COLORS.subject;const t=Math.max(0,Math.min(1,(metricValue(ck,it)-cLo)/(cHi-cLo||1)));const hue=200-160*t;return `hsl(${hue} 45% ${50-12*t}%)`};
   const pts=all.map(it=>{
-    const px=pn(metricValue(xk,it),xRange);
-    const py=pn(metricValue(yk,it),yRange);
-    return{...it,px,py,color:colorFor(it),p:project(px,py,w,h)}
-  }).sort((a,b)=>a.p.y-b.p.y);
+    const xv=Math.max(axLo,Math.min(axHi,metricValue(xk,it)));
+    const yv=Math.max(ayLo,Math.min(ayHi,metricValue(yk,it)));
+    return{...it,color:colorFor(it),sx:xToPx(xv),sy:yToPx(yv)}
+  }).sort((a,b)=>a.sy-b.sy);
+
   for(const p of pts){
+    if(p.sx<padL-2||p.sx>padL+plotW+2||p.sy<padT-2||p.sy>padT+plotH+2)continue;
     const isSubject=!!p.__subject;
     if(isSubject){
-      g.append(el("circle",{cx:p.p.x,cy:p.p.y,r:13,fill:"none",stroke:"rgba(224,161,0,.30)","stroke-width":2}));
-      g.append(el("circle",{cx:p.p.x,cy:p.p.y,r:8.5,fill:p.color,stroke:"#7a5a00","stroke-width":2.5}));
+      g.append(el("circle",{cx:p.sx,cy:p.sy,r:13,fill:"none",stroke:"rgba(224,161,0,.30)","stroke-width":2}));
+      g.append(el("circle",{cx:p.sx,cy:p.sy,r:8,fill:p.color,stroke:"#7a5a00","stroke-width":2.5}));
     }else{
-      g.append(el("circle",{cx:p.p.x,cy:p.p.y,r:5.5,fill:p.color,stroke:"#ffffff","stroke-width":1,opacity:"0.88"}));
+      g.append(el("circle",{cx:p.sx,cy:p.sy,r:5,fill:p.color,stroke:"#ffffff","stroke-width":1,opacity:"0.88"}));
     }
   }
+
   const subj=pts.find(p=>p.__subject);
   if(subj){
-    const tx=subj.p.x+18,ty=subj.p.y+4,tw=58;
+    const tx=subj.sx+16,ty=subj.sy+4,tw=58;
     g.append(el("rect",{x:tx-6,y:ty-13,width:tw,height:19,rx:4,fill:"rgba(255,255,255,.94)",stroke:"#e6d8ae","stroke-width":1}));
     g.append(el("text",{x:tx,y:ty,fill:"#7a5a00","font-size":"11","font-weight":"700"},"Subject"));
   }
-  const xMid=project(0.5,0,w,h),yMid=project(0,0.5,w,h);
-  g.append(el("text",{x:xMid.x,y:xMid.y+42,"text-anchor":"middle",fill:"#5e6d67","font-size":"11","font-weight":"600"},METRICS[xk].label));
-  const yl=el("text",{x:yMid.x-46,y:yMid.y,"text-anchor":"middle",fill:"#5e6d67","font-size":"11","font-weight":"600"},METRICS[yk].label);
-  yl.setAttribute("transform",`rotate(-90 ${yMid.x-46} ${yMid.y})`);
+
+  g.append(el("text",{x:padL+plotW/2,y:h-8,"text-anchor":"middle",fill:"#5e6d67","font-size":"11","font-weight":"600"},METRICS[xk].label));
+  const yl=el("text",{x:14,y:padT+plotH/2,"text-anchor":"middle",fill:"#5e6d67","font-size":"11","font-weight":"600"},METRICS[yk].label);
+  yl.setAttribute("transform",`rotate(-90 14 ${padT+plotH/2})`);
   g.append(yl);
-  const foot=el("text",{x:12,y:h-10,fill:"#5e6d67","font-size":"10.5"},`${pts.length-1} comparables · drag to tilt & rotate · wheel to zoom · double-click to reset`);
-  g.append(foot);
-  const ckText=el("text",{x:w-12,y:h-10,"text-anchor":"end",fill:"#87918c","font-size":"10.5"},`colour: ${METRICS[ck].label}`);
-  g.append(ckText);
+
+  g.append(el("text",{x:padL,y:h-8,fill:"#87918c","font-size":"10"},"0"));
+  g.append(el("text",{x:padL+plotW,y:h-8,"text-anchor":"end",fill:"#87918c","font-size":"10"},`${pts.length-1} comps`));
+  g.append(el("text",{x:padL+plotW,y:padT-5,"text-anchor":"end",fill:"#87918c","font-size":"10"},`colour: ${METRICS[ck].label}`));
 }
 function buildChartPanel(){
   const keys=Object.keys(METRICS);
@@ -168,9 +194,9 @@ function buildChartPanel(){
   return `<div class="chartpanel">
     <div class="eyebrow">WHERE THE PROPERTY STANDS</div>
     <h3>Comparable cloud</h3>
-    <p class="desc">Each point is a listing in your library. The gold ring is the subject property at the advised midpoint. Drag to tilt and rotate the plane, scroll to zoom, double-click to reset. Hiding a parameter only affects the chart — the estimate above does not change.</p>
+    <p class="desc">Each point is a listing in your library. The gold ring is the subject property at the advised midpoint. Drag to pan, scroll to zoom, double-click to reset. Hiding a parameter only affects the chart — the estimate above does not change.</p>
     <div class="chartwrap">
-      <svg id="chart" role="img" aria-label="2D scatter of comparables versus subject property, viewable at an angle"></svg>
+      <svg id="chart" role="img" aria-label="2D scatter of comparables versus subject property"></svg>
       <div class="legend" id="legend">${keys.map(k=>`<label><input type="checkbox" data-metric="${k}" ${chart.visible[k]?"checked":""}> <span class="swatch" data-swatch="${k}"></span>${METRICS[k].label}</label>`).join("")}</div>
       <div class="chartctl">
         <label>X <select id="xMetric">${opts(chart.xMetric)}</select></label>
@@ -183,11 +209,11 @@ function buildChartPanel(){
     </div>
   </div>`;
 }
-function paintSwatches(){document.querySelectorAll("[data-swatch]").forEach(el=>{const k=el.dataset.swatch;el.style.background=chart.visible[k]?({price:"#315f69",land:"#c78239",building:"#35785f",rooms:"#8a5a9e",baths:"#a24b4b"}[k]||"#9aa5a0"):"transparent";el.style.border=chart.visible[k]?"":"1.5px solid #c7cfc9"})}
+function paintSwatches(){document.querySelectorAll("[data-swatch]").forEach(e=>{const k=e.dataset.swatch;e.style.background=chart.visible[k]?({price:"#315f69",land:"#c78239",building:"#35785f",rooms:"#8a5a9e",baths:"#a24b4b"}[k]||"#9aa5a0"):"transparent";e.style.border=chart.visible[k]?"":"1.5px solid #c7cfc9"})}
 function updateAxisNotes(){
-  const el=document.getElementById("axisnotes");if(!el)return;
+  const e=document.getElementById("axisnotes");if(!e)return;
   const off=[chart.xMetric,chart.yMetric,chart.colorMetric].filter(k=>!chart.visible[k]);
-  el.innerHTML=off.length
+  e.innerHTML=off.length
     ? `Hidden from the chart (estimate unchanged): <b>${off.map(k=>METRICS[k].label).join(", ")}</b>`
     : `All numeric dimensions are plotted. Toggling a parameter only hides it from the chart; the estimate stays identical.`;
 }
@@ -196,22 +222,25 @@ function wireChart(){
   if(!svg)return;
   paintSwatches();updateAxisNotes();requestAnimationFrame(renderChart);
   let drag=null;
-  svg.addEventListener("pointerdown",e=>{svg.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY};svg.classList.add("drag")});
+  svg.addEventListener("pointerdown",e=>{svg.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,panX:chart.panX,panY:chart.panY};svg.classList.add("drag")});
   svg.addEventListener("pointermove",e=>{
     if(!drag)return;
-    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};
-    chart.spin+=dx*0.01;
-    chart.tilt=Math.max(0.05,Math.min(1.45,chart.tilt-dy*0.01));
+    const rect=svg.getBoundingClientRect();
+    const plotW=Math.max(1,rect.width-64-18),plotH=Math.max(1,rect.height-18-48);
+    const baseSpanX=(lastResult?Math.abs(metricValue(chart.xMetric,lastResult.subject||{})||1):1);
+    const dx=(e.clientX-drag.x)/plotW,dy=(e.clientY-drag.y)/plotH;
+    chart.panX=drag.panX-dx/chart.zoom;
+    chart.panY=drag.panY+dy/chart.zoom;
     renderChart();
   });
   const stop=()=>{drag=null;svg.classList.remove("drag")};
   svg.addEventListener("pointerup",stop);svg.addEventListener("pointercancel",stop);svg.addEventListener("pointerleave",stop);
-  svg.addEventListener("wheel",e=>{e.preventDefault();chart.zoom=Math.max(0.6,Math.min(2.4,chart.zoom*(e.deltaY<0?1.08:0.92)));renderChart()},{passive:false});
-  svg.addEventListener("dblclick",()=>{chart.tilt=0.55;chart.spin=-0.35;chart.zoom=1;renderChart()});
+  svg.addEventListener("wheel",e=>{e.preventDefault();chart.zoom=Math.max(0.4,Math.min(6,chart.zoom*(e.deltaY<0?1.12:0.89)));renderChart()},{passive:false});
+  svg.addEventListener("dblclick",()=>{chart.zoom=1;chart.panX=0;chart.panY=0;renderChart()});
   const reset=document.getElementById("resetView");
-  if(reset)reset.onclick=()=>{chart.tilt=0.55;chart.spin=-0.35;chart.zoom=1;renderChart()};
-  document.getElementById("legend").querySelectorAll("input[data-metric]").forEach(el=>el.addEventListener("change",()=>{chart.visible[el.dataset.metric]=el.checked;paintSwatches();updateAxisNotes();renderChart()}));
-  for(const id of["xMetric","yMetric","colorMetric"]){const sel=document.getElementById(id);if(!sel)continue;sel.addEventListener("change",()=>{chart[id]=sel.value;renderChart();updateAxisNotes()})}
+  if(reset)reset.onclick=()=>{chart.zoom=1;chart.panX=0;chart.panY=0;renderChart()};
+  document.getElementById("legend").querySelectorAll("input[data-metric]").forEach(e=>e.addEventListener("change",()=>{chart.visible[e.dataset.metric]=e.checked;paintSwatches();updateAxisNotes();renderChart()}));
+  for(const id of["xMetric","yMetric","colorMetric"]){const s=document.getElementById(id);if(!s)continue;s.addEventListener("change",()=>{chart[id]=s.value;chart.panX=0;chart.panY=0;chart.zoom=1;renderChart();updateAxisNotes()})}
   window.addEventListener("resize",renderChart);
 }
 document.getElementById("runEstimate").onclick=async e=>{const b=e.currentTarget;if(!comps.length){toast("Add at least one priced listing first.");showTab("comps");return}const subjectText=document.getElementById("subjectText").value.trim();if(!subjectText){toast("Paste the subject property's listing text first.");return}b.disabled=true;b.textContent="Comparing…";try{const system=`You are a cautious Indonesian property listing-price advisor. The office has ONLY asking-price listing comparables, no verified transaction data. Never call this a deal price, transaction estimate, fair market value or verified AVM. Use only supplied facts and comps. Do not invent facts or outside market data. Prioritize same type, nearest location, similar land/building area, rooms, road access and condition. First extract the subject property from the supplied listing text (ignoring any price in it), then compare it to the comparable listings. Respond JSON only: {"subject":{...extracted fields...},"suggestedLow":positive integer rupiah,"suggestedAsk":positive integer rupiah,"suggestedHigh":positive integer rupiah,"confidence":"low|medium|high","comparableIds":[ids actually used],"rationale":"short","caveats":[short limitations]}. Subject fields: title,propertyType,city,district,subdistrict,landAreaSqm,buildingAreaSqm,bedrooms,bathrooms,floors,roadAccess,condition,certificate. Low<=ask<=high. If fewer than 3 relevant comps or key facts are missing, use low confidence. These are advisory asking prices, not transaction prices.`;const d=await deepseek([{role:"system",content:system},{role:"user",content:JSON.stringify({task:"Extract the subject property, then estimate a listing asking-price range",subjectListingText:subjectText,comparableListings:comps.slice(0,80),currency:"IDR"})}],2500);const low=Number(d.suggestedLow),ask=Number(d.suggestedAsk),high=Number(d.suggestedHigh);if(!(low>0&&ask>=low&&high>=ask))throw Error("The model returned an invalid price range; retry.");let ids=Array.isArray(d.comparableIds)?d.comparableIds.filter(id=>comps.some(c=>c.id===id)):[];let conf=["low","medium","high"].includes(d.confidence)?d.confidence:"low";if(comps.length<3)conf="low";else if(comps.length<5&&conf==="high")conf="medium";lastResult={low,ask,high,ids,conf,rationale:String(d.rationale||"Based on the reviewed listings."),caveats:Array.isArray(d.caveats)?d.caveats:[],subject:d.subject||null};showResult()}catch(err){toast(err.message||"Estimate failed.")}finally{b.disabled=false;b.innerHTML="✦ Get asking-price advice →"}};

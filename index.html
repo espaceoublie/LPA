@@ -7,8 +7,9 @@
 .chartpanel{background:#fff;border:1px solid var(--line);border-radius:7px;padding:18px;margin-bottom:15px;box-shadow:0 4px 18px #20342e08}
 .chartpanel h3{font:500 22px Georgia,serif;margin:6px 0 4px}
 .chartwrap{position:relative;margin-top:14px;background:#fbfcfa;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-#chart{display:block;width:100%;height:auto;aspect-ratio:16/10;min-height:360px;cursor:grab;touch-action:none;background:radial-gradient(ellipse at 50% 40%,#ffffff,#f2f5f1 70%)}
+#chart{display:block;width:100%;height:auto;aspect-ratio:16/10;min-height:380px;cursor:grab;touch-action:none;background:radial-gradient(ellipse at 50% 40%,#ffffff,#f2f5f1 70%);user-select:none}
 #chart.drag{cursor:grabbing}
+#chart text{font-family:Inter,system-ui,sans-serif;pointer-events:none}
 .legend{display:flex;gap:16px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);background:white;font-size:10.5px;color:#5e6d67}
 .legend label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;padding:3px 4px;border-radius:5px}
 .legend label:hover{background:#f2f5f2}
@@ -21,7 +22,7 @@
 .chartctl .spacer{flex:1}
 .axisnotes{padding:9px 14px 11px;font-size:10px;color:#87918c;background:white;border-top:1px solid var(--line)}
 .axisnotes b{color:#5e6d67;font-weight:700}
-@media(max-width:700px){.shell{padding:0 15px}.top{height:60px}.hero{display:block;padding:26px 0 20px}.warning{max-width:none;margin-top:14px}.tabs{gap:14px}.tabs button{font-size:10px}.local{font-size:8px}.panel{padding:15px}.row{align-items:stretch}.row .btn{white-space:nowrap}.grid{grid-template-columns:1fr}.edit{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{padding-left:0;gap:8px}.loc{padding-left:0}.footer{display:block;line-height:2}.footer span{display:block}.sectiontop{align-items:start;gap:8px}.sectiontop .btn{min-height:30px;padding:0 8px;font-size:9px}.legend{gap:10px;font-size:9.5px}.chartpanel{padding:14px}#chart{min-height:300px}}
+@media(max-width:700px){.shell{padding:0 15px}.top{height:60px}.hero{display:block;padding:26px 0 20px}.warning{max-width:none;margin-top:14px}.tabs{gap:14px}.tabs button{font-size:10px}.local{font-size:8px}.panel{padding:15px}.row{align-items:stretch}.row .btn{white-space:nowrap}.grid{grid-template-columns:1fr}.edit{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{padding-left:0;gap:8px}.loc{padding-left:0}.footer{display:block;line-height:2}.footer span{display:block}.sectiontop{align-items:start;gap:8px}.sectiontop .btn{min-height:30px;padding:0 8px;font-size:9px}.legend{gap:10px;font-size:9.5px}.chartpanel{padding:14px}#chart{min-height:320px}}
 </style>
 </head>
 <body><div class="shell">
@@ -36,7 +37,7 @@
 <script>
 const STORE="listing-advisor.comps.v1", KEY="listing-advisor.deepseek-key.v1", API="https://api.deepseek.com/chat/completions";
 const TYPES={house:"House",apartment:"Apartment",land:"Land",shophouse:"Shophouse",commercial:"Commercial",other:"Other"};
-const METRICS={price:{label:"Asking price",get:c=>Number(c.askingPrice)||0,fmt:v=>money(v)},land:{label:"Land area (m²)",get:c=>Number(c.landAreaSqm)||0,fmt:v=>fmt(v)+" m²"},building:{label:"Building area (m²)",get:c=>Number(c.buildingAreaSqm)||0,fmt:v=>fmt(v)+" m²"},rooms:{label:"Bedrooms",get:c=>Number(c.bedrooms)||0,fmt:v=>fmt(v)+" KT"},baths:{label:"Bathrooms",get:c=>Number(c.bathrooms)||0,fmt:v=>fmt(v)+" KM"}};
+const METRICS={price:{label:"Asking price",get:c=>Number(c.askingPrice)||0,fmt:v=>money(v),tick:v=>v>=1e9?(v/1e9).toFixed(v%1e9===0?0:1)+" M":v>=1e6?(v/1e6).toFixed(v%1e6===0?0:1)+" jt":String(Math.round(v))},land:{label:"Land area (m²)",get:c=>Number(c.landAreaSqm)||0,fmt:v=>fmt(v)+" m²",tick:v=>Math.round(v)+""},building:{label:"Building area (m²)",get:c=>Number(c.buildingAreaSqm)||0,fmt:v=>fmt(v)+" m²",tick:v=>Math.round(v)+""},rooms:{label:"Bedrooms",get:c=>Number(c.bedrooms)||0,fmt:v=>fmt(v)+" KT",tick:v=>Math.round(v)+""},baths:{label:"Bathrooms",get:c=>Number(c.bathrooms)||0,fmt:v=>fmt(v)+" KM",tick:v=>Math.round(v)+""}};
 const COLORS={price:"#315f69",land:"#c78239",building:"#35785f",rooms:"#8a5a9e",baths:"#a24b4b",subject:"#e0a100"};
 let comps=read(STORE,[]), lastResult=null;
 const chart={tilt:0.55,spin:-0.35,zoom:1,xMetric:"land",yMetric:"price",colorMetric:"rooms",visible:{price:true,land:true,building:true,rooms:true,baths:true}};
@@ -57,35 +58,42 @@ document.getElementById("settings").onclick=()=>{document.getElementById("apikey
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));function showTab(id){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===id));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id))}
 document.getElementById("goEstimate").onclick=()=>showTab("estimate");document.getElementById("searchBtn").onclick=()=>{const s=document.getElementById("search");s.style.display=s.style.display==="none"?"block":"none";s.focus()};document.getElementById("search").oninput=render;document.getElementById("export").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(comps,null,2)],{type:"application/json"}));a.download="listing-advisor-comparables.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};document.getElementById("clear").onclick=()=>{if(comps.length&&confirm("Clear all comparable data saved in this browser?")){comps=[];lastResult=null;save()}};
 
+const NS="http://www.w3.org/2000/svg";
 function metricValue(metric,item){const m=METRICS[metric];return m?Number(m.get(item))||0:0}
-function visiblePoints(){
-  const axes=[chart.xMetric,chart.yMetric];
-  const color=chart.colorMetric;
-  if(!chart.visible[chart.xMetric]||!chart.visible[chart.yMetric])return{ok:false,message:"Enable both plotted axes in the legend to draw the chart."};
-  if(!chart.visible[color])return{ok:false,message:"Enable the colour dimension or pick another enabled one."};
-  return{ok:true}
-}
-function project3(x,y,z,w,h){
-  const cx=x-0.5,cy=y-0.5,cz=z;
+function visibleOk(){if(!chart.visible[chart.xMetric]||!chart.visible[chart.yMetric])return"Enable both plotted axes in the legend to draw the chart.";if(!chart.visible[chart.colorMetric])return"Enable the colour dimension or pick another enabled one.";return""}
+function project(x,y,w,h){
+  const cx=x-0.5,cy=y-0.5;
   const cy1=Math.cos(chart.spin),sy1=Math.sin(chart.spin);
   const cx1=Math.cos(chart.tilt),sx1=Math.sin(chart.tilt);
-  const x1=cx*cy1-cz*sy1;
-  const z1=cx*sy1+cz*cy1;
+  const x1=cx*cy1;
+  const z1=cx*sy1;
   const y1=cy*cx1-z1*sx1;
   const z2=cy*sx1+z1*cx1;
-  const scale=Math.min(w,h*1.2)*0.42*chart.zoom;
-  const persp=1/(1+z2*0.35);
-  return{x:w/2+x1*scale*persp,y:h/2+y1*scale*persp+ (h*0.05),depth:z2}
+  const scale=Math.min(w,h*1.15)*0.40*chart.zoom;
+  const persp=1/(1+z2*0.30);
+  return{x:w/2+x1*scale*persp,y:h/2+y1*scale*persp+h*0.06};
 }
-function drawChart(){
-  const canvas=document.getElementById("chart"),wrap=canvas?canvas.parentElement:null;
-  if(!canvas||!lastResult)return;
-  const dpr=Math.min(window.devicePixelRatio||1,2);
-  const w=canvas.clientWidth||wrap.clientWidth||600,h=canvas.clientHeight||Math.round((canvas.clientWidth||600)*0.625);
-  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
-  const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
-  const v=visiblePoints();
-  if(!v.ok){ctx.fillStyle="#87918c";ctx.font="13px Inter,system-ui,sans-serif";ctx.textAlign="center";ctx.fillText(v.message,w/2,h/2);return}
+function niceTicks(lo,hi,n){
+  if(lo===hi){hi=lo+1}
+  const span=hi-lo,raw=span/n,mag=Math.pow(10,Math.floor(Math.log10(raw))),res=raw/mag;
+  const step=(res<1.5?1:res<3?2:res<7?5:10)*mag;
+  const start=Math.ceil(lo/step)*step,end=Math.floor(hi/step)*step,out=[];
+  for(let v=start;v<=end+step*0.001;v+=step)out.push(Math.round(v*1e6)/1e6);
+  return{lo:start,end,step,ticks:out};
+}
+function el(tag,attrs,text){
+  const e=document.createElementNS(NS,tag);
+  for(const k in attrs)e.setAttribute(k,attrs[k]);
+  if(text!=null)e.textContent=text;
+  return e;
+}
+function renderChart(){
+  const host=document.getElementById("chart");if(!host||!lastResult)return;
+  const w=host.clientWidth||host.parentElement.clientWidth||800,h=host.clientHeight||Math.round(w*0.625);
+  host.setAttribute("viewBox",`0 0 ${w} ${h}`);
+  while(host.firstChild)host.removeChild(host.firstChild);
+  const err=visibleOk();
+  if(err){const t=el("text",{x:w/2,y:h/2,"text-anchor":"middle",fill:"#87918c","font-size":"13"},err);host.append(t);return}
   const xk=chart.xMetric,yk=chart.yMetric,ck=chart.colorMetric;
   const items=comps.slice(0,250);
   const all=items.concat(lastResult.subject?[{__subject:true,...lastResult.subject,askingPrice:lastResult.ask}]:[]);
@@ -94,60 +102,65 @@ function drawChart(){
     let lo=Infinity,hi=-Infinity;
     for(const it of all){const val=metricValue(k,it);if(!isFinite(val))continue;lo=Math.min(lo,val);hi=Math.max(hi,val)}
     if(!isFinite(lo)){lo=0;hi=1}
-    if(lo===hi){hi=lo+1}
     ranges[k]={lo,hi}
   }
   const normVal=(k,val)=>{const r=ranges[k];return r?Math.max(0,Math.min(1,(val-r.lo)/(r.hi-r.lo))):0.5};
+  const xt=niceTicks(ranges[xk].lo,ranges[xk].hi,5),yt=niceTicks(ranges[yk].lo,ranges[yk].hi,5);
+  const xRange={lo:xt.lo,hi:xt.end},yRange={lo:yt.lo,hi:yt.end};
+  const pn=(v,r)=>Math.max(0,Math.min(1,(v-r.lo)/(r.hi-r.lo||1)));
+  const g=el("g",{});
+  host.append(g);
+  const p00=project(0,0,w,h),p10=project(1,0,w,h),p01=project(0,1,w,h),p11=project(1,1,w,h);
+  g.append(el("path",{d:`M${p00.x},${p00.y} L${p10.x},${p10.y} L${p11.x},${p11.y} L${p01.x},${p01.y} Z`,fill:"#ffffff",stroke:"none",opacity:"0.55"}));
+  for(const t of xt.ticks){
+    const x=pn(t,xRange);
+    const a=project(x,0,w,h),b=project(x,1,w,h);
+    const major=t===xt.lo||t===xt.end;
+    g.append(el("line",{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:major?"#cfd8d0":"#e8eee7","stroke-width":major?1.2:1}));
+    const c=project(x,0,w,h);
+    const label=el("text",{x:c.x,y:c.y+16,"text-anchor":"middle",fill:major?"#5e6d67":"#8b9690","font-size":"10.5","font-weight":major?"600":"400"},METRICS[xk].tick(t));
+    g.append(label);
+  }
+  for(const t of yt.ticks){
+    const y=pn(t,yRange);
+    const a=project(0,y,w,h),b=project(1,y,w,h);
+    const major=t===yt.lo||t===yt.end;
+    g.append(el("line",{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:major?"#cfd8d0":"#e8eee7","stroke-width":major?1.2:1}));
+    const c=project(0,y,w,h);
+    const label=el("text",{x:c.x-10,y:c.y+3.5,"text-anchor":"end",fill:major?"#5e6d67":"#8b9690","font-size":"10.5","font-weight":major?"600":"400"},METRICS[yk].tick(t));
+    g.append(label);
+  }
+  g.append(el("path",{d:`M${p00.x},${p00.y} L${p10.x},${p10.y} L${p11.x},${p11.y} L${p01.x},${p01.y} Z`,fill:"none",stroke:"#c3cec5","stroke-width":"1.4"}));
   const colorFor=(it)=>{if(it.__subject)return COLORS.subject;const t=normVal(ck,metricValue(ck,it));const hue=200-160*t;return `hsl(${hue} 45% ${50-12*t}%)`};
   const pts=all.map(it=>{
-    const px=normVal(xk,metricValue(xk,it));
-    const py=normVal(yk,metricValue(yk,it));
-    const pz=0;
-    return{...it,px,py,pz,color:colorFor(it),proj:project3(px,py,pz,w,h)}
-  }).sort((a,b)=>a.proj.depth-b.proj.depth);
-  ctx.strokeStyle="#dfe6df";ctx.lineWidth=1;
-  const gridN=4;
-  for(let i=0;i<=gridN;i++){
-    const t=i/gridN;
-    const a=project3(t,0,0,w,h),b=project3(t,1,0,w,h);
-    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=i===0||i===gridN?"#cfd8d0":"#e8eee7";ctx.stroke();
-    const c=project3(0,t,0,w,h),d=project3(1,t,0,w,h);
-    ctx.beginPath();ctx.moveTo(c.x,c.y);ctx.lineTo(d.x,d.y);ctx.stroke();
-  }
-  const p00=project3(0,0,0,w,h),p10=project3(1,0,0,w,h),p01=project3(0,1,0,w,h),p11=project3(1,1,0,w,h);
-  ctx.strokeStyle="#c3cec5";ctx.lineWidth=1.4;
-  ctx.beginPath();ctx.moveTo(p00.x,p00.y);ctx.lineTo(p10.x,p10.y);ctx.lineTo(p11.x,p11.y);ctx.lineTo(p01.x,p01.y);ctx.closePath();ctx.stroke();
-  ctx.font="11px Inter,system-ui,sans-serif";ctx.fillStyle="#71807c";ctx.textAlign="center";
-  const xc=project3(0.5,-0.075,0,w,h);
-  ctx.fillText(METRICS[xk].label,xc.x,xc.y+6);
-  const yc=project3(-0.08,0.5,0,w,h);
-  ctx.save();ctx.translate(yc.x-6,yc.y);ctx.rotate(-Math.PI/2+chart.spin*0.35);ctx.fillText(METRICS[yk].label,0,0);ctx.restore();
+    const px=pn(metricValue(xk,it),xRange);
+    const py=pn(metricValue(yk,it),yRange);
+    return{...it,px,py,color:colorFor(it),p:project(px,py,w,h)}
+  }).sort((a,b)=>a.p.y-b.p.y);
   for(const p of pts){
     const isSubject=!!p.__subject;
-    const r=isSubject?10:5.5;
-    ctx.beginPath();ctx.arc(p.proj.x,p.proj.y,r,0,Math.PI*2);
     if(isSubject){
-      ctx.fillStyle=p.color;ctx.fill();
-      ctx.strokeStyle="#7a5a00";ctx.lineWidth=2.5;ctx.stroke();
-      ctx.beginPath();ctx.arc(p.proj.x,p.proj.y,r+5,0,Math.PI*2);ctx.strokeStyle="rgba(224,161,0,.35)";ctx.lineWidth=1.5;ctx.stroke();
+      g.append(el("circle",{cx:p.p.x,cy:p.p.y,r:13,fill:"none",stroke:"rgba(224,161,0,.30)","stroke-width":2}));
+      g.append(el("circle",{cx:p.p.x,cy:p.p.y,r:8.5,fill:p.color,stroke:"#7a5a00","stroke-width":2.5}));
     }else{
-      ctx.fillStyle=p.color;ctx.globalAlpha=0.85;ctx.fill();ctx.globalAlpha=1;
-      ctx.strokeStyle="rgba(255,255,255,.8)";ctx.lineWidth=1;ctx.stroke();
+      g.append(el("circle",{cx:p.p.x,cy:p.p.y,r:5.5,fill:p.color,stroke:"#ffffff","stroke-width":1,opacity:"0.88"}));
     }
   }
   const subj=pts.find(p=>p.__subject);
   if(subj){
-    ctx.font="bold 12px Inter,system-ui,sans-serif";ctx.textAlign="left";
-    const tx=subj.proj.x+16,ty=subj.proj.y+4;
-    ctx.fillStyle="rgba(255,255,255,.92)";ctx.strokeStyle="#e6d8ae";ctx.lineWidth=1;
-    const tw=ctx.measureText("Subject").width+12;
-    ctx.beginPath();ctx.roundRect(tx-6,ty-12,tw,18,4);ctx.fill();ctx.stroke();
-    ctx.fillStyle="#7a5a00";ctx.fillText("Subject",tx,ty+1);
+    const tx=subj.p.x+18,ty=subj.p.y+4,tw=58;
+    g.append(el("rect",{x:tx-6,y:ty-13,width:tw,height:19,rx:4,fill:"rgba(255,255,255,.94)",stroke:"#e6d8ae","stroke-width":1}));
+    g.append(el("text",{x:tx,y:ty,fill:"#7a5a00","font-size":"11","font-weight":"700"},"Subject"));
   }
-  ctx.font="10.5px Inter,system-ui,sans-serif";ctx.textAlign="left";ctx.fillStyle="#5e6d67";
-  ctx.fillText(`${pts.length-1} comparables · drag to tilt & rotate · wheel to zoom · double-click to reset`,14,h-12);
-  ctx.textAlign="right";ctx.fillStyle="#87918c";
-  ctx.fillText(`colour: ${METRICS[ck].label}`,w-14,h-12);
+  const xMid=project(0.5,0,w,h),yMid=project(0,0.5,w,h);
+  g.append(el("text",{x:xMid.x,y:xMid.y+42,"text-anchor":"middle",fill:"#5e6d67","font-size":"11","font-weight":"600"},METRICS[xk].label));
+  const yl=el("text",{x:yMid.x-46,y:yMid.y,"text-anchor":"middle",fill:"#5e6d67","font-size":"11","font-weight":"600"},METRICS[yk].label);
+  yl.setAttribute("transform",`rotate(-90 ${yMid.x-46} ${yMid.y})`);
+  g.append(yl);
+  const foot=el("text",{x:12,y:h-10,fill:"#5e6d67","font-size":"10.5"},`${pts.length-1} comparables · drag to tilt & rotate · wheel to zoom · double-click to reset`);
+  g.append(foot);
+  const ckText=el("text",{x:w-12,y:h-10,"text-anchor":"end",fill:"#87918c","font-size":"10.5"},`colour: ${METRICS[ck].label}`);
+  g.append(ckText);
 }
 function buildChartPanel(){
   const keys=Object.keys(METRICS);
@@ -157,7 +170,7 @@ function buildChartPanel(){
     <h3>Comparable cloud</h3>
     <p class="desc">Each point is a listing in your library. The gold ring is the subject property at the advised midpoint. Drag to tilt and rotate the plane, scroll to zoom, double-click to reset. Hiding a parameter only affects the chart — the estimate above does not change.</p>
     <div class="chartwrap">
-      <canvas id="chart" aria-label="2D scatter of comparables versus subject property, viewable at an angle"></canvas>
+      <svg id="chart" role="img" aria-label="2D scatter of comparables versus subject property, viewable at an angle"></svg>
       <div class="legend" id="legend">${keys.map(k=>`<label><input type="checkbox" data-metric="${k}" ${chart.visible[k]?"checked":""}> <span class="swatch" data-swatch="${k}"></span>${METRICS[k].label}</label>`).join("")}</div>
       <div class="chartctl">
         <label>X <select id="xMetric">${opts(chart.xMetric)}</select></label>
@@ -179,27 +192,27 @@ function updateAxisNotes(){
     : `All numeric dimensions are plotted. Toggling a parameter only hides it from the chart; the estimate stays identical.`;
 }
 function wireChart(){
-  const canvas=document.getElementById("chart");
-  if(!canvas)return;
-  paintSwatches();updateAxisNotes();requestAnimationFrame(drawChart);
+  const svg=document.getElementById("chart");
+  if(!svg)return;
+  paintSwatches();updateAxisNotes();requestAnimationFrame(renderChart);
   let drag=null;
-  canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY};canvas.classList.add("drag")});
-  canvas.addEventListener("pointermove",e=>{
+  svg.addEventListener("pointerdown",e=>{svg.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY};svg.classList.add("drag")});
+  svg.addEventListener("pointermove",e=>{
     if(!drag)return;
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};
     chart.spin+=dx*0.01;
     chart.tilt=Math.max(0.05,Math.min(1.45,chart.tilt-dy*0.01));
-    drawChart();
+    renderChart();
   });
-  const stop=()=>{drag=null;canvas.classList.remove("drag")};
-  canvas.addEventListener("pointerup",stop);canvas.addEventListener("pointercancel",stop);canvas.addEventListener("pointerleave",stop);
-  canvas.addEventListener("wheel",e=>{e.preventDefault();chart.zoom=Math.max(0.6,Math.min(2.4,chart.zoom*(e.deltaY<0?1.08:0.92)));drawChart()},{passive:false});
-  canvas.addEventListener("dblclick",()=>{chart.tilt=0.55;chart.spin=-0.35;chart.zoom=1;drawChart()});
+  const stop=()=>{drag=null;svg.classList.remove("drag")};
+  svg.addEventListener("pointerup",stop);svg.addEventListener("pointercancel",stop);svg.addEventListener("pointerleave",stop);
+  svg.addEventListener("wheel",e=>{e.preventDefault();chart.zoom=Math.max(0.6,Math.min(2.4,chart.zoom*(e.deltaY<0?1.08:0.92)));renderChart()},{passive:false});
+  svg.addEventListener("dblclick",()=>{chart.tilt=0.55;chart.spin=-0.35;chart.zoom=1;renderChart()});
   const reset=document.getElementById("resetView");
-  if(reset)reset.onclick=()=>{chart.tilt=0.55;chart.spin=-0.35;chart.zoom=1;drawChart()};
-  document.getElementById("legend").querySelectorAll("input[data-metric]").forEach(el=>el.addEventListener("change",()=>{chart.visible[el.dataset.metric]=el.checked;paintSwatches();updateAxisNotes();drawChart()}));
-  for(const id of["xMetric","yMetric","colorMetric"]){const sel=document.getElementById(id);if(!sel)continue;sel.addEventListener("change",()=>{chart[id]=sel.value;drawChart();updateAxisNotes()})}
-  window.addEventListener("resize",drawChart);
+  if(reset)reset.onclick=()=>{chart.tilt=0.55;chart.spin=-0.35;chart.zoom=1;renderChart()};
+  document.getElementById("legend").querySelectorAll("input[data-metric]").forEach(el=>el.addEventListener("change",()=>{chart.visible[el.dataset.metric]=el.checked;paintSwatches();updateAxisNotes();renderChart()}));
+  for(const id of["xMetric","yMetric","colorMetric"]){const sel=document.getElementById(id);if(!sel)continue;sel.addEventListener("change",()=>{chart[id]=sel.value;renderChart();updateAxisNotes()})}
+  window.addEventListener("resize",renderChart);
 }
 document.getElementById("runEstimate").onclick=async e=>{const b=e.currentTarget;if(!comps.length){toast("Add at least one priced listing first.");showTab("comps");return}const subjectText=document.getElementById("subjectText").value.trim();if(!subjectText){toast("Paste the subject property's listing text first.");return}b.disabled=true;b.textContent="Comparing…";try{const system=`You are a cautious Indonesian property listing-price advisor. The office has ONLY asking-price listing comparables, no verified transaction data. Never call this a deal price, transaction estimate, fair market value or verified AVM. Use only supplied facts and comps. Do not invent facts or outside market data. Prioritize same type, nearest location, similar land/building area, rooms, road access and condition. First extract the subject property from the supplied listing text (ignoring any price in it), then compare it to the comparable listings. Respond JSON only: {"subject":{...extracted fields...},"suggestedLow":positive integer rupiah,"suggestedAsk":positive integer rupiah,"suggestedHigh":positive integer rupiah,"confidence":"low|medium|high","comparableIds":[ids actually used],"rationale":"short","caveats":[short limitations]}. Subject fields: title,propertyType,city,district,subdistrict,landAreaSqm,buildingAreaSqm,bedrooms,bathrooms,floors,roadAccess,condition,certificate. Low<=ask<=high. If fewer than 3 relevant comps or key facts are missing, use low confidence. These are advisory asking prices, not transaction prices.`;const d=await deepseek([{role:"system",content:system},{role:"user",content:JSON.stringify({task:"Extract the subject property, then estimate a listing asking-price range",subjectListingText:subjectText,comparableListings:comps.slice(0,80),currency:"IDR"})}],2500);const low=Number(d.suggestedLow),ask=Number(d.suggestedAsk),high=Number(d.suggestedHigh);if(!(low>0&&ask>=low&&high>=ask))throw Error("The model returned an invalid price range; retry.");let ids=Array.isArray(d.comparableIds)?d.comparableIds.filter(id=>comps.some(c=>c.id===id)):[];let conf=["low","medium","high"].includes(d.confidence)?d.confidence:"low";if(comps.length<3)conf="low";else if(comps.length<5&&conf==="high")conf="medium";lastResult={low,ask,high,ids,conf,rationale:String(d.rationale||"Based on the reviewed listings."),caveats:Array.isArray(d.caveats)?d.caveats:[],subject:d.subject||null};showResult()}catch(err){toast(err.message||"Estimate failed.")}finally{b.disabled=false;b.innerHTML="✦ Get asking-price advice →"}};
 function showResult(){

@@ -39,9 +39,13 @@ document.getElementById("runEstimate").onclick=async e=>{const b=e.currentTarget
 function showResult(){
   const r=lastResult;
   const used=comps.filter(c=>r.ids.includes(c.id));
-  const subj=r.subject
-    ? `<div class="evidence"><b>Subject property</b><p>${esc([subj.propertyType,subj.subdistrict,subj.district,subj.city].filter(Boolean).join(" · ")||"Details extracted from pasted text")}<br>LT ${fmt(subj.landAreaSqm)} m² · LB ${fmt(subj.buildingAreaSqm)} m² · ${fmt(subj.bedrooms)} KT · ${fmt(subj.bathrooms)} KM</p></div>`
-    : "";
+  const s=r.subject;
+  let subjHtml="";
+  if(s){
+    const place=[s.subdistrict,s.district,s.city].filter(Boolean).join(" · ")||"Details extracted from pasted text";
+    const line=`LT ${fmt(s.landAreaSqm)} m² · LB ${fmt(s.buildingAreaSqm)} m² · ${fmt(s.bedrooms)} KT · ${fmt(s.bathrooms)} KM`;
+    subjHtml=`<div class="evidence"><b>Subject property</b><p>${esc(place)}<br>${line}</p></div>`;
+  }
   const evidence = used.length
     ? used.map(c=>`<p>${esc(c.title)} · ${esc(loc(c))}<br><strong>${money(c.askingPrice)}</strong></p>`).join("")
     : "<p>Model did not identify specific comparables. Review the supplied set.</p>";
@@ -53,7 +57,7 @@ function showResult(){
       <div class="range"><span>${money(r.low)}</span><span>—</span><span>${money(r.high)}</span></div>
       <div class="suggest"><small>INDICATIVE ASKING PRICE</small><b>${money(r.ask)}</b></div>
       <p class="desc" style="margin-top:12px">${esc(r.rationale)}</p>
-      ${subj}
+      ${subjHtml}
       <div class="evidence"><b>Comparable evidence · ${used.length} used</b>${evidence}</div>
       ${caveats}
       <div class="caveat">Asking-price listings only—not confirmed deals. Verify details and use agent judgment before sharing with a client.</div>

@@ -10,6 +10,9 @@
 #chart{display:block;width:100%;height:auto;aspect-ratio:16/10;min-height:380px;cursor:grab;touch-action:none;background:#ffffff;user-select:none}
 #chart.drag{cursor:grabbing}
 #chart text{font-family:Inter,system-ui,sans-serif;pointer-events:none}
+#chart .pt{cursor:pointer}
+#chart .hit{fill:transparent;cursor:pointer}
+#chart .hit:focus-visible{outline:none}
 .legend{display:flex;gap:16px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);background:white;font-size:10.5px;color:#5e6d67}
 .legend label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;padding:3px 4px;border-radius:5px}
 .legend label:hover{background:#f2f5f2}
@@ -32,7 +35,24 @@
 .modal .chk{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:11px;color:#4e5c56}
 .modal .chk input{margin:0;accent-color:var(--blue)}
 .modal .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
-@media(max-width:700px){.shell{padding:0 15px}.top{height:60px}.hero{display:block;padding:26px 0 20px}.warning{max-width:none;margin-top:14px}.tabs{gap:14px}.tabs button{font-size:10px}.local{font-size:8px}.panel{padding:15px}.row{align-items:stretch}.row .btn{white-space:nowrap}.grid{grid-template-columns:1fr}.edit{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{padding-left:0;gap:8px}.loc{padding-left:0}.footer{display:block;line-height:2}.footer span{display:block}.sectiontop{align-items:start;gap:8px;flex-wrap:wrap}.sectiontop .btn{min-height:30px;padding:0 8px;font-size:9px}.legend{gap:10px;font-size:9.5px}.chartpanel{padding:14px}#chart{min-height:320px}}
+.tip{position:fixed;z-index:20;pointer-events:none;background:#ffffff;border:1px solid #d8e0d8;border-radius:8px;box-shadow:0 10px 28px rgba(30,50,45,.16);padding:9px 11px;font-size:11px;color:#26332f;max-width:260px;line-height:1.45}
+.tip .h{font-weight:700;font-size:11px;margin-bottom:4px;color:#2d5d50;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.tip .h span:last-child{font-weight:700;color:#315f69}
+.tip .r{display:flex;justify-content:space-between;gap:10px;font-size:10.5px;color:#5e6d67}
+.tip .r b{font-weight:600;color:#26332f}
+.tip .m{color:#87918c;font-size:10px;margin-top:4px}
+.detailpanel{margin-top:12px;border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
+.detailpanel .dh{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#f4f7f3;border-bottom:1px solid var(--line)}
+.detailpanel .dh b{flex:1;font-size:13px;color:#2d5d50}
+.detailpanel .dh button{border:0;background:none;color:#71807c;font-size:16px;padding:0 4px;cursor:pointer}
+.detailgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 18px;padding:12px 14px;font-size:11.5px}
+.detailgrid .it{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #edf0eb;padding:4px 0}
+.detailgrid .it span:first-child{color:#71807c}
+.detailgrid .it span:last-child{font-weight:600;color:#26332f;text-align:right}
+.detailgrid .wide{grid-column:1/-1}
+.detailgrid .wide .it{flex-direction:column;align-items:flex-start;gap:2px}
+.detailgrid .wide .it span:last-child{text-align:left;font-weight:400;white-space:pre-wrap}
+@media(max-width:700px){.shell{padding:0 15px}.top{height:60px}.hero{display:block;padding:26px 0 20px}.warning{max-width:none;margin-top:14px}.tabs{gap:14px}.tabs button{font-size:10px}.local{font-size:8px}.panel{padding:15px}.row{align-items:stretch}.row .btn{white-space:nowrap}.grid{grid-template-columns:1fr}.edit{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{padding-left:0;gap:8px}.loc{padding-left:0}.footer{display:block;line-height:2}.footer span{display:block}.sectiontop{align-items:start;gap:8px;flex-wrap:wrap}.sectiontop .btn{min-height:30px;padding:0 8px;font-size:9px}.legend{gap:10px;font-size:9.5px}.chartpanel{padding:14px}#chart{min-height:320px}.detailgrid{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 12px}.detailpanel .dh{padding:8px 12px}.tip{max-width:220px}}
 </style>
 </head>
 <body><div class="shell">
@@ -67,10 +87,15 @@ const STORE="listing-advisor.comps.v1", KEY="listing-advisor.deepseek-key.v1", A
 const TYPES={house:"House",apartment:"Apartment",land:"Land",shophouse:"Shophouse",commercial:"Commercial",other:"Other"};
 const METRICS={price:{label:"Asking price",get:c=>Number(c.askingPrice)||0,fmt:v=>money(v),tick:v=>v>=1e9?(v/1e9).toFixed(v%1e9===0?0:2)+" M":v>=1e6?(v/1e6).toFixed(v%1e6===0?0:1)+" jt":String(Math.round(v))},land:{label:"Land area (m²)",get:c=>Number(c.landAreaSqm)||0,fmt:v=>fmt(v)+" m²",tick:v=>Number(v).toFixed(v%1===0?0:1)},building:{label:"Building area (m²)",get:c=>Number(c.buildingAreaSqm)||0,fmt:v=>fmt(v)+" m²",tick:v=>Number(v).toFixed(v%1===0?0:1)},rooms:{label:"Bedrooms",get:c=>Number(c.bedrooms)||0,fmt:v=>fmt(v)+" KT",tick:v=>Number(v).toFixed(v%1===0?0:1)},baths:{label:"Bathrooms",get:c=>Number(c.bathrooms)||0,fmt:v=>fmt(v)+" KM",tick:v=>Number(v).toFixed(v%1===0?0:1)}};
 const COLORS={price:"#315f69",land:"#c78239",building:"#35785f",rooms:"#8a5a9e",baths:"#a24b4b",subject:"#e0a100"};
-let comps=read(STORE,[]), lastResult=null, sortMode="new";
+let comps=read(STORE,[]), lastResult=null, sortMode="new", selectedPoint=null;
 const chart={view:null,xMetric:"land",yMetric:"price",colorMetric:"rooms",visible:{price:true,land:true,building:true,rooms:true,baths:true}};
 function read(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}function save(){localStorage.setItem(STORE,JSON.stringify(comps));render()}
-function money(v){return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(v)||0)}function fmt(v){return v==null||v===""?"—":new Intl.NumberFormat("id-ID").format(v)}function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function loc(x){return [x.subdistrict,x.district,x.city].filter(Boolean).join(", ")||"Location not specified"}function toast(s){const t=document.getElementById("toast");t.textContent=s;t.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.hidden=true,4500)}
+function money(v){return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(v)||0)}
+function fmt(v){return v==null||v===""?"—":new Intl.NumberFormat("id-ID").format(v)}
+function compactRp(v){v=Number(v)||0;if(v>=1e9){const x=v/1e9;return (x>=10?x.toFixed(0):x.toFixed(2).replace(/\.?0+$/,""))+" M"}if(v>=1e6){const x=v/1e6;return (x>=100?x.toFixed(0):x.toFixed(1).replace(/\.?0+$/,""))+" jt"}if(v>=1e3){return Math.round(v/1e3)+" rb"}return String(Math.round(v))}
+function compactNum(v){v=Number(v)||0;return Number.isInteger(v)?String(v):v.toFixed(1).replace(/\.?0+$/,"")}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function loc(x){return [x.subdistrict,x.district,x.city].filter(Boolean).join(", ")||"Location not specified"}
+function toast(s){const t=document.getElementById("toast");t.textContent=s;t.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.hidden=true,4500)}
 function field(label,key,value,type="text",options){return `<label class="field">${label}${options?`<select data-key="${key}">${options.map(([v,l])=>`<option value="${v}" ${String(value??"")===v?"selected":""}>${l}</option>`).join("")}</select>`:`<input data-key="${key}" type="${type}" value="${esc(value??"")}" ${type==="number"?'min="0"':''}>`}</label>`}
 function sortedList(arr){
   const a=arr.slice();
@@ -157,8 +182,8 @@ function clampView(v,b,fitSpanX,fitSpanY){
   let spanX=Math.max(minSpanX,Math.min(fitSpanX,v.xHi-v.xLo));
   let spanY=Math.max(minSpanY,Math.min(fitSpanY,v.yHi-v.yLo));
   let cx=(v.xLo+v.xHi)/2,cy=(v.yLo+v.yHi)/2;
-  const marginX=fitSpanX*0.5+ (b.xHi-b.xLo)*0.12;
-  const marginY=fitSpanY*0.5+ (b.yHi-b.yLo)*0.12;
+  const marginX=fitSpanX*0.5+(b.xHi-b.xLo)*0.12;
+  const marginY=fitSpanY*0.5+(b.yHi-b.yLo)*0.12;
   const loX=b.xLo-marginX,hiX=b.xHi+marginX;
   const loY=b.yLo-marginY,hiY=b.yHi+marginY;
   cx=Math.max(loX+spanX/2,Math.min(hiX-spanX/2,cx));
@@ -228,7 +253,7 @@ function renderChart(){
   }
 
   const colorFor=(it)=>{if(it.__subject)return COLORS.subject;const t=Math.max(0,Math.min(1,(metricValue(ck,it)-b.cLo)/(b.cHi-b.cLo||1)));const hue=200-160*t;return `hsl(${hue} 45% ${50-12*t}%)`};
-  const items=comps.slice(0,250).concat(lastResult.subject?[{__subject:true,...lastResult.subject,askingPrice:lastResult.ask}]:[]);
+  const items=comps.slice(0,250).concat(lastResult.subject?[{__subject:true,...lastResult.subject,askingPrice:lastResult.ask,id:"__subject__"}]:[]);
   const pts=items.map(it=>{
     const xv=metricValue(xk,it),yv=metricValue(yk,it);
     return{...it,color:colorFor(it),sx:xToPx(xv),sy:yToPx(yv),inView:xv>=axLo&&xv<=axHi&&yv>=ayLo&&yv<=ayHi}
@@ -237,12 +262,17 @@ function renderChart(){
   for(const p of pts){
     if(!p.inView)continue;
     const isSubject=!!p.__subject;
+    const r=isSubject?8:5;
+    const wrap=el("g",{class:"pt",tabindex:"0",role:"button","aria-label":isSubject?"Subject property":(p.title||"Comparable")});
+    wrap.dataset.pid=String(p.id||"");
     if(isSubject){
-      g.append(el("circle",{cx:p.sx,cy:p.sy,r:13,fill:"none",stroke:"rgba(224,161,0,.30)","stroke-width":2}));
-      g.append(el("circle",{cx:p.sx,cy:p.sy,r:8,fill:p.color,stroke:"#7a5a00","stroke-width":2.5}));
+      wrap.append(el("circle",{cx:p.sx,cy:p.sy,r:13,fill:"none",stroke:"rgba(224,161,0,.30)","stroke-width":2}));
+      wrap.append(el("circle",{cx:p.sx,cy:p.sy,r,fill:p.color,stroke:"#7a5a00","stroke-width":2.5}));
     }else{
-      g.append(el("circle",{cx:p.sx,cy:p.sy,r:5,fill:p.color,stroke:"#ffffff","stroke-width":1,opacity:"0.88"}));
+      wrap.append(el("circle",{cx:p.sx,cy:p.sy,r,fill:p.color,stroke:"#ffffff","stroke-width":1,opacity:"0.88"}));
     }
+    wrap.append(el("circle",{class:"hit",cx:p.sx,cy:p.sy,r:12,fill:"transparent"}));
+    g.append(wrap);
   }
 
   const subj=pts.find(p=>p.__subject&&p.inView);
@@ -258,16 +288,99 @@ function renderChart(){
   g.append(yl);
 
   const shown=pts.filter(p=>p.inView).length-(subj?1:0);
-  g.append(el("text",{x:padL,y:h-8,fill:"#87918c","font-size":"10"},`${shown} of ${pts.length-(subj?1:0)} comps in view`));
+  g.append(el("text",{x:padL,y:h-8,fill:"#87918c","font-size":"10"},`${shown} of ${pts.length-(subj?1:0)} comps in view · hover or tap a point`));
   g.append(el("text",{x:padL+plotW,y:padT-5,"text-anchor":"end",fill:"#87918c","font-size":"10"},`colour: ${METRICS[ck].label}`));
+
+  host.querySelectorAll(".pt").forEach(node=>{
+    const pid=node.dataset.pid;
+    const item=items.find(x=>String(x.id||"")===pid);
+    if(!item)return;
+    node.addEventListener("pointerenter",e=>showTip(item,e));
+    node.addEventListener("pointermove",e=>positionTip(e));
+    node.addEventListener("pointerleave",hideTip);
+    node.addEventListener("focus",()=>showTip(item,null,node));
+    node.addEventListener("blur",hideTip);
+    node.addEventListener("click",e=>{e.stopPropagation();openDetail(item)});
+    node.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openDetail(item)}});
+  });
 }
+
+let tipEl=null;
+function ensureTip(){if(!tipEl){tipEl=document.createElement("div");tipEl.className="tip";tipEl.hidden=true;document.body.append(tipEl)}return tipEl}
+function tipHTML(it){
+  const isSub=!!it.__subject;
+  const price=isSub?compactRp(lastResult.ask):compactRp(it.askingPrice);
+  const rows=[
+    ["Type",TYPES[it.propertyType]||"Property"],
+    ["LT / LB",`${compactNum(it.landAreaSqm)} / ${compactNum(it.buildingAreaSqm)} m²`],
+    ["KT / KM",`${compactNum(it.bedrooms)} / ${compactNum(it.bathrooms)}`]
+  ];
+  return `<div class="h"><span>${isSub?"Subject property":"Asking"}</span><span>${price}</span></div>
+    <div class="r"><span>Location</span><b>${esc(loc(it))}</b></div>
+    ${rows.map(([k,v])=>`<div class="r"><span>${k}</span><b>${esc(v)}</b></div>`).join("")}
+    <div class="m">${isSub?"Advised midpoint":"Click for full details"}</div>`;
+}
+function showTip(item,ev,node){
+  const t=ensureTip();
+  t.innerHTML=tipHTML(item);
+  t.hidden=false;
+  if(ev)positionTip(ev);
+  else if(node){
+    const r=node.getBoundingClientRect();
+    t.style.left=Math.min(window.innerWidth-t.offsetWidth-8,r.left)+"px";
+    t.style.top=Math.max(8,r.top-t.offsetHeight-8)+"px";
+  }
+}
+function positionTip(ev){
+  if(!tipEl||tipEl.hidden)return;
+  const pad=12;
+  let x=ev.clientX+14,y=ev.clientY+14;
+  const w=tipEl.offsetWidth,h=tipEl.offsetHeight;
+  if(x+w+pad>window.innerWidth)x=ev.clientX-w-14;
+  if(y+h+pad>window.innerHeight)y=ev.clientY-h-14;
+  tipEl.style.left=Math.max(pad,x)+"px";
+  tipEl.style.top=Math.max(pad,y)+"px";
+}
+function hideTip(){if(tipEl)tipEl.hidden=true}
+function openDetail(item){
+  selectedPoint=String(item.id||"");
+  renderDetail(item);
+}
+function renderDetail(item){
+  const host=document.getElementById("chartHost");
+  const wrap=document.getElementById("detailHost")||(()=>{const d=document.createElement("div");d.id="detailHost";host.append(d);return d})();
+  const isSub=!!item.__subject;
+  const place=[item.subdistrict,item.district,item.city].filter(Boolean).join(", ")||"—";
+  const rows=[
+    ["Asking price",isSub?`${compactRp(lastResult.ask)} (advised midpoint)`:compactRp(item.askingPrice)],
+    ["Location",place],
+    ["Type",TYPES[item.propertyType]||item.propertyType||"—"],
+    ["Land area",item.landAreaSqm!=null?compactNum(item.landAreaSqm)+" m²":"—"],
+    ["Building area",item.buildingAreaSqm!=null?compactNum(item.buildingAreaSqm)+" m²":"—"],
+    ["Bedrooms",item.bedrooms!=null?compactNum(item.bedrooms):"—"],
+    ["Bathrooms",item.bathrooms!=null?compactNum(item.bathrooms):"—"],
+    ["Floors",item.floors!=null?compactNum(item.floors):"—"],
+    ["Road access",item.roadAccess||"—"],
+    ["Condition",item.condition||"—"],
+    ["Certificate",item.certificate||"—"]
+  ];
+  const notes=item.notes?`<div class="wide"><div class="it"><span>Notes</span><span>${esc(item.notes)}</span></div></div>`:"";
+  const range=isSub?`<div class="wide"><div class="it"><span>Suggested range</span><span>${compactRp(lastResult.low)} – ${compactRp(lastResult.high)}</span></div></div>`:"";
+  wrap.innerHTML=`<div class="detailpanel">
+    <div class="dh"><b>${isSub?"Subject property · advised midpoint":"Comparable details"}</b><button id="closeDetail" title="Close">×</button></div>
+    <div class="detailgrid">${rows.map(([k,v])=>`<div class="it"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("")}${range}${notes}</div>
+  </div>`;
+  document.getElementById("closeDetail").onclick=()=>{wrap.remove();selectedPoint=null};
+  wrap.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
 function buildChartPanel(){
   const keys=Object.keys(METRICS);
   const opts=sel=>keys.map(k=>`<option value="${k}" ${k===sel?"selected":""}>${METRICS[k].label}</option>`).join("");
   return `<div class="chartpanel">
     <div class="eyebrow">WHERE THE PROPERTY STANDS</div>
     <h3>Comparable cloud</h3>
-    <p class="desc">Each point is a listing in your library. The gold ring is the subject property at the advised midpoint. Drag to pan, scroll or use +/− to zoom in freely; zoom out stops at the fitted view. Double-click or Fit restores it. Hiding a parameter only affects the chart — the estimate above does not change.</p>
+    <p class="desc">Each point is a listing in your library. The gold ring is the subject property at the advised midpoint. Hover a point for a compact summary, click for full details. Drag to pan, scroll or use +/− to zoom in freely; zoom out stops at the fitted view. Double-click or Fit restores it.</p>
     <div class="chartwrap">
       <svg id="chart" role="img" aria-label="2D scatter of comparables versus subject property"></svg>
       <div class="legend" id="legend">${keys.map(k=>`<label><input type="checkbox" data-metric="${k}" ${chart.visible[k]?"checked":""}> <span class="swatch" data-swatch="${k}"></span>${METRICS[k].label}</label>`).join("")}</div>
@@ -282,6 +395,7 @@ function buildChartPanel(){
       </div>
       <div class="axisnotes" id="axisnotes"></div>
     </div>
+    <div id="detailHost"></div>
   </div>`;
 }
 function paintSwatches(){document.querySelectorAll("[data-swatch]").forEach(e=>{const k=e.dataset.swatch;e.style.background=chart.visible[k]?({price:"#315f69",land:"#c78239",building:"#35785f",rooms:"#8a5a9e",baths:"#a24b4b"}[k]||"#9aa5a0"):"transparent";e.style.border=chart.visible[k]?"":"1.5px solid #c7cfc9"})}
@@ -375,13 +489,13 @@ function snapshotChartSvg(){
   const src=document.getElementById("chart");
   if(!src)return"";
   const clone=src.cloneNode(true);
+  clone.querySelectorAll(".hit").forEach(n=>n.remove());
   clone.setAttribute("xmlns",NS);
   clone.setAttribute("width","900");
   const vb=src.getAttribute("viewBox")||"0 0 900 560";
   clone.setAttribute("viewBox",vb);
   clone.removeAttribute("style");
-  const s=new XMLSerializer().serializeToString(clone);
-  return s;
+  return new XMLSerializer().serializeToString(clone);
 }
 
 function buildReportHTML(opts){

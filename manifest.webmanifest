@@ -1,1 +1,38 @@
-{"name":"Listing Price Advisor","short_name":"Listing Advisor","description":"Asking-price advice from reviewed Indonesian property listings.","start_url":"./","scope":"./","display":"standalone","background_color":"#f4f5f1","theme_color":"#f4f5f1","icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
+{
+  "name": "Listing Price Advisor",
+  "short_name": "LPA",
+  "description": "Indonesian property listing-price advice from your reviewed asking-price comparables.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f5f1",
+  "theme_color": "#315f69",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

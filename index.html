@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4f5f1"><meta name="description" content="Indonesian property listing-price advice from your reviewed asking-price comparables."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><title>Listing Price Advisor</title>
 <style>
-:root{font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#202b2b;background:#f4f5f1;--ink:#202b2b;--muted:#71807c;--line:#e0e5df;--paper:#fff;--blue:#315f69;--soft:#e9f1f0;--green:#35785f;--amber:#c78239;--red:#a24b4b}*{box-sizing:border-box}body{margin:0;min-width:320px}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #76a5a4;outline-offset:2px}.shell{max-width:1120px;margin:auto;padding:0 28px}.top{height:70px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px}.mark{display:grid;place-items:center;width:36px;height:36px;background:var(--blue);color:white;border-radius:10px 10px 10px 4px;font-size:18px}.brand b{display:block;font-size:13px}.brand small{color:var(--muted);font-size:8px;letter-spacing:.14em}.tag{background:#e9efea;color:#55726b;padding:6px 9px;border-radius:5px;font-size:8px;font-weight:800;letter-spacing:.09em}.hero{display:flex;align-items:end;justify-content:space-between;gap:24px;padding:35px 0 28px}.eyebrow{color:#71827c;font-size:9px;font-weight:800;letter-spacing:.13em}.hero h1{font:500 clamp(36px,5vw,52px)/1 Georgia,serif;letter-spacing:-.04em;margin:10px 0}.hero h1 em{color:var(--blue)}.hero p{max-width:510px;color:#667470;font-size:12px;margin:0}.warning{max-width:330px;padding:12px 14px;background:#eceee8;border:1px solid #e3e7df;border-radius:6px;color:#737e78;font-size:10px}.warning b{display:block;color:var(--ink);margin-bottom:3px}.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line)}.tabs button{display:flex;align-items:center;gap:8px;position:relative;padding:15px 4px;color:#83908b;border:0;background:none;font-size:11px;font-weight:700}.tabs button.on{color:#263c3b}.tabs button.on:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--blue)}.count{font-size:9px;background:#e8efea;padding:2px 7px;border-radius:10px}.local{margin-left:auto;align-self:center;color:#71827b;font-size:9px}.view{display:none;padding:22px 0}.view.on{display:block}.panel{background:white;border:1px solid var(--line);border-radius:7px;padding:20px;box-shadow:0 4px 18px #20342e08}.head{display:flex;gap:11px;align-items:center}.icon{width:34px;height:34px;display:grid;place-items:center;color:var(--blue);background:#e9f1ef;border-radius:7px}.head h2{font:500 21px Georgia,serif;margin:2px 0}.desc{font-size:10px;color:#74807a;margin:11px 0}.paste{width:100%;min-height:130px;resize:vertical;border:1px solid var(--line);background:#fbfcfa;border-radius:5px;padding:12px;font:11px/1.7 ui-monospace,monospace}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:11px}.muted{font-size:9px;color:#87918c}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:5px;background:white;color:#63736d;font-size:10px;font-weight:700}.primary{background:var(--blue);color:white;border-color:var(--blue)}.btn:disabled{opacity:.5;cursor:not-allowed}.section{margin-top:29px}.sectiontop{display:flex;justify-content:space-between;align-items:end}.section h2{font:500 24px Georgia,serif;margin:5px 0}.search{width:min(320px,100%);padding:8px;border:1px solid var(--line);border-radius:4px;font-size:10px}.list{display:grid;gap:8px;margin-top:12px}.card{background:white;border:1px solid var(--line);border-radius:6px;padding:12px}.cardtop{display:flex;align-items:center;gap:10px}.title{flex:1;min-width:70px;border:0;background:transparent;font-size:11px;font-weight:750;padding:2px}.price{font-size:12px;font-weight:750;color:#365c55;white-space:nowrap}.loc{font-size:9px;color:#85918b;padding-left:39px}.facts{display:flex;gap:13px;flex-wrap:wrap;color:#7a8781;font-size:9px;padding:9px 0 5px 39px}.chip{background:#edf2ed;color:#5b756c;padding:2px 6px;border-radius:3px}.remove{border:0;background:transparent;color:#a3ada6}.details{border-top:1px solid #edf0eb;margin:7px -12px -12px}.details summary{cursor:pointer;padding:8px 12px;color:#798680;font-size:9px;list-style:none}.edit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:4px 12px 13px}.field{display:flex;flex-direction:column;gap:3px;color:#68766f;font-size:9px}.field input,.field select{min-width:0;width:100%;height:31px;padding:5px 7px;border:1px solid var(--line);border-radius:4px;background:#fcfdfa;font-size:9px}.empty{padding:34px;text-align:center;color:#828d85;background:#fafbf8;border:1px dashed #d7dfd7;border-radius:5px;font-size:10px}.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.8fr);gap:15px;align-items:start}.result{background:#fff;border:1px solid var(--line);border-radius:7px;padding:18px}.result h3{font:500 20px Georgia,serif;margin:14px 0 8px}.range{display:flex;justify-content:space-between;gap:6px;color:#60736c;font-size:10px}.suggest{margin-top:11px;padding:11px;background:#eef3ed;border-left:2px solid #6c9680}.suggest small{display:block;color:#8e9992;font-size:8px;letter-spacing:.12em}.suggest b{font-size:20px;color:#2d5d50}.evidence{border-top:1px solid #edf0ec;padding:9px 0;font-size:9px}.evidence b{display:block}.caveat{padding:9px;margin-top:10px;background:#f6f4ed;color:#827863;font-size:9px}.footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:16px 0;margin-top:22px;color:#849087;font-size:8px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);max-width:90vw;padding:10px 14px;background:#314642;color:white;border-radius:5px;font-size:10px;z-index:2}.keybox{position:fixed;inset:0;background:#172b2a66;display:none;place-items:center;padding:20px;z-index:5}.keybox.open{display:grid}.keydialog{width:min(420px,100%);padding:20px;background:white;border-radius:8px}.keydialog input{width:100%;padding:10px;border:1px solid var(--line);border-radius:5px;margin:8px 0}.keydialog p{font-size:10px;color:var(--muted)}.subject{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line);background:#fbfcfa;border-radius:5px;padding:12px;font:11px/1.7 ui-monospace,monospace}
+:root{font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#202b2b;background:#f4f5f1;--ink:#202b2b;--muted:#71807c;--line:#e0e5df;--paper:#fff;--blue:#315f69;--soft:#e9f1f0;--green:#35785f;--amber:#c78239;--red:#a24b4b}*{box-sizing:border-box}body{margin:0;min-width:320px}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #76a5a4;outline-offset:2px}.shell{max-width:1120px;margin:auto;padding:0 28px}.top{height:70px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px}.mark{display:grid;place-items:center;width:36px;height:36px;background:var(--blue);color:white;border-radius:10px 10px 10px 4px;font-size:18px}.brand b{display:block;font-size:13px}.brand small{color:var(--muted);font-size:8px;letter-spacing:.14em}.tag{background:#e9efea;color:#55726b;padding:6px 9px;border-radius:5px;font-size:8px;font-weight:800;letter-spacing:.09em}.hero{display:flex;align-items:end;justify-content:space-between;gap:24px;padding:35px 0 28px}.eyebrow{color:#71827c;font-size:9px;font-weight:800;letter-spacing:.13em}.hero h1{font:500 clamp(36px,5vw,52px)/1 Georgia,serif;letter-spacing:-.04em;margin:10px 0}.hero h1 em{color:var(--blue)}.hero p{max-width:510px;color:#667470;font-size:12px;margin:0}.warning{max-width:330px;padding:12px 14px;background:#eceee8;border:1px solid #e3e7df;border-radius:6px;color:#737e78;font-size:10px}.warning b{display:block;color:var(--ink);margin-bottom:3px}.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line)}.tabs button{display:flex;align-items:center;gap:8px;position:relative;padding:15px 4px;color:#83908b;border:0;background:none;font-size:11px;font-weight:700}.tabs button.on{color:#263c3b}.tabs button.on:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--blue)}.count{font-size:9px;background:#e8efea;padding:2px 7px;border-radius:10px}.local{margin-left:auto;align-self:center;color:#71827b;font-size:9px}.view{display:none;padding:22px 0}.view.on{display:block}.panel{background:white;border:1px solid var(--line);border-radius:7px;padding:20px;box-shadow:0 4px 18px #20342e08}.head{display:flex;gap:11px;align-items:center}.icon{width:34px;height:34px;display:grid;place-items:center;color:var(--blue);background:#e9f1ef;border-radius:7px}.head h2{font:500 21px Georgia,serif;margin:2px 0}.desc{font-size:10px;color:#74807a;margin:11px 0}.paste{width:100%;min-height:130px;resize:vertical;border:1px solid var(--line);background:#fbfcfa;border-radius:5px;padding:12px;font:11px/1.7 ui-monospace,monospace}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:11px}.muted{font-size:9px;color:#87918c}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:5px;background:white;color:#63736d;font-size:10px;font-weight:700}.primary{background:var(--blue);color:white;border-color:var(--blue)}.btn:disabled{opacity:.5;cursor:not-allowed}.section{margin-top:29px}.sectiontop{display:flex;justify-content:space-between;align-items:end}.section h2{font:500 24px Georgia,serif;margin:5px 0}.search{width:min(320px,100%);padding:8px;border:1px solid var(--line);border-radius:4px;font-size:10px}.sortsel{height:32px;padding:3px 8px;border:1px solid var(--line);border-radius:5px;font-size:10.5px;background:white}.list{display:grid;gap:8px;margin-top:12px}.card{background:white;border:1px solid var(--line);border-radius:6px;padding:12px}.cardtop{display:flex;align-items:center;gap:10px}.title{flex:1;min-width:70px;border:0;background:transparent;font-size:11px;font-weight:750;padding:2px}.price{font-size:12px;font-weight:750;color:#365c55;white-space:nowrap}.loc{font-size:9px;color:#85918b;padding-left:39px}.facts{display:flex;gap:13px;flex-wrap:wrap;color:#7a8781;font-size:9px;padding:9px 0 5px 39px}.chip{background:#edf2ed;color:#5b756c;padding:2px 6px;border-radius:3px}.remove{border:0;background:transparent;color:#a3ada6}.details{border-top:1px solid #edf0eb;margin:7px -12px -12px}.details summary{cursor:pointer;padding:8px 12px;color:#798680;font-size:9px;list-style:none}.edit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:4px 12px 13px}.field{display:flex;flex-direction:column;gap:3px;color:#68766f;font-size:9px}.field input,.field select{min-width:0;width:100%;height:31px;padding:5px 7px;border:1px solid var(--line);border-radius:4px;background:#fcfdfa;font-size:9px}.empty{padding:34px;text-align:center;color:#828d85;background:#fafbf8;border:1px dashed #d7dfd7;border-radius:5px;font-size:10px}.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.8fr);gap:15px;align-items:start}.result{background:#fff;border:1px solid var(--line);border-radius:7px;padding:18px}.result h3{font:500 20px Georgia,serif;margin:14px 0 8px}.range{display:flex;justify-content:space-between;gap:6px;color:#60736c;font-size:10px}.suggest{margin-top:11px;padding:11px;background:#eef3ed;border-left:2px solid #6c9680}.suggest small{display:block;color:#8e9992;font-size:8px;letter-spacing:.12em}.suggest b{font-size:20px;color:#2d5d50}.evidence{border-top:1px solid #edf0ec;padding:9px 0;font-size:9px}.evidence b{display:block}.caveat{padding:9px;margin-top:10px;background:#f6f4ed;color:#827863;font-size:9px}.footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:16px 0;margin-top:22px;color:#849087;font-size:8px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);max-width:90vw;padding:10px 14px;background:#314642;color:white;border-radius:5px;font-size:10px;z-index:2}.keybox{position:fixed;inset:0;background:#172b2a66;display:none;place-items:center;padding:20px;z-index:5}.keybox.open{display:grid}.keydialog{width:min(420px,100%);padding:20px;background:white;border-radius:8px}.keydialog input{width:100%;padding:10px;border:1px solid var(--line);border-radius:5px;margin:8px 0}.keydialog p{font-size:10px;color:var(--muted)}.subject{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line);background:#fbfcfa;border-radius:5px;padding:12px;font:11px/1.7 ui-monospace,monospace}
 .chartpanel{background:#fff;border:1px solid var(--line);border-radius:7px;padding:18px;margin-bottom:15px;box-shadow:0 4px 18px #20342e08}
 .chartpanel h3{font:500 22px Georgia,serif;margin:6px 0 4px}
 .chartwrap{position:relative;margin-top:14px;background:#fbfcfa;border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -18,11 +18,21 @@
 .chartctl{display:flex;gap:8px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);background:white;flex-wrap:wrap}
 .chartctl label{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;color:#71807c;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
 .chartctl select{height:30px;font-size:10.5px;padding:3px 8px;border:1px solid var(--line);border-radius:5px;background:white}
-.chartctl .btn{min-height:30px;padding:0 12px;font-size:10.5px}
+.chartctl .btn{min-height:30px;padding:0 10px;font-size:10.5px}
 .chartctl .spacer{flex:1}
 .axisnotes{padding:9px 14px 11px;font-size:10px;color:#87918c;background:white;border-top:1px solid var(--line)}
 .axisnotes b{color:#5e6d67;font-weight:700}
-@media(max-width:700px){.shell{padding:0 15px}.top{height:60px}.hero{display:block;padding:26px 0 20px}.warning{max-width:none;margin-top:14px}.tabs{gap:14px}.tabs button{font-size:10px}.local{font-size:8px}.panel{padding:15px}.row{align-items:stretch}.row .btn{white-space:nowrap}.grid{grid-template-columns:1fr}.edit{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{padding-left:0;gap:8px}.loc{padding-left:0}.footer{display:block;line-height:2}.footer span{display:block}.sectiontop{align-items:start;gap:8px}.sectiontop .btn{min-height:30px;padding:0 8px;font-size:9px}.legend{gap:10px;font-size:9.5px}.chartpanel{padding:14px}#chart{min-height:320px}}
+.reportbtn{margin-top:14px;width:100%;justify-content:center}
+.modal{position:fixed;inset:0;background:#172b2a66;display:none;place-items:center;padding:20px;z-index:6}
+.modal.open{display:grid}
+.modal .card2{width:min(560px,100%);max-height:92vh;overflow:auto;padding:20px;background:white;border-radius:10px;box-shadow:0 20px 50px rgba(20,40,35,.25)}
+.modal h2{font:500 22px Georgia,serif;margin:4px 0 10px}
+.modal label{display:block;margin:12px 0 4px;font-weight:600;font-size:11px;color:#4e5c56}
+.modal textarea{width:100%;min-height:100px;resize:vertical;border:1px solid var(--line);border-radius:5px;padding:8px;font:12px/1.6 ui-monospace,monospace;background:#fbfcfa}
+.modal .chk{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:11px;color:#4e5c56}
+.modal .chk input{margin:0;accent-color:var(--blue)}
+.modal .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+@media(max-width:700px){.shell{padding:0 15px}.top{height:60px}.hero{display:block;padding:26px 0 20px}.warning{max-width:none;margin-top:14px}.tabs{gap:14px}.tabs button{font-size:10px}.local{font-size:8px}.panel{padding:15px}.row{align-items:stretch}.row .btn{white-space:nowrap}.grid{grid-template-columns:1fr}.edit{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{padding-left:0;gap:8px}.loc{padding-left:0}.footer{display:block;line-height:2}.footer span{display:block}.sectiontop{align-items:start;gap:8px;flex-wrap:wrap}.sectiontop .btn{min-height:30px;padding:0 8px;font-size:9px}.legend{gap:10px;font-size:9.5px}.chartpanel{padding:14px}#chart{min-height:320px}}
 </style>
 </head>
 <body><div class="shell">
@@ -30,24 +40,60 @@
 <section class="hero"><div><div class="eyebrow">COMPARABLE-LED GUIDANCE</div><h1>Price the listing.<br><em>Not the promise.</em></h1><p>Turn listing copy into a tidy comparable set, then build a grounded asking-price range for the next property.</p></div><aside class="warning"><b>A useful starting point, not a deal-price forecast.</b>This prototype uses listing asking prices only. It has no verified closing data and may not reflect negotiated prices.</aside></section>
 <nav class="tabs"><button class="on" data-tab="comps">01 &nbsp; Comparable library <span class="count" id="count">0</span></button><button data-tab="estimate">02 &nbsp; Price a property →</button><span class="local">Saved in this browser</span></nav>
 <section class="view on" id="comps"><div class="panel"><div class="head"><span class="icon">↥</span><div><div class="eyebrow">STEP 1 · PASTE LISTING COPY</div><h2>Bring your comparables in</h2></div></div><p class="desc">Paste one or several sale listings. DeepSeek extracts stated fields and asking prices; unknowns stay blank.</p><textarea class="paste" id="paste" placeholder="Paste listing text here…&#10;&#10;Useful details: Rp 1,8 M · LT 120 m² · LB 95 m² · 3 KT · 2 KM · Cilandak, Jakarta Selatan · jalan 4 meter"></textarea><div class="row"><span class="muted" id="chars">0 characters · multiple listings supported</span><button class="btn primary" id="extract">✦ Extract listings →</button></div></div>
-<div class="section"><div class="sectiontop"><div><div class="eyebrow">STEP 2 · CHECK THE EVIDENCE</div><h2>Comparable library <span class="count" id="count2">0</span></h2></div><div style="display:flex;gap:5px"><button class="btn" id="export">Export</button><button class="btn" id="clear">Clear</button><button class="btn" id="searchBtn">Search</button></div></div><input class="search" id="search" placeholder="Search title or location" style="display:none;margin-top:8px"><div class="list" id="list"></div><div class="row" id="next" style="display:none;justify-content:flex-end"><button class="btn primary" id="goEstimate">Price a property →</button></div></div></section>
+<div class="section"><div class="sectiontop"><div><div class="eyebrow">STEP 2 · CHECK THE EVIDENCE</div><h2>Comparable library <span class="count" id="count2">0</span></h2></div><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center"><select class="sortsel" id="sort"><option value="new">Newest added</option><option value="priceAsc">Price ↑</option><option value="priceDesc">Price ↓</option><option value="landAsc">Land area ↑</option><option value="landDesc">Land area ↓</option><option value="buildAsc">Building area ↑</option><option value="buildDesc">Building area ↓</option><option value="roomsDesc">Bedrooms ↓</option><option value="bathsDesc">Bathrooms ↓</option><option value="loc">Location A–Z</option></select><button class="btn" id="export">Export JSON</button><button class="btn" id="clear">Clear</button><button class="btn" id="searchBtn">Search</button></div></div><input class="search" id="search" placeholder="Search title or location" style="display:none;margin-top:8px"><div class="list" id="list"></div><div class="row" id="next" style="display:none;justify-content:flex-end"><button class="btn primary" id="goEstimate">Price a property →</button></div></div></section>
 <section class="view" id="estimate"><div id="chartHost"></div><div class="grid"><div class="panel"><div class="head"><span class="icon">⌂</span><div><div class="eyebrow">SUBJECT PROPERTY · PASTE THE LISTING</div><h2>Describe the property</h2></div></div><p class="desc">Paste the subject property's listing text without the asking price. The advisor extracts the details and compares them with your library.</p><textarea class="subject" id="subjectText" placeholder="Paste the subject property's listing text here…&#10;&#10;Example: Rumah 2 lantai di Coblong, Bandung. LT 150 m², LB 120 m², 3 KT, 2 KM, akses jalan 2 mobil, SHM."></textarea><div class="row"><span class="muted" id="compReady">0 priced listings in your library</span><button class="btn primary" id="runEstimate">✦ Get asking-price advice →</button></div></div><div id="resultSide"><div class="result"><div class="eyebrow">HOW IT WORKS</div><h3>Comparable in.<br>Context out.</h3><p class="desc">The model compares this property only with the listings you reviewed—not with a universal property database.</p><div class="caveat">Unknown details stay unknown. The estimate is an asking-price advisory, not a transaction valuation.</div></div></div></div></section>
 <footer class="footer"><span>● LISTING PRICE ADVISOR · PROTOTYPE</span><span>Asking prices are not transaction prices. Your comparable data stays on this device.</span></footer></div>
-<div class="keybox" id="keybox"><div class="keydialog"><div class="eyebrow">DEEPSEEK CONFIGURATION</div><h2 style="font:500 22px Georgia,serif;margin:5px 0">Connect your API key</h2><p>Your key is stored in this browser only and sent to DeepSeek when you request extraction or an estimate. This browser-side prototype does not use a private backend.</p><input type="password" id="apikey" autocomplete="off" placeholder="DeepSeek API key"><div class="row"><button class="btn" id="cancelKey">Cancel</button><button class="btn primary" id="saveKey">Save key here</button></div><div class="muted">Default model: deepseek-chat · API: api.deepseek.com</div></div></div><div class="toast" id="toast" hidden></div>
+<div class="keybox" id="keybox"><div class="keydialog"><div class="eyebrow">DEEPSEEK CONFIGURATION</div><h2 style="font:500 22px Georgia,serif;margin:5px 0">Connect your API key</h2><p>Your key is stored in this browser only and sent to DeepSeek when you request extraction or an estimate. This browser-side prototype does not use a private backend.</p><input type="password" id="apikey" autocomplete="off" placeholder="DeepSeek API key"><div class="row"><button class="btn" id="cancelKey">Cancel</button><button class="btn primary" id="saveKey">Save key here</button></div><div class="muted">Default model: deepseek-chat · API: api.deepseek.com</div></div></div>
+<div class="modal" id="reportModal">
+  <div class="card2">
+    <div class="eyebrow">REPORT</div>
+    <h2>Build a client-ready report</h2>
+    <p class="desc" style="font-size:11px;color:#74807a;margin:4px 0 0">The report uses the current estimate, the comparables you mark as used, and the chart as it appears now. Your notes are included verbatim.</p>
+    <label for="repNotes">Custom notes</label>
+    <textarea id="repNotes" placeholder="e.g. Negotiation margin is tight because the seller bought in 2021 at peak; recommend anchoring at the low end of the range."></textarea>
+    <div class="chk"><input type="checkbox" id="repChart" checked><label for="repChart" style="margin:0;font-weight:400">Include chart image</label></div>
+    <div class="chk"><input type="checkbox" id="repTable" checked><label for="repTable" style="margin:0;font-weight:400">Include comparable table</label></div>
+    <div class="chk"><input type="checkbox" id="repDetail" checked><label for="repDetail" style="margin:0;font-weight:400">Include rationale and caveats</label></div>
+    <div class="actions">
+      <button class="btn" id="repCancel">Cancel</button>
+      <button class="btn" id="repHtml">Download HTML</button>
+      <button class="btn primary" id="repPdf">Download PDF</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
 <script>
 const STORE="listing-advisor.comps.v1", KEY="listing-advisor.deepseek-key.v1", API="https://api.deepseek.com/chat/completions";
 const TYPES={house:"House",apartment:"Apartment",land:"Land",shophouse:"Shophouse",commercial:"Commercial",other:"Other"};
 const METRICS={price:{label:"Asking price",get:c=>Number(c.askingPrice)||0,fmt:v=>money(v),tick:v=>v>=1e9?(v/1e9).toFixed(v%1e9===0?0:2)+" M":v>=1e6?(v/1e6).toFixed(v%1e6===0?0:1)+" jt":String(Math.round(v))},land:{label:"Land area (m²)",get:c=>Number(c.landAreaSqm)||0,fmt:v=>fmt(v)+" m²",tick:v=>Number(v).toFixed(v%1===0?0:1)},building:{label:"Building area (m²)",get:c=>Number(c.buildingAreaSqm)||0,fmt:v=>fmt(v)+" m²",tick:v=>Number(v).toFixed(v%1===0?0:1)},rooms:{label:"Bedrooms",get:c=>Number(c.bedrooms)||0,fmt:v=>fmt(v)+" KT",tick:v=>Number(v).toFixed(v%1===0?0:1)},baths:{label:"Bathrooms",get:c=>Number(c.bathrooms)||0,fmt:v=>fmt(v)+" KM",tick:v=>Number(v).toFixed(v%1===0?0:1)}};
 const COLORS={price:"#315f69",land:"#c78239",building:"#35785f",rooms:"#8a5a9e",baths:"#a24b4b",subject:"#e0a100"};
-let comps=read(STORE,[]), lastResult=null;
+let comps=read(STORE,[]), lastResult=null, sortMode="new";
 const chart={view:null,xMetric:"land",yMetric:"price",colorMetric:"rooms",visible:{price:true,land:true,building:true,rooms:true,baths:true}};
 function read(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}function save(){localStorage.setItem(STORE,JSON.stringify(comps));render()}
 function money(v){return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(v)||0)}function fmt(v){return v==null||v===""?"—":new Intl.NumberFormat("id-ID").format(v)}function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function loc(x){return [x.subdistrict,x.district,x.city].filter(Boolean).join(", ")||"Location not specified"}function toast(s){const t=document.getElementById("toast");t.textContent=s;t.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.hidden=true,4500)}
 function field(label,key,value,type="text",options){return `<label class="field">${label}${options?`<select data-key="${key}">${options.map(([v,l])=>`<option value="${v}" ${String(value??"")===v?"selected":""}>${l}</option>`).join("")}</select>`:`<input data-key="${key}" type="${type}" value="${esc(value??"")}" ${type==="number"?'min="0"':''}>`}</label>`}
-function render(){document.getElementById("count").textContent=comps.length;document.getElementById("count2").textContent=comps.length;document.getElementById("compReady").textContent=`${comps.length} priced listing${comps.length===1?"":"s"} in your local library`;const q=document.getElementById("search").value.toLowerCase();const filtered=comps.filter(c=>`${c.title} ${loc(c)} ${c.propertyType}`.toLowerCase().includes(q));const list=document.getElementById("list");
-list.innerHTML=filtered.length?filtered.map((c,i)=>`<article class="card" data-id="${esc(c.id)}"><div class="cardtop"><input class="title" data-key="title" value="${esc(c.title)}"><span class="price">${money(c.askingPrice)}</span><button class="remove" data-action="remove" title="Remove">×</button></div><div class="loc">⌖ ${esc(loc(c))}</div><div class="facts"><span class="chip">${esc(TYPES[c.propertyType]||"Property")}</span><span>LT ${fmt(c.landAreaSqm)} m²</span><span>LB ${fmt(c.buildingAreaSqm)} m²</span><span>${fmt(c.bedrooms)} KT</span><span>${fmt(c.bathrooms)} KM</span></div><details class="details"><summary>Review / edit extracted details</summary><div class="edit">${field("Type","propertyType",c.propertyType,"",Object.entries(TYPES))}${field("Asking price IDR","askingPrice",c.askingPrice,"number")}${field("City / regency","city",c.city)}${field("District","district",c.district)}${field("Kelurahan","subdistrict",c.subdistrict)}${field("Land area m²","landAreaSqm",c.landAreaSqm,"number")}${field("Building area m²","buildingAreaSqm",c.buildingAreaSqm,"number")}${field("Bedrooms","bedrooms",c.bedrooms,"number")}${field("Bathrooms","bathrooms",c.bathrooms,"number")}${field("Floors","floors",c.floors,"number")}${field("Road access","roadAccess",c.roadAccess)}${field("Condition","condition",c.condition)}${field("Certificate","certificate",c.certificate)}</div><div class="muted" style="padding:0 12px 10px">Edits save automatically in this browser.</div></details></article>`).join(""):`<div class="empty">${comps.length?"No matches. Try another search.":"Paste sale listings above to start a comparable set. No sample prices are preloaded."}</div>`;
+function sortedList(arr){
+  const a=arr.slice();
+  const num=(x,k)=>Number(x[k])||0;
+  switch(sortMode){
+    case "priceAsc":a.sort((x,y)=>num(x,"askingPrice")-num(y,"askingPrice"));break;
+    case "priceDesc":a.sort((x,y)=>num(y,"askingPrice")-num(x,"askingPrice"));break;
+    case "landAsc":a.sort((x,y)=>num(x,"landAreaSqm")-num(y,"landAreaSqm"));break;
+    case "landDesc":a.sort((x,y)=>num(y,"landAreaSqm")-num(x,"landAreaSqm"));break;
+    case "buildAsc":a.sort((x,y)=>num(x,"buildingAreaSqm")-num(y,"buildingAreaSqm"));break;
+    case "buildDesc":a.sort((x,y)=>num(y,"buildingAreaSqm")-num(x,"buildingAreaSqm"));break;
+    case "roomsDesc":a.sort((x,y)=>num(y,"bedrooms")-num(x,"bedrooms"));break;
+    case "bathsDesc":a.sort((x,y)=>num(y,"bathrooms")-num(x,"bathrooms"));break;
+    case "loc":a.sort((x,y)=>loc(x).localeCompare(loc(y)));break;
+    default:a.sort((x,y)=>(y.id||"").localeCompare(x.id||""));
+  }
+  return a;
+}
+function render(){document.getElementById("count").textContent=comps.length;document.getElementById("count2").textContent=comps.length;document.getElementById("compReady").textContent=`${comps.length} priced listing${comps.length===1?"":"s"} in your local library`;const q=document.getElementById("search").value.toLowerCase();const filtered=sortedList(comps.filter(c=>`${c.title} ${loc(c)} ${c.propertyType}`.toLowerCase().includes(q)));const list=document.getElementById("list");
+list.innerHTML=filtered.length?filtered.map((c)=>`<article class="card" data-id="${esc(c.id)}"><div class="cardtop"><input class="title" data-key="title" value="${esc(c.title)}"><span class="price">${money(c.askingPrice)}</span><button class="remove" data-action="remove" title="Remove">×</button></div><div class="loc">⌖ ${esc(loc(c))}</div><div class="facts"><span class="chip">${esc(TYPES[c.propertyType]||"Property")}</span><span>LT ${fmt(c.landAreaSqm)} m²</span><span>LB ${fmt(c.buildingAreaSqm)} m²</span><span>${fmt(c.bedrooms)} KT</span><span>${fmt(c.bathrooms)} KM</span></div><details class="details"><summary>Review / edit extracted details</summary><div class="edit">${field("Type","propertyType",c.propertyType,"",Object.entries(TYPES))}${field("Asking price IDR","askingPrice",c.askingPrice,"number")}${field("City / regency","city",c.city)}${field("District","district",c.district)}${field("Kelurahan","subdistrict",c.subdistrict)}${field("Land area m²","landAreaSqm",c.landAreaSqm,"number")}${field("Building area m²","buildingAreaSqm",c.buildingAreaSqm,"number")}${field("Bedrooms","bedrooms",c.bedrooms,"number")}${field("Bathrooms","bathrooms",c.bathrooms,"number")}${field("Floors","floors",c.floors,"number")}${field("Road access","roadAccess",c.roadAccess)}${field("Condition","condition",c.condition)}${field("Certificate","certificate",c.certificate)}</div><div class="muted" style="padding:0 12px 10px">Edits save automatically in this browser.</div></details></article>`).join(""):`<div class="empty">${comps.length?"No matches. Try another search.":"Paste sale listings above to start a comparable set. No sample prices are preloaded."}</div>`;
 document.getElementById("next").style.display=comps.length?"flex":"none";
 list.querySelectorAll("[data-id]").forEach(card=>{const id=card.dataset.id;card.querySelector("[data-action=remove]").onclick=()=>{comps=comps.filter(c=>c.id!==id);save()};card.querySelectorAll("[data-key]").forEach(el=>el.addEventListener("change",()=>{const c=comps.find(x=>x.id===id);if(!c)return;let v=el.value;if(el.type==="number")v=v===""?null:Number(v);c[el.dataset.key]=v;save()}))});}
+document.getElementById("sort").onchange=e=>{sortMode=e.target.value;render()};
 function requiredKey(){const key=localStorage.getItem(KEY);if(!key){document.getElementById("keybox").classList.add("open");throw Error("Add your DeepSeek key first using the button at the top.")}return key}
 async function deepseek(messages,max=5000){const key=requiredKey();const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+key},body:JSON.stringify({model:"deepseek-chat",temperature:.1,max_tokens:max,response_format:{type:"json_object"},messages})});if(!r.ok){if(r.status===401||r.status===403)throw Error("DeepSeek rejected the key. Re-enter it in DeepSeek key settings.");throw Error(`DeepSeek request failed (HTTP ${r.status}).`)}const d=await r.json();const text=d.choices?.[0]?.message?.content;if(!text)throw Error("DeepSeek returned an empty response.");return JSON.parse(text.replace(/^```json\s*/i,"").replace(/\s*```$/,""))}
 function splitText(s,max=11000){const paras=s.split(/\n\s*\n+/).map(x=>x.trim()).filter(Boolean),out=[];let cur="";for(let p of paras){while(p.length>max){if(cur){out.push(cur);cur=""}let cut=p.lastIndexOf("\n",max);if(cut<max*.55)cut=p.lastIndexOf(" ",max);if(cut<max*.55)cut=max;out.push(p.slice(0,cut));p=p.slice(cut).trim()}if((cur?cur.length+2:0)+p.length>max){if(cur)out.push(cur);cur=""}cur=cur?cur+"\n\n"+p:p}if(cur)out.push(cur);return out}
@@ -97,20 +143,6 @@ function dataBounds(){
   if(cLo===cHi)cHi=cLo+1;
   return{xLo,xHi,yLo,yHi,cLo,cHi};
 }
-function clampView(v,b){
-  const dataSpanX=b.xHi-b.xLo,dataSpanY=b.yHi-b.yLo;
-  const marginX=dataSpanX*0.12,marginY=dataSpanY*0.12;
-  const minSpanX=dataSpanX*0.10,minSpanY=dataSpanY*0.10;
-  const maxSpanX=dataSpanX*1.24,maxSpanY=dataSpanY*1.24;
-  let spanX=Math.min(maxSpanX,Math.max(minSpanX,v.xHi-v.xLo));
-  let spanY=Math.min(maxSpanY,Math.max(minSpanY,v.yHi-v.yLo));
-  let cx=(v.xLo+v.xHi)/2,cy=(v.yLo+v.yHi)/2;
-  const hardLoX=b.xLo-marginX,hardHiX=b.xHi+marginX;
-  const hardLoY=b.yLo-marginY,hardHiY=b.yHi+marginY;
-  cx=Math.max(hardLoX+spanX/2,Math.min(hardHiX-spanX/2,cx));
-  cy=Math.max(hardLoY+spanY/2,Math.min(hardHiY-spanY/2,cy));
-  return{xLo:cx-spanX/2,xHi:cx+spanX/2,yLo:cy-spanY/2,yHi:cy+spanY/2};
-}
 function fitView(){
   const b=dataBounds();
   const dataSpanX=b.xHi-b.xLo,dataSpanY=b.yHi-b.yLo;
@@ -118,14 +150,29 @@ function fitView(){
   let xLo=b.xLo-mX,xHi=b.xHi+mX,yLo=b.yLo-mY,yHi=b.yHi+mY;
   if(b.xLo>0&&b.xLo<dataSpanX*0.3)xLo=0;
   if(b.yLo>0&&b.yLo<dataSpanY*0.3)yLo=0;
-  return clampView({xLo,xHi,yLo,yHi},b);
+  return{xLo,xHi,yLo,yHi,fitSpanX:xHi-xLo,fitSpanY:yHi-yLo};
+}
+function clampView(v,b,fitSpanX,fitSpanY){
+  const minSpanX=(b.xHi-b.xLo)*0.002||1e-9,minSpanY=(b.yHi-b.yLo)*0.002||1e-9;
+  let spanX=Math.max(minSpanX,Math.min(fitSpanX,v.xHi-v.xLo));
+  let spanY=Math.max(minSpanY,Math.min(fitSpanY,v.yHi-v.yLo));
+  let cx=(v.xLo+v.xHi)/2,cy=(v.yLo+v.yHi)/2;
+  const marginX=fitSpanX*0.5+ (b.xHi-b.xLo)*0.12;
+  const marginY=fitSpanY*0.5+ (b.yHi-b.yLo)*0.12;
+  const loX=b.xLo-marginX,hiX=b.xHi+marginX;
+  const loY=b.yLo-marginY,hiY=b.yHi+marginY;
+  cx=Math.max(loX+spanX/2,Math.min(hiX-spanX/2,cx));
+  cy=Math.max(loY+spanY/2,Math.min(hiY-spanY/2,cy));
+  return{xLo:cx-spanX/2,xHi:cx+spanX/2,yLo:cy-spanY/2,yHi:cy+spanY/2};
 }
 function ensureView(){
   const b=dataBounds();
-  if(!chart.view){chart.view=fitView();return}
-  if(chart.view.xMetric!==chart.xMetric||chart.view.yMetric!==chart.yMetric){chart.view=fitView();chart.view.xMetric=chart.xMetric;chart.view.yMetric=chart.yMetric;return}
-  chart.view=clampView(chart.view,b);
-  chart.view.xMetric=chart.xMetric;chart.view.yMetric=chart.yMetric;
+  if(!chart.view||chart.view.xMetric!==chart.xMetric||chart.view.yMetric!==chart.yMetric){
+    const f=fitView();
+    chart.view={...f,xMetric:chart.xMetric,yMetric:chart.yMetric};
+    return;
+  }
+  chart.view=clampView(chart.view,b,chart.view.fitSpanX,chart.view.fitSpanY);
 }
 function zoomAt(factor,anchorFracX,anchorFracY){
   const b=dataBounds();
@@ -134,11 +181,9 @@ function zoomAt(factor,anchorFracX,anchorFracY){
   const cx=v.xLo+(v.xHi-v.xLo)*anchorFracX;
   const cy=v.yLo+(v.yHi-v.yLo)*anchorFracY;
   let spanX=(v.xHi-v.xLo)/factor,spanY=(v.yHi-v.yLo)/factor;
-  const minSpanX=(b.xHi-b.xLo)*0.10,minSpanY=(b.yHi-b.yLo)*0.10;
-  if(spanX<minSpanX){spanX=minSpanX}
-  if(spanY<minSpanY){spanY=minSpanY}
   const nv={xLo:cx-spanX*anchorFracX,xHi:cx+spanX*(1-anchorFracX),yLo:cy-spanY*anchorFracY,yHi:cy+spanY*(1-anchorFracY)};
-  chart.view=clampView(nv,b);
+  const cl=clampView(nv,b,v.fitSpanX,v.fitSpanY);
+  chart.view={...cl,xMetric:chart.xMetric,yMetric:chart.yMetric,fitSpanX:v.fitSpanX,fitSpanY:v.fitSpanY};
 }
 function renderChart(){
   const host=document.getElementById("chart");if(!host||!lastResult)return;
@@ -222,7 +267,7 @@ function buildChartPanel(){
   return `<div class="chartpanel">
     <div class="eyebrow">WHERE THE PROPERTY STANDS</div>
     <h3>Comparable cloud</h3>
-    <p class="desc">Each point is a listing in your library. The gold ring is the subject property at the advised midpoint. Drag to pan within the data range, scroll to zoom in steps, double-click or Fit to restore. Hiding a parameter only affects the chart — the estimate above does not change.</p>
+    <p class="desc">Each point is a listing in your library. The gold ring is the subject property at the advised midpoint. Drag to pan, scroll or use +/− to zoom in freely; zoom out stops at the fitted view. Double-click or Fit restores it. Hiding a parameter only affects the chart — the estimate above does not change.</p>
     <div class="chartwrap">
       <svg id="chart" role="img" aria-label="2D scatter of comparables versus subject property"></svg>
       <div class="legend" id="legend">${keys.map(k=>`<label><input type="checkbox" data-metric="${k}" ${chart.visible[k]?"checked":""}> <span class="swatch" data-swatch="${k}"></span>${METRICS[k].label}</label>`).join("")}</div>
@@ -231,7 +276,7 @@ function buildChartPanel(){
         <label>Y <select id="yMetric">${opts(chart.yMetric)}</select></label>
         <label>Colour <select id="colorMetric">${opts(chart.colorMetric)}</select></label>
         <span class="spacer"></span>
-        <button class="btn" id="zoomOut" title="Zoom out">−</button>
+        <button class="btn" id="zoomOut" title="Zoom out (stops at fit)">−</button>
         <button class="btn" id="zoomIn" title="Zoom in">+</button>
         <button class="btn" id="resetView">Fit</button>
       </div>
@@ -245,9 +290,7 @@ function updateAxisNotes(){
   const off=[chart.xMetric,chart.yMetric,chart.colorMetric].filter(k=>!chart.visible[k]);
   const v=chart.view;
   let range="";
-  if(v){
-    range=` · view: ${METRICS[chart.xMetric].tick(v.xLo)}–${METRICS[chart.xMetric].tick(v.xHi)} × ${METRICS[chart.yMetric].tick(v.yLo)}–${METRICS[chart.yMetric].tick(v.yHi)}`;
-  }
+  if(v)range=` · view: ${METRICS[chart.xMetric].tick(v.xLo)}–${METRICS[chart.xMetric].tick(v.xHi)} × ${METRICS[chart.yMetric].tick(v.yLo)}–${METRICS[chart.yMetric].tick(v.yHi)}`;
   e.innerHTML=off.length
     ? `Hidden from the chart (estimate unchanged): <b>${off.map(k=>METRICS[k].label).join(", ")}</b>`
     : `Toggling a parameter only hides it from the chart; the estimate stays identical.${range}`;
@@ -265,8 +308,10 @@ function wireChart(){
     const dx=(e.clientX-drag.x)/plotW,dy=(e.clientY-drag.y)/plotH;
     const vw=drag.view;
     const spanX=vw.xHi-vw.xLo,spanY=vw.yHi-vw.yLo;
-    chart.view=clampView({xLo:vw.xLo-dx*spanX,xHi:vw.xHi-dx*spanX,yLo:vw.yLo+dy*spanY,yHi:vw.yHi+dy*spanY},dataBounds());
-    renderChart();
+    const nv={xLo:vw.xLo-dx*spanX,xHi:vw.xHi-dx*spanX,yLo:vw.yLo+dy*spanY,yHi:vw.yHi+dy*spanY};
+    const b=dataBounds();
+    chart.view={...clampView(nv,b,vw.fitSpanX,vw.fitSpanY),xMetric:chart.xMetric,yMetric:chart.yMetric,fitSpanX:vw.fitSpanX,fitSpanY:vw.fitSpanY};
+    renderChart();updateAxisNotes();
   });
   const stop=()=>{drag=null;svg.classList.remove("drag")};
   svg.addEventListener("pointerup",stop);svg.addEventListener("pointercancel",stop);svg.addEventListener("pointerleave",stop);
@@ -282,14 +327,14 @@ function wireChart(){
     zoomAt(factor,fx,fy);
     renderChart();updateAxisNotes();
   },{passive:false});
-  svg.addEventListener("dblclick",()=>{chart.view=fitView();renderChart();updateAxisNotes()});
+  svg.addEventListener("dblclick",()=>{chart.view=null;ensureView();renderChart();updateAxisNotes()});
   const fit=document.getElementById("resetView");
-  if(fit)fit.onclick=()=>{chart.view=fitView();renderChart();updateAxisNotes()};
+  if(fit)fit.onclick=()=>{chart.view=null;ensureView();renderChart();updateAxisNotes()};
   const zi=document.getElementById("zoomIn"),zo=document.getElementById("zoomOut");
   if(zi)zi.onclick=()=>{zoomAt(1.5,0.5,0.5);renderChart();updateAxisNotes()};
   if(zo)zo.onclick=()=>{zoomAt(1/1.5,0.5,0.5);renderChart();updateAxisNotes()};
   document.getElementById("legend").querySelectorAll("input[data-metric]").forEach(e=>e.addEventListener("change",()=>{chart.visible[e.dataset.metric]=e.checked;paintSwatches();updateAxisNotes();renderChart()}));
-  for(const id of["xMetric","yMetric","colorMetric"]){const s=document.getElementById(id);if(!s)continue;s.addEventListener("change",()=>{chart[id]=s.value;chart.view=fitView();renderChart();updateAxisNotes()})}
+  for(const id of["xMetric","yMetric","colorMetric"]){const s=document.getElementById(id);if(!s)continue;s.addEventListener("change",()=>{chart[id]=s.value;chart.view=null;renderChart();updateAxisNotes()})}
   window.addEventListener("resize",renderChart);
 }
 document.getElementById("runEstimate").onclick=async e=>{const b=e.currentTarget;if(!comps.length){toast("Add at least one priced listing first.");showTab("comps");return}const subjectText=document.getElementById("subjectText").value.trim();if(!subjectText){toast("Paste the subject property's listing text first.");return}b.disabled=true;b.textContent="Comparing…";try{const system=`You are a cautious Indonesian property listing-price advisor. The office has ONLY asking-price listing comparables, no verified transaction data. Never call this a deal price, transaction estimate, fair market value or verified AVM. Use only supplied facts and comps. Do not invent facts or outside market data. Prioritize same type, nearest location, similar land/building area, rooms, road access and condition. First extract the subject property from the supplied listing text (ignoring any price in it), then compare it to the comparable listings. Respond JSON only: {"subject":{...extracted fields...},"suggestedLow":positive integer rupiah,"suggestedAsk":positive integer rupiah,"suggestedHigh":positive integer rupiah,"confidence":"low|medium|high","comparableIds":[ids actually used],"rationale":"short","caveats":[short limitations]}. Subject fields: title,propertyType,city,district,subdistrict,landAreaSqm,buildingAreaSqm,bedrooms,bathrooms,floors,roadAccess,condition,certificate. Low<=ask<=high. If fewer than 3 relevant comps or key facts are missing, use low confidence. These are advisory asking prices, not transaction prices.`;const d=await deepseek([{role:"system",content:system},{role:"user",content:JSON.stringify({task:"Extract the subject property, then estimate a listing asking-price range",subjectListingText:subjectText,comparableListings:comps.slice(0,80),currency:"IDR"})}],2500);const low=Number(d.suggestedLow),ask=Number(d.suggestedAsk),high=Number(d.suggestedHigh);if(!(low>0&&ask>=low&&high>=ask))throw Error("The model returned an invalid price range; retry.");let ids=Array.isArray(d.comparableIds)?d.comparableIds.filter(id=>comps.some(c=>c.id===id)):[];let conf=["low","medium","high"].includes(d.confidence)?d.confidence:"low";if(comps.length<3)conf="low";else if(comps.length<5&&conf==="high")conf="medium";lastResult={low,ask,high,ids,conf,rationale:String(d.rationale||"Based on the reviewed listings."),caveats:Array.isArray(d.caveats)?d.caveats:[],subject:d.subject||null};showResult()}catch(err){toast(err.message||"Estimate failed.")}finally{b.disabled=false;b.innerHTML="✦ Get asking-price advice →"}};
@@ -319,9 +364,192 @@ function showResult(){
       <div class="evidence"><b>Comparable evidence · ${used.length} used</b>${evidence}</div>
       ${caveats}
       <div class="caveat">Asking-price listings only—not confirmed deals. Verify details and use agent judgment before sharing with a client.</div>
+      <button class="btn primary reportbtn" id="openReport">Export report…</button>
     </div>`;
   chart.view=null;
   wireChart();
+  document.getElementById("openReport").onclick=openReportModal;
 }
+
+function snapshotChartSvg(){
+  const src=document.getElementById("chart");
+  if(!src)return"";
+  const clone=src.cloneNode(true);
+  clone.setAttribute("xmlns",NS);
+  clone.setAttribute("width","900");
+  const vb=src.getAttribute("viewBox")||"0 0 900 560";
+  clone.setAttribute("viewBox",vb);
+  clone.removeAttribute("style");
+  const s=new XMLSerializer().serializeToString(clone);
+  return s;
+}
+
+function buildReportHTML(opts){
+  const r=lastResult;if(!r)return"";
+  const s=r.subject||{};
+  const used=comps.filter(c=>r.ids.includes(c.id));
+  const notes=(opts.notes||"").trim();
+  const showChart=opts.chart!==false;
+  const showTable=opts.table!==false;
+  const showDetail=opts.detail!==false;
+  const svg=showChart?snapshotChartSvg():"";
+  const subjectPlace=[s.subdistrict,s.district,s.city].filter(Boolean).join(", ")||"—";
+  const subjectFacts=[
+    ["Property type",s.propertyType?TYPES[s.propertyType]||s.propertyType:"—"],
+    ["Location",subjectPlace],
+    ["Land area",s.landAreaSqm?fmt(s.landAreaSqm)+" m²":"—"],
+    ["Building area",s.buildingAreaSqm?fmt(s.buildingAreaSqm)+" m²":"—"],
+    ["Bedrooms",s.bedrooms!=null?fmt(s.bedrooms):"—"],
+    ["Bathrooms",s.bathrooms!=null?fmt(s.bathrooms):"—"],
+    ["Floors",s.floors!=null?fmt(s.floors):"—"],
+    ["Road access",s.roadAccess||"—"],
+    ["Condition",s.condition||"—"],
+    ["Certificate",s.certificate||"—"]
+  ];
+  const tableRows=used.map(c=>{
+    const place=[c.subdistrict,c.district,c.city].filter(Boolean).join(", ")||"—";
+    return `<tr>
+      <td>${esc(c.title)}</td>
+      <td>${esc(TYPES[c.propertyType]||"Property")}</td>
+      <td>${esc(place)}</td>
+      <td class="num">${fmt(c.landAreaSqm)}</td>
+      <td class="num">${fmt(c.buildingAreaSqm)}</td>
+      <td class="num">${fmt(c.bedrooms)}</td>
+      <td class="num">${fmt(c.bathrooms)}</td>
+      <td class="num">${esc(c.roadAccess||"—")}</td>
+      <td class="num">${money(c.askingPrice)}</td>
+    </tr>`;
+  }).join("");
+  const caveats=(r.caveats||[]).map(x=>`<li>${esc(x)}</li>`).join("");
+  const css=`
+    :root{color:#202b2b;background:#ffffff;font:12px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;padding:28px 30px;max-width:980px;margin:0 auto}
+    h1{font:500 28px/1.15 Georgia,serif;margin:0 0 4px;letter-spacing:-.02em}
+    h2{font:500 17px Georgia,serif;margin:22px 0 8px;border-bottom:1px solid #e4e9e3;padding-bottom:4px}
+    .sub{color:#71807c;font-size:11px;margin:0 0 16px}
+    .meta{display:flex;gap:22px;flex-wrap:wrap;font-size:10.5px;color:#71807c;margin:6px 0 18px}
+    .meta b{display:block;color:#202b2b;font-size:13px;font-weight:650}
+    .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:start}
+    .card{border:1px solid #e0e5df;border-radius:7px;padding:14px;background:#fff}
+    .card h3{font:500 15px Georgia,serif;margin:0 0 8px}
+    .range{display:flex;gap:10px;align-items:baseline;font-size:13px;color:#3c5b54}
+    .range b{font-size:15px}
+    .ask{margin-top:8px;padding:10px;background:#eef3ed;border-left:3px solid #6c9680;font-size:11px;color:#355c50}
+    .ask b{font-size:18px;display:block;color:#244a3f}
+    table{width:100%;border-collapse:collapse;font-size:10px;margin-top:6px}
+    th,td{text-align:left;padding:5px 6px;border-bottom:1px solid #e9eee8;vertical-align:top}
+    th{background:#f4f6f2;font-weight:700;color:#4e5c56;font-size:9.5px;text-transform:uppercase;letter-spacing:.04em}
+    td.num{white-space:nowrap;text-align:right}
+    .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;font-size:11px}
+    .facts div{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed #edf0eb}
+    .facts span:first-child{color:#71807c}
+    .notes{white-space:pre-wrap;font-size:11.5px;background:#fbfbf8;border:1px solid #ecece3;border-radius:6px;padding:10px}
+    ul.caveats{margin:6px 0 0 16px;padding:0;font-size:10.5px;color:#7a6a4a}
+    ul.caveats li{margin:3px 0}
+    .disclaimer{margin-top:20px;padding:10px;border:1px dashed #e0ddc8;background:#faf8f0;font-size:10px;color:#7e7358;border-radius:6px}
+    .chartbox{border:1px solid #e0e5df;border-radius:7px;padding:8px;background:#fff;margin-top:6px}
+    .chartbox svg{display:block;width:100%;height:auto}
+    .foot{margin-top:24px;font-size:9px;color:#93a09a;border-top:1px solid #e4e9e3;padding-top:8px}
+    @media print{
+      @page{size:A4;margin:14mm 14mm 16mm}
+      body{max-width:none;padding:0}
+      h1{font-size:24px}
+      h2{page-break-after:avoid}
+      .card{page-break-inside:avoid}
+      .chartbox{page-break-inside:avoid}
+      tr,td,th{page-break-inside:avoid}
+      thead{display:table-header-group}
+      .grid{grid-template-columns:1fr}
+      .notes,.disclaimer{page-break-inside:avoid}
+      .foot{page-break-before:avoid}
+    }`;
+  const chartBlock=showChart&&svg?`<h2>Where the property stands</h2>
+    <p class="sub">Each point is a reviewed listing; the gold ring is the subject property at the advised midpoint. The chart reflects the current view in the app.</p>
+    <div class="chartbox">${svg}</div>`:"";
+  const tableBlock=showTable&&used.length?`<h2>Comparable listings used (${used.length})</h2>
+    <table><thead><tr><th>Listing</th><th>Type</th><th>Location</th><th>LT m²</th><th>LB m²</th><th>KT</th><th>KM</th><th>Access</th><th>Asking price</th></tr></thead>
+    <tbody>${tableRows}</tbody></table>`:`<h2>Comparable listings used</h2><p class="sub">No specific comparables were attributed by the model for this estimate.</p>`;
+  const detailBlock=showDetail?`<h2>Rationale and caveats</h2>
+    <p class="sub" style="color:#3c5b54">${esc(r.rationale||"")}</p>
+    ${caveats?`<ul class="caveats">${caveats}</ul>`:""}`:"";
+  const notesBlock=notes?`<h2>Agent notes</h2><div class="notes">${esc(notes)}</div>`:"";
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listing Price Report — ${esc(s.title||"Subject property")}</title>
+<style>${css}</style></head>
+<body>
+  <h1>Listing Price Report</h1>
+  <p class="sub">Subject property: ${esc(s.title||"Untitled")} · Generated ${esc(new Date().toLocaleString("id-ID"))}</p>
+  <div class="meta">
+    <div><span>Confidence</span><b>${esc(r.conf)}</b></div>
+    <div><span>Comparables used</span><b>${used.length}</b></div>
+    <div><span>Total library</span><b>${comps.length}</b></div>
+  </div>
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h3>Suggested asking range</h3>
+        <div class="range"><b>${money(r.low)}</b><span>to</span><b>${money(r.high)}</b></div>
+        <div class="ask">Indicative asking price<b>${money(r.ask)}</b></div>
+        <p class="sub" style="margin:10px 0 0">${esc(r.rationale||"")}</p>
+      </div>
+      ${notesBlock}
+    </div>
+    <div>
+      <div class="card">
+        <h3>Subject property</h3>
+        <div class="facts">${subjectFacts.map(([k,v])=>`<div><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("")}</div>
+      </div>
+    </div>
+  </div>
+  ${chartBlock}
+  ${tableBlock}
+  ${detailBlock}
+  <div class="disclaimer">Asking-price listings only — not confirmed transactions. The estimate is an asking-price advisory, not a deal-price forecast, and does not account for condition, certificate, or access factors beyond what was supplied. Verify all details and apply agent judgment before sharing with a client.</div>
+  <p class="foot">● Listing Price Advisor · generated from local comparable data · ${esc(new Date().toISOString())}</p>
+</body></html>`;
+}
+function openReportModal(){
+  if(!lastResult){toast("Run an estimate first.");return}
+  document.getElementById("reportModal").classList.add("open");
+  document.getElementById("repNotes").focus();
+}
+function closeReportModal(){document.getElementById("reportModal").classList.remove("open")}
+document.getElementById("repCancel").onclick=closeReportModal;
+document.getElementById("reportModal").onclick=e=>{if(e.target.id==="reportModal")closeReportModal()};
+function reportOpts(){
+  return{
+    notes:document.getElementById("repNotes").value,
+    chart:document.getElementById("repChart").checked,
+    table:document.getElementById("repTable").checked,
+    detail:document.getElementById("repDetail").checked
+  };
+}
+document.getElementById("repHtml").onclick=()=>{
+  const html=buildReportHTML(reportOpts());
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([html],{type:"text/html;charset=utf-8"}));
+  const name=(lastResult&&lastResult.subject&&lastResult.subject.title?lastResult.subject.title:"listing-report").replace(/[^\w\-]+/g,"-").slice(0,60);
+  a.download=`${name}.html`;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  closeReportModal();
+  toast("HTML report downloaded.");
+};
+document.getElementById("repPdf").onclick=()=>{
+  const html=buildReportHTML(reportOpts());
+  const win=window.open("","_blank");
+  if(!win){toast("Popup blocked. Allow popups to export PDF.");return}
+  win.document.open();
+  win.document.write(html);
+  win.document.close();
+  win.focus();
+  const go=()=>{try{win.print()}catch(e){toast("Print failed: "+e.message)}};
+  if(win.document.readyState==="complete")setTimeout(go,300);
+  else win.addEventListener("load",()=>setTimeout(go,300));
+  closeReportModal();
+  toast("Print dialog opened. Choose “Save as PDF”.");
+};
 render();if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script></body></html>

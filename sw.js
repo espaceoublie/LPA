@@ -1,4 +1,4 @@
-const CACHE = "listing-advisor-shell-v12";
+const CACHE = "listing-advisor-shell-v13";
 const SHELL = ["./", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", event => {

@@ -16,6 +16,7 @@
 #chart .trend-power{fill:none;stroke:#315f69;stroke-width:1.8;opacity:.85}
 #chart .trend-linear{fill:none;stroke:#c78239;stroke-width:1.4;stroke-dasharray:5 4;opacity:.8}
 #chart .trend-logx{fill:none;stroke:#8a5a9e;stroke-width:1.2;stroke-dasharray:2 4;opacity:.7}
+#chart .trend-explore{fill:none;stroke:#87918c;stroke-width:1.3;stroke-dasharray:1 4;opacity:.7}
 .legend{display:flex;gap:16px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);background:white;font-size:10.5px;color:#5e6d67}
 .legend label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;padding:3px 4px;border-radius:5px}
 .legend label:hover{background:#f2f5f2}
@@ -26,6 +27,7 @@
 .chartctl select{height:30px;font-size:10.5px;padding:3px 8px;border:1px solid var(--line);border-radius:5px;background:white}
 .chartctl .btn{min-height:30px;padding:0 10px;font-size:10.5px}
 .chartctl .spacer{flex:1}
+.chartctl .curvedis{opacity:.45;pointer-events:none}
 .axisnotes{padding:9px 14px 11px;font-size:10px;color:#87918c;background:white;border-top:1px solid var(--line)}
 .axisnotes b{color:#5e6d67;font-weight:700}
 .reportbtn{margin-top:14px;width:100%;justify-content:center}
@@ -320,36 +322,47 @@ function renderChart(){
   for(const t of yt.ticks){const y=yToPx(t);if(y<padT-0.5||y>padT+plotH+0.5)continue;const isZero=Math.abs(t)<1e-9;g.append(el("line",{x1:padL,y1:y,x2:padL+plotW,y2:y,stroke:isZero?"#b9c5bd":"#eef1ec","stroke-width":isZero?1.3:1}));g.append(el("line",{x1:padL-4,y1:y,x2:padL,y2:y,stroke:"#c3cec5","stroke-width":1}));g.append(el("text",{x:padL-8,y:y+3.5,"text-anchor":"end",fill:isZero?"#5e6d67":"#87918c","font-size":"10.5"},METRICS[yk].tick(t)))}
   const items=allItems();
   const pts=items.map(it=>{const xv=metricValue(xk,it),yv=metricValue(yk,it);return{...it,color:colorFor(ck,b,it),sx:xToPx(xv),sy:yToPx(yv),inView:xv>=axLo&&xv<=axHi&&yv>=ayLo&&yv<=ayHi}}).sort((a,b2)=>a.sy-b2.sy);
-  /* Trend curves: computed on the points visible in the current view */
+  /* ---------- Trend curves ---------- */
+  const estimateAxes=(xk==="land"&&yk==="price");
   let drawnNotes=[];
-  if(xk==="land"&&yk==="price"){
+  const drawCurve=(fn,cls,steps,logSpace)=>{
+    let d="";
+    const lx0=Math.log(Math.max(axLo,1e-9)),lx1=Math.log(Math.max(axHi,1e-9));
+    for(let i=0;i<=steps;i++){
+      const t=i/steps;
+      const x=logSpace?Math.exp(lx0+(lx1-lx0)*t):axLo+(axHi-axLo)*t;
+      const y=fn(x);
+      if(!isFinite(y))continue;
+      const px=xToPx(x),py=yToPx(y);
+      if(py<padT-300||py>padT+plotH+300)continue;
+      d+=(d?"L":"M")+px.toFixed(1)+","+py.toFixed(1);
+    }
+    if(d)g.append(el("path",{class:cls,d}));
+  };
+  if(estimateAxes&&lastResult.fit){
+    /* Estimate curves come from the FULL comparable set, so they always match the number on screen. */
+    const fullPower=lastResult.fit.power;
+    const fullLinear=lastResult.fit.linear;
+    const fullLogX=lastResult.fit.logx;
+    if(chart.showLogX&&fullLogX){
+      drawCurve(x=>fullLogX.a+fullLogX.b*Math.log(Math.max(x,1e-9)),"trend-logx",80,true);
+      drawnNotes.push(`log-X R² ${fullLogX.r2.toFixed(2)} (full set, n=${fullLogX.n})`);
+    }
+    if(chart.showLinear&&fullLinear){
+      drawCurve(x=>fullLinear.a+fullLinear.b*x,"trend-linear",60,false);
+      drawnNotes.push(`linear R² ${fullLinear.r2.toFixed(2)} (full set, n=${fullLinear.n})`);
+    }
+    if(chart.showPower&&fullPower){
+      drawCurve(x=>fullPower.a*Math.pow(Math.max(x,1e-9),fullPower.b),"trend-power",90,true);
+      drawnNotes.push(`power R² ${fullPower.r2.toFixed(2)} (full set, n=${fullPower.n})`);
+    }
+  }else{
+    /* Other axis pairs: exploratory power fit on visible points only, clearly labelled. */
     const fitPts=pts.filter(p=>p.inView).map(p=>({x:metricValue(xk,p),y:metricValue(yk,p)}));
-    const drawCurve=(fit,cls,steps)=>{
-      if(!fit)return;
-      let d="";const lx0=Math.log(Math.max(axLo,1e-9)),lx1=Math.log(Math.max(axHi,1e-9));
-      for(let i=0;i<=steps;i++){
-        const t=i/steps;
-        let x;
-        if(cls==="trend-linear")x=axLo+(axHi-axLo)*t;
-        else x=Math.exp(lx0+(lx1-lx0)*t);
-        const y=fit.fn(x);
-        const px=xToPx(x),py=yToPx(y);
-        if(py<padT-200||py>padT+plotH+200)continue;
-        d+=(d?"L":"M")+px.toFixed(1)+","+py.toFixed(1);
-      }
-      if(d)g.append(el("path",{class:cls,d}));
-    };
-    if(chart.showLogX){
-      const f=fitLogX(fitPts);
-      if(f){drawCurve(f,"trend-logx",80);drawnNotes.push(`log-X R² ${f.r2.toFixed(2)}`)}
-    }
-    if(chart.showLinear){
-      const f=fitLinear(fitPts);
-      if(f){drawCurve(f,"trend-linear",60);drawnNotes.push(`linear R² ${f.r2.toFixed(2)}`)}
-    }
-    if(chart.showPower){
-      const f=fitPower(fitPts);
-      if(f){drawCurve(f,"trend-power",90);drawnNotes.push(`power R² ${f.r2.toFixed(2)}`)}
+    const exploratory=fitPower(fitPts);
+    if(exploratory){
+      drawCurve(x=>exploratory.a*Math.pow(Math.max(x,1e-9),exploratory.b),"trend-explore",80,true);
+      drawnNotes.push(`exploratory power R² ${exploratory.r2.toFixed(2)} (visible points, n=${exploratory.n}; not used in estimate)`);
     }
   }
   for(const p of pts){if(!p.inView)continue;const isSubject=!!p.__subject;const r=isSubject?8:5;const wrap=el("g",{class:"pt",tabindex:"0",role:"button","aria-label":isSubject?"Subject property":(p.title||"Comparable")});wrap.dataset.pid=String(p.id||"");if(isSubject){wrap.append(el("circle",{cx:p.sx,cy:p.sy,r:13,fill:"none",stroke:"rgba(224,161,0,.30)","stroke-width":2}));wrap.append(el("circle",{cx:p.sx,cy:p.sy,r,fill:p.color,stroke:"#7a5a00","stroke-width":"2.5"}))}else{wrap.append(el("circle",{cx:p.sx,cy:p.sy,r,fill:p.color,stroke:"#ffffff","stroke-width":1,opacity:"0.88"}))}wrap.append(el("circle",{class:"hit",cx:p.sx,cy:p.sy,r:12,fill:"transparent"}));g.append(wrap)}
@@ -360,6 +373,7 @@ function renderChart(){
   const shown=pts.filter(p=>p.inView).length-(subj?1:0);
   let note=`${shown} of ${pts.length-(subj?1:0)} comps in view · hover or tap a point`;
   if(drawnNotes.length)note+=` · ${drawnNotes.join(" · ")}`;
+  if(!estimateAxes)note+=` · Trend curves are tied to the estimate (land → asking price). Switch axes to see them.`;
   g.append(el("text",{x:padL,y:h-8,fill:"#87918c","font-size":"10"},note));
   g.append(el("text",{x:padL+plotW,y:padT-5,"text-anchor":"end",fill:"#87918c","font-size":"10"},`colour: ${METRICS[ck].label}`));
   host.querySelectorAll(".pt").forEach(node=>{const pid=node.dataset.pid;const item=items.find(x=>String(x.id||"")===pid);if(!item)return;node.addEventListener("pointerenter",e=>showTip(item,e));node.addEventListener("pointermove",positionTip);node.addEventListener("pointerleave",hideTip);node.addEventListener("focus",()=>showTip(item,null,node));node.addEventListener("blur",hideTip);node.addEventListener("click",e=>{e.stopPropagation();openDetail(item)});node.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openDetail(item)}})});
@@ -390,7 +404,7 @@ function renderChart2(){
   const pts=all.map(it=>{const xv=metricValue(xk,it),yv=chart2YValue(it);return{...it,sx:xToPx(xv),sy:yToPx(yv),inView:xv>=axLo&&xv<=axHi&&yv>=ayLo&&yv<=ayHi}}).sort((a,b2)=>a.sy-b2.sy);
   const fitPts=pts.filter(p=>p.inView).map(p=>({x:metricValue(xk,p),y:chart2YValue(p)}));
   const power=fitPower(fitPts);
-  if(power){const steps=80;let d="";const lx0=Math.log(Math.max(axLo,1e-9)),lx1=Math.log(Math.max(axHi,1e-9));for(let i=0;i<=steps;i++){const lx=lx0+(lx1-lx0)*i/steps;const x=Math.exp(lx);const y=power.fn(x);const px=xToPx(x),py=yToPx(y);if(py<padT-200||py>padT+plotH+200)continue;d+=(d?"L":"M")+px.toFixed(1)+","+py.toFixed(1)}if(d)g.append(el("path",{class:"trend",d}))}
+  if(power){const steps=80;let d="";const lx0=Math.log(Math.max(axLo,1e-9)),lx1=Math.log(Math.max(axHi,1e-9));for(let i=0;i<=steps;i++){const lx=lx0+(lx1-lx0)*i/steps;const x=Math.exp(lx);const y=power.fn(x);const px=xToPx(x),py=yToPx(y);if(py<padT-300||py>padT+plotH+300)continue;d+=(d?"L":"M")+px.toFixed(1)+","+py.toFixed(1)}if(d)g.append(el("path",{class:"trend",d}))}
   for(const p of pts){if(!p.inView)continue;const isSubject=!!p.__subject;const r=isSubject?8:5;const wrap=el("g",{class:"pt",tabindex:"0",role:"button"});wrap.dataset.pid=String(p.id||"");if(isSubject){wrap.append(el("circle",{cx:p.sx,cy:p.sy,r:13,fill:"none",stroke:"rgba(224,161,0,.30)","stroke-width":2}));wrap.append(el("circle",{cx:p.sx,cy:p.sy,r,fill:COLORS.subject,stroke:"#7a5a00","stroke-width":"2.5"}))}else{wrap.append(el("circle",{cx:p.sx,cy:p.sy,r,fill:"#5c7d8c",stroke:"#ffffff","stroke-width":1,opacity:"0.85"}))}wrap.append(el("circle",{class:"hit",cx:p.sx,cy:p.sy,r:12,fill:"transparent"}));g.append(wrap)}
   const subj=pts.find(p=>p.__subject&&p.inView);
   if(subj){const tx=subj.sx+16,ty=subj.sy+4,tw=58;g.append(el("rect",{x:tx-6,y:ty-13,width:tw,height:19,rx:4,fill:"rgba(255,255,255,.94)",stroke:"#e6d8ae","stroke-width":1}));g.append(el("text",{x:tx,y:ty,fill:"#7a5a00","font-size":"11","font-weight":"700"},"Subject"))}
@@ -398,7 +412,7 @@ function renderChart2(){
   const yLabel=chart2.tab==="building"?"Building area (m²)":"Price per m² (asking)";
   const yl=el("text",{x:14,y:padT+plotH/2,"text-anchor":"middle",fill:"#5e6d67","font-size":"11","font-weight":"600"},yLabel);yl.setAttribute("transform",`rotate(-90 14 ${padT+plotH/2})`);g.append(yl);
   const shown=pts.filter(p=>p.inView).length-(subj?1:0);
-  let note=`${shown} of ${pts.length-(subj?1:0)} comps in view`;if(power)note+=` · power R² ${power.r2.toFixed(2)}`;
+  let note=`${shown} of ${pts.length-(subj?1:0)} comps in view`;if(power)note+=` · exploratory power R² ${power.r2.toFixed(2)} (visible points, n=${power.n}; not used in estimate)`;
   g.append(el("text",{x:padL,y:h-8,fill:"#87918c","font-size":"10"},note));
   g.append(el("text",{x:padL+plotW,y:padT-5,"text-anchor":"end",fill:"#87918c","font-size":"10"},chart2.tab==="building"?"density vs land":"implied rate vs land"));
   host.querySelectorAll(".pt").forEach(node=>{const pid=node.dataset.pid;const item=all.find(x=>String(x.id||"")===pid);if(!item)return;node.addEventListener("pointerenter",e=>showTip2(item,e));node.addEventListener("pointermove",positionTip);node.addEventListener("pointerleave",hideTip);node.addEventListener("focus",()=>showTip2(item,null,node));node.addEventListener("blur",hideTip);node.addEventListener("click",e=>{e.stopPropagation();openDetail(item)});node.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openDetail(item)}})});
@@ -436,7 +450,7 @@ function buildChartPanel(){
   return `<div class="chartpanel">
     <div class="eyebrow">WHERE THE PROPERTY STANDS</div>
     <h3>Comparable cloud</h3>
-    <p class="desc">Each point is a listing in your library. The gold ring is the subject property at the advised midpoint. Hover a point for a compact summary, click for full details. Drag to pan, scroll or use +/− to zoom in freely; zoom out stops at the fitted view. The solid curve is the power-law fit used by the estimator; the dashed linear curve is a cross-check.</p>
+    <p class="desc">Each point is a listing in your library. The gold ring is the subject property at the advised midpoint. Hover a point for a compact summary, click for full details. Drag to pan, scroll or use +/− to zoom in freely; zoom out stops at the fitted view. The solid curve is the power-law fit used by the estimator; the dashed linear curve is a cross-check. Curves are tied to the estimate (land → asking price); other axis pairs show an exploratory fit labelled as not used in the estimate.</p>
     <div class="chartwrap">
       <svg id="chart" role="img" aria-label="Comparable scatter versus subject property"></svg>
       <div class="legend" id="legend">${keys.map(k=>`<label><input type="checkbox" data-metric="${k}" ${chart.visible[k]?"checked":""}> <span class="swatch" data-swatch="${k}"></span>${METRICS[k].label}</label>`).join("")}</div>
@@ -444,9 +458,9 @@ function buildChartPanel(){
         <label>X <select id="xMetric">${opts(chart.xMetric)}</select></label>
         <label>Y <select id="yMetric">${opts(chart.yMetric)}</select></label>
         <label>Colour <select id="colorMetric">${opts(chart.colorMetric)}</select></label>
-        <label style="gap:4px"><input type="checkbox" id="showPower" ${chart.showPower?"checked":""} style="accent-color:var(--blue)"> power</label>
-        <label style="gap:4px"><input type="checkbox" id="showLinear" ${chart.showLinear?"checked":""} style="accent-color:var(--blue)"> linear</label>
-        <label style="gap:4px"><input type="checkbox" id="showLogX" ${chart.showLogX?"checked":""} style="accent-color:var(--blue)"> log-X</label>
+        <label class="curvedis" id="powerLbl" style="gap:4px"><input type="checkbox" id="showPower" ${chart.showPower?"checked":""} style="accent-color:var(--blue)"> power</label>
+        <label class="curvedis" id="linearLbl" style="gap:4px"><input type="checkbox" id="showLinear" ${chart.showLinear?"checked":""} style="accent-color:var(--blue)"> linear</label>
+        <label class="curvedis" id="logxLbl" style="gap:4px"><input type="checkbox" id="showLogX" ${chart.showLogX?"checked":""} style="accent-color:var(--blue)"> log-X</label>
         <span class="spacer"></span>
         <button class="btn" id="zoomOut" title="Zoom out (stops at fit)">−</button>
         <button class="btn" id="zoomIn" title="Zoom in">+</button>
@@ -462,7 +476,7 @@ function buildChartPanel(){
   </div>
   <div class="chart2panel" id="chart2Panel">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap"><div><div class="eyebrow">DENSITY &amp; RATE</div><h3 id="chart2Title">Building area vs land area</h3></div><div class="subtabs"><button id="tabBuilding" class="on">Building vs land</button><button id="tabRate">Price/m² vs land</button></div></div>
-    <p class="desc" id="chart2Desc">Is the building density normal for the plot size? Same land X axis, its own Y axis, its own power-law fit.</p>
+    <p class="desc" id="chart2Desc">Is the building density normal for the plot size? Same land X axis, its own Y axis, its own exploratory power-law fit.</p>
     <div class="chartwrap"><svg id="chart2" role="img" aria-label="Second relationship"></svg><div class="axisnotes2" id="axisnotes2"></div></div>
   </div>`;
 }
@@ -472,8 +486,13 @@ function updateAxisNotes(){
   const off=[chart.xMetric,chart.yMetric,chart.colorMetric].filter(k=>!chart.visible[k]);
   const v=chart.view;let range="";
   if(v)range=` · view: ${METRICS[chart.xMetric].tick(v.xLo)}–${METRICS[chart.xMetric].tick(v.xHi)} × ${METRICS[chart.yMetric].tick(v.yLo)}–${METRICS[chart.yMetric].tick(v.yHi)}`;
-  e.innerHTML=(off.length?`Hidden from the chart (estimate unchanged): <b>${off.map(k=>METRICS[k].label).join(", ")}</b>`:`Toggling a parameter only hides it from the chart; the estimate stays identical.`)+range;
-  const e2=document.getElementById("axisnotes2");if(e2)e2.innerHTML="Hover a point for exact values.";
+  const estimateAxes=(chart.xMetric==="land"&&chart.yMetric==="price");
+  const curveMsg=estimateAxes?"Trend curves come from the full comparable set used by the estimate.":"Trend checkboxes are disabled because the estimate is fitted on land → asking price only. An exploratory fit is drawn on visible points and is labelled as not used in the estimate.";
+  e.innerHTML=(off.length?`Hidden from the chart (estimate unchanged): <b>${off.map(k=>METRICS[k].label).join(", ")}</b>`:curveMsg)+range;
+  const e2=document.getElementById("axisnotes2");if(e2)e2.innerHTML="Hover a point for exact values. The dashed curve is an exploratory power fit on visible points; it is not used by the estimate.";
+  const estimateAxesNow=estimateAxes;
+  ["showPower","showLinear","showLogX"].forEach(id=>{const cb=document.getElementById(id);if(cb)cb.disabled=!estimateAxesNow});
+  ["powerLbl","linearLbl","logxLbl"].forEach(id=>{const lbl=document.getElementById(id);if(lbl)lbl.classList.toggle("curvedis",!estimateAxesNow)});
 }
 function wireChart(){
   const svg=document.getElementById("chart");if(!svg)return;
@@ -491,7 +510,7 @@ function wireChart(){
   if(zi)zi.onclick=()=>{zoomAt(1.5,0.5,0.5);renderChart();updateAxisNotes()};
   if(zo)zo.onclick=()=>{zoomAt(1/1.5,0.5,0.5);renderChart();updateAxisNotes()};
   document.getElementById("legend").querySelectorAll("input[data-metric]").forEach(e=>e.addEventListener("change",()=>{chart.visible[e.dataset.metric]=e.checked;paintSwatches();updateAxisNotes();renderChart()}));
-  for(const id of["xMetric","yMetric","colorMetric"]){const s=document.getElementById(id);if(!s)continue;s.addEventListener("change",()=>{chart[id]=s.value;chart.view=null;renderChart();updateAxisNotes()})}
+  for(const id of["xMetric","yMetric","colorMetric"]){const s=document.getElementById(id);if(!s)continue;s.addEventListener("change",()=>{chart[id]=s.value;chart.view=null;updateAxisNotes();renderChart()})}
   const sp=document.getElementById("showPower"),sl=document.getElementById("showLinear"),sx=document.getElementById("showLogX");
   if(sp)sp.addEventListener("change",()=>{chart.showPower=sp.checked;renderChart()});
   if(sl)sl.addEventListener("change",()=>{chart.showLinear=sl.checked;renderChart()});
@@ -499,8 +518,8 @@ function wireChart(){
   const tog=document.getElementById("toggleChart2");
   if(tog)tog.onclick=()=>{chart2.open=!chart2.open;document.getElementById("chart2Panel").classList.toggle("open",chart2.open);tog.textContent=chart2.open?"Hide building-density chart":"Show building-density chart";if(chart2.open)requestAnimationFrame(renderChart2)};
   const tb=document.getElementById("tabBuilding"),trate=document.getElementById("tabRate");
-  if(tb)tb.onclick=()=>{chart2.tab="building";tb.classList.add("on");trate.classList.remove("on");document.getElementById("chart2Title").textContent="Building area vs land area";document.getElementById("chart2Desc").textContent="Is the building density normal for the plot size? Same land X axis, its own Y axis, its own power-law fit.";renderChart2()};
-  if(trate)trate.onclick=()=>{chart2.tab="rate";trate.classList.add("on");tb.classList.remove("on");document.getElementById("chart2Title").textContent="Price per m² vs land area";document.getElementById("chart2Desc").textContent="Is the implied asking rate per square metre in line with comparables at similar land sizes? Same land X axis, its own Y axis, its own power-law fit.";renderChart2()};
+  if(tb)tb.onclick=()=>{chart2.tab="building";tb.classList.add("on");trate.classList.remove("on");document.getElementById("chart2Title").textContent="Building area vs land area";document.getElementById("chart2Desc").textContent="Is the building density normal for the plot size? Same land X axis, its own Y axis, its own exploratory power-law fit.";renderChart2()};
+  if(trate)trate.onclick=()=>{chart2.tab="rate";trate.classList.add("on");tb.classList.remove("on");document.getElementById("chart2Title").textContent="Price per m² vs land area";document.getElementById("chart2Desc").textContent="Is the implied asking rate per square metre in line with comparables at similar land sizes? Same land X axis, its own Y axis, its own exploratory power-law fit.";renderChart2()};
   window.addEventListener("resize",()=>{renderChart();if(chart2.open)renderChart2()});
 }
 

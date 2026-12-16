@@ -13,9 +13,7 @@
 #chart .pt{cursor:pointer}
 #chart .hit{fill:transparent;cursor:pointer}
 #chart .hit:focus-visible{outline:none}
-#chart .seriesline{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 #chart .trend{fill:none;stroke:#315f69;stroke-width:1.6;stroke-dasharray:5 4;opacity:.75}
-#chart .profile{fill:none;stroke:#e0a100;stroke-width:2.2;stroke-dasharray:3 3}
 .legend{display:flex;gap:16px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);background:white;font-size:10.5px;color:#5e6d67}
 .legend label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;padding:3px 4px;border-radius:5px}
 .legend label:hover{background:#f2f5f2}
@@ -55,7 +53,24 @@
 .detailgrid .wide{grid-column:1/-1}
 .detailgrid .wide .it{flex-direction:column;align-items:flex-start;gap:2px}
 .detailgrid .wide .it span:last-child{text-align:left;font-weight:400;white-space:pre-wrap}
-@media(max-width:700px){.shell{padding:0 15px}.top{height:60px}.hero{display:block;padding:26px 0 20px}.warning{max-width:none;margin-top:14px}.tabs{gap:14px}.tabs button{font-size:10px}.local{font-size:8px}.panel{padding:15px}.row{align-items:stretch}.row .btn{white-space:nowrap}.grid{grid-template-columns:1fr}.edit{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{padding-left:0;gap:8px}.loc{padding-left:0}.footer{display:block;line-height:2}.footer span{display:block}.sectiontop{align-items:start;gap:8px;flex-wrap:wrap}.sectiontop .btn{min-height:30px;padding:0 8px;font-size:9px}.legend{gap:10px;font-size:9.5px}.chartpanel{padding:14px}#chart{min-height:320px}.detailgrid{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 12px}.detailpanel .dh{padding:8px 12px}.tip{max-width:220px}}
+.charttoggle{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.charttoggle .btn{min-height:28px;padding:0 10px;font-size:10px}
+.chart2panel{background:#fff;border:1px solid var(--line);border-radius:7px;padding:18px;margin-bottom:15px;box-shadow:0 4px 18px #20342e08;display:none}
+.chart2panel.open{display:block}
+.chart2panel h3{font:500 20px Georgia,serif;margin:6px 0 4px}
+.subtabs{display:flex;gap:8px;margin-top:4px}
+.subtabs button{height:28px;padding:0 10px;font-size:10px;border:1px solid var(--line);border-radius:5px;background:#fff;color:#63736d;font-weight:700}
+.subtabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+#chart2{display:block;width:100%;height:auto;aspect-ratio:16/10;min-height:340px;cursor:grab;touch-action:none;background:#ffffff;user-select:none}
+#chart2.drag{cursor:grabbing}
+#chart2 text{font-family:Inter,system-ui,sans-serif;pointer-events:none}
+#chart2 .pt{cursor:pointer}
+#chart2 .hit{fill:transparent;cursor:pointer}
+#chart2 .hit:focus-visible{outline:none}
+#chart2 .trend{fill:none;stroke:#315f69;stroke-width:1.6;stroke-dasharray:5 4;opacity:.75}
+.axisnotes2{padding:9px 14px 11px;font-size:10px;color:#87918c;background:white;border-top:1px solid var(--line)}
+.axisnotes2 b{color:#5e6d67;font-weight:700}
+@media(max-width:700px){.shell{padding:0 15px}.top{height:60px}.hero{display:block;padding:26px 0 20px}.warning{max-width:none;margin-top:14px}.tabs{gap:14px}.tabs button{font-size:10px}.local{font-size:8px}.panel{padding:15px}.row{align-items:stretch}.row .btn{white-space:nowrap}.grid{grid-template-columns:1fr}.edit{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{padding-left:0;gap:8px}.loc{padding-left:0}.footer{display:block;line-height:2}.footer span{display:block}.sectiontop{align-items:start;gap:8px;flex-wrap:wrap}.sectiontop .btn{min-height:30px;padding:0 8px;font-size:9px}.legend{gap:10px;font-size:9.5px}.chartpanel{padding:14px}#chart{min-height:320px}.detailgrid{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 12px}.detailpanel .dh{padding:8px 12px}.tip{max-width:220px}.chart2panel{padding:14px}#chart2{min-height:300px}}
 </style>
 </head>
 <body><div class="shell">
@@ -90,8 +105,10 @@ const STORE="listing-advisor.comps.v1", KEY="listing-advisor.deepseek-key.v1", A
 const TYPES={house:"House",apartment:"Apartment",land:"Land",shophouse:"Shophouse",commercial:"Commercial",other:"Other"};
 const METRICS={price:{label:"Asking price",get:c=>Number(c.askingPrice)||0,fmt:v=>money(v),tick:v=>v>=1e9?(v/1e9).toFixed(v%1e9===0?0:2)+" M":v>=1e6?(v/1e6).toFixed(v%1e6===0?0:1)+" jt":String(Math.round(v))},land:{label:"Land area (m²)",get:c=>Number(c.landAreaSqm)||0,fmt:v=>fmt(v)+" m²",tick:v=>Number(v).toFixed(v%1===0?0:1)},building:{label:"Building area (m²)",get:c=>Number(c.buildingAreaSqm)||0,fmt:v=>fmt(v)+" m²",tick:v=>Number(v).toFixed(v%1===0?0:1)},rooms:{label:"Bedrooms",get:c=>Number(c.bedrooms)||0,fmt:v=>fmt(v)+" KT",tick:v=>Number(v).toFixed(v%1===0?0:1)},baths:{label:"Bathrooms",get:c=>Number(c.bathrooms)||0,fmt:v=>fmt(v)+" KM",tick:v=>Number(v).toFixed(v%1===0?0:1)}};
 const COLORS={price:"#315f69",land:"#c78239",building:"#35785f",rooms:"#8a5a9e",baths:"#a24b4b",subject:"#e0a100"};
-let comps=read(STORE,[]), lastResult=null, sortMode="new", selectedPoint=null;
-const chart={view:null,xMetric:"land",yMetric:"price",colorMetric:"rooms",mode:"scatter",trend:true,visible:{price:true,land:true,building:true,rooms:true,baths:true}};
+let comps=read(STORE,[]), lastResult=null, sortMode="new";
+const chart={view:null,xMetric:"land",yMetric:"price",colorMetric:"rooms",trend:true,visible:{price:true,land:true,building:true,rooms:true,baths:true}};
+const chart2={open:false,tab:"building",view:null};
+const SUBJECT_ID="__subject__";
 function read(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}function save(){localStorage.setItem(STORE,JSON.stringify(comps));render()}
 function money(v){return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(v)||0)}
 function fmt(v){return v==null||v===""?"—":new Intl.NumberFormat("id-ID").format(v)}
@@ -154,28 +171,27 @@ function buildTicks(lo,hi,pixels,targetPx){
   return{lo:start,hi:end,step,ticks};
 }
 function allItems(){
-  return comps.slice(0,250).concat(lastResult&&lastResult.subject?[{__subject:true,...lastResult.subject,askingPrice:lastResult.ask,id:"__subject__"}]:[]);
+  return comps.slice(0,250).concat(lastResult&&lastResult.subject?[{__subject:true,...lastResult.subject,askingPrice:lastResult.ask,id:SUBJECT_ID}]:[]);
 }
-function dataBounds(){
+function dataBounds(xk,yk,ck){
   const all=allItems();
-  const xk=chart.xMetric,yk=chart.yMetric,ck=chart.colorMetric;
   let xLo=Infinity,xHi=-Infinity,yLo=Infinity,yHi=-Infinity,cLo=Infinity,cHi=-Infinity;
   for(const it of all){
-    const xv=metricValue(xk,it),yv=metricValue(yk,it),cv=metricValue(ck,it);
+    const xv=metricValue(xk,it),yv=metricValue(yk,it),cv=ck?metricValue(ck,it):0;
     if(isFinite(xv)){xLo=Math.min(xLo,xv);xHi=Math.max(xHi,xv)}
     if(isFinite(yv)){yLo=Math.min(yLo,yv);yHi=Math.max(yHi,yv)}
-    if(isFinite(cv)){cLo=Math.min(cLo,cv);cHi=Math.max(cHi,cv)}
+    if(ck&&isFinite(cv)){cLo=Math.min(cLo,cv);cHi=Math.max(cHi,cv)}
   }
   if(!isFinite(xLo)){xLo=0;xHi=1}
   if(!isFinite(yLo)){yLo=0;yHi=1}
-  if(!isFinite(cLo)){cLo=0;cHi=1}
+  if(!ck||!isFinite(cLo)){cLo=0;cHi=1}
   if(xLo===xHi)xHi=xLo+1;
   if(yLo===yHi)yHi=yLo+1;
   if(cLo===cHi)cHi=cLo+1;
   return{xLo,xHi,yLo,yHi,cLo,cHi};
 }
-function fitView(){
-  const b=dataBounds();
+function fitViewFor(xk,yk){
+  const b=dataBounds(xk,yk,null);
   const dataSpanX=b.xHi-b.xLo,dataSpanY=b.yHi-b.yLo;
   const mX=dataSpanX*0.06,mY=dataSpanY*0.06;
   let xLo=b.xLo-mX,xHi=b.xHi+mX,yLo=b.yLo-mY,yHi=b.yHi+mY;
@@ -197,16 +213,16 @@ function clampView(v,b,fitSpanX,fitSpanY){
   return{xLo:cx-spanX/2,xHi:cx+spanX/2,yLo:cy-spanY/2,yHi:cy+spanY/2};
 }
 function ensureView(){
-  const b=dataBounds();
-  if(!chart.view||chart.view.xMetric!==chart.xMetric||chart.view.yMetric!==chart.yMetric||chart.view.mode!==chart.mode){
-    const f=fitView();
-    chart.view={...f,xMetric:chart.xMetric,yMetric:chart.yMetric,mode:chart.mode};
+  const b=dataBounds(chart.xMetric,chart.yMetric,null);
+  if(!chart.view||chart.view.xMetric!==chart.xMetric||chart.view.yMetric!==chart.yMetric){
+    const f=fitViewFor(chart.xMetric,chart.yMetric);
+    chart.view={...f,xMetric:chart.xMetric,yMetric:chart.yMetric};
     return;
   }
   chart.view=clampView(chart.view,b,chart.view.fitSpanX,chart.view.fitSpanY);
 }
 function zoomAt(factor,anchorFracX,anchorFracY){
-  const b=dataBounds();
+  const b=dataBounds(chart.xMetric,chart.yMetric,null);
   ensureView();
   const v=chart.view;
   const cx=v.xLo+(v.xHi-v.xLo)*anchorFracX;
@@ -214,7 +230,7 @@ function zoomAt(factor,anchorFracX,anchorFracY){
   let spanX=(v.xHi-v.xLo)/factor,spanY=(v.yHi-v.yLo)/factor;
   const nv={xLo:cx-spanX*anchorFracX,xHi:cx+spanX*(1-anchorFracX),yLo:cy-spanY*anchorFracY,yHi:cy+spanY*(1-anchorFracY)};
   const cl=clampView(nv,b,v.fitSpanX,v.fitSpanY);
-  chart.view={...cl,xMetric:chart.xMetric,yMetric:chart.yMetric,mode:chart.mode,fitSpanX:v.fitSpanX,fitSpanY:v.fitSpanY};
+  chart.view={...cl,xMetric:chart.xMetric,yMetric:chart.yMetric,fitSpanX:v.fitSpanX,fitSpanY:v.fitSpanY};
 }
 function lnTrend(points){
   const xs=[],ys=[];
@@ -231,6 +247,11 @@ function lnTrend(points){
   const r2=ssTot>0?1-ssRes/ssTot:0;
   return{a,b,r2,n}
 }
+function colorFor(ck,b,it){
+  if(it.__subject)return COLORS.subject;
+  const t=Math.max(0,Math.min(1,(metricValue(ck,it)-b.cLo)/(b.cHi-b.cLo||1)));
+  const hue=200-160*t;return `hsl(${hue} 45% ${50-12*t}%)`;
+}
 function renderChart(){
   const host=document.getElementById("chart");if(!host||!lastResult)return;
   const w=host.clientWidth||host.parentElement.clientWidth||800,h=host.clientHeight||Math.round(w*0.625);
@@ -240,81 +261,12 @@ function renderChart(){
   if(err){host.append(el("text",{x:w/2,y:h/2,"text-anchor":"middle",fill:"#87918c","font-size":"13"},err));return}
 
   ensureView();
-  const b=dataBounds();
+  const b=dataBounds(chart.xMetric,chart.yMetric,chart.colorMetric);
   const v=chart.view;
   const xk=chart.xMetric,yk=chart.yMetric,ck=chart.colorMetric;
   const padL=64,padR=18,padT=18,padB=48;
   const plotW=w-padL-padR,plotH=h-padT-padB;
   const g=el("g",{});host.append(g);
-
-  if(chart.mode==="lines"){
-    const series=Object.keys(METRICS).filter(k=>chart.visible[k]);
-    if(!series.length){host.append(el("text",{x:w/2,y:h/2,"text-anchor":"middle",fill:"#87918c","font-size":"13"},"Enable at least one series in the legend."));return}
-    const xk2=chart.xMetric;
-    const all=allItems().filter(it=>metricValue(xk2,it)>0);
-    let xLo=Infinity,xHi=-Infinity;
-    for(const it of all){const xv=metricValue(xk2,it);xLo=Math.min(xLo,xv);xHi=Math.max(xHi,xv)}
-    if(!isFinite(xLo)){xLo=0;xHi=1}
-    if(xLo===xHi)xHi=xLo+1;
-    const xPad=(xHi-xLo)*0.06;xLo-=xPad;xHi+=xPad;
-    if(xLo>0&&xLo<(xHi-xLo)*0.25)xLo=0;
-    const xt=buildTicks(xLo,xHi,plotW,90);
-    const axLo=xt.lo,axHi=xt.hi;
-    const xToPx=val=>padL+((val-axLo)/(axHi-axLo||1))*plotW;
-    const yToPx=val=>padT+plotH-val*plotH;
-    g.append(el("rect",{x:padL,y:padT,width:plotW,height:plotH,fill:"#ffffff",stroke:"#e0e5df","stroke-width":1}));
-    for(const t of xt.ticks){
-      const x=xToPx(t);if(x<padL-0.5||x>padL+plotW+0.5)continue;
-      g.append(el("line",{x1:x,y1:padT,x2:x,y2:padT+plotH,stroke:"#eef1ec","stroke-width":1}));
-      g.append(el("text",{x,y:padT+plotH+18,"text-anchor":"middle",fill:"#87918c","font-size":"10.5"},METRICS[xk2].tick(t)));
-    }
-    for(const t of [0,0.25,0.5,0.75,1]){
-      const y=yToPx(t);
-      g.append(el("line",{x1:padL,y1:y,x2:padL+plotW,y2:y,stroke:t===0?"#b9c5bd":"#eef1ec","stroke-width":t===0?1.3:1}));
-      g.append(el("text",{x:padL-8,y:y+3.5,"text-anchor":"end",fill:"#87918c","font-size":"10.5"},(t*100).toFixed(0)+"%"));
-    }
-    const ranges={};
-    for(const k of series){
-      let lo=Infinity,hi=-Infinity;
-      for(const it of all){const val=metricValue(k,it);if(isFinite(val)){lo=Math.min(lo,val);hi=Math.max(hi,val)}}
-      if(!isFinite(lo)){lo=0;hi=1}
-      if(lo===hi)hi=lo+1;
-      ranges[k]={lo,hi};
-    }
-    const seriesPoints={};
-    for(const k of series){
-      const r=ranges[k];
-      const pts=all.map(it=>({it,x:metricValue(xk2,it),y:(metricValue(k,it)-r.lo)/(r.hi-r.lo||1)})).sort((a,b2)=>a.x-b2.x);
-      seriesPoints[k]=pts;
-      const d=pts.map((p,i)=>(i?"L":"M")+xToPx(p.x).toFixed(1)+","+yToPx(p.y).toFixed(1)).join(" ");
-      g.append(el("path",{class:"seriesline",d,stroke:COLORS[k]||"#315f69",opacity:0.85}));
-    }
-    g.append(el("text",{x:padL+plotW/2,y:h-8,"text-anchor":"middle",fill:"#5e6d67","font-size":"11","font-weight":"600"},METRICS[xk2].label));
-    const yl=el("text",{x:14,y:padT+plotH/2,"text-anchor":"middle",fill:"#5e6d67","font-size":"11","font-weight":"600"},"Normalized (min–max per series)");
-    yl.setAttribute("transform",`rotate(-90 14 ${padT+plotH/2})`);g.append(yl);
-    g.append(el("text",{x:padL,y:h-8,fill:"#87918c","font-size":"10"},`${series.length} series · hover a line for values`));
-    g.append(el("text",{x:padL+plotW,y:padT-5,"text-anchor":"end",fill:"#87918c","font-size":"10"},`X: ${METRICS[xk2].label}`));
-    host._linesData={seriesPoints,xToPx,yToPx,series,ranges,padL,padT,plotW,plotH,axLo,axHi};
-    host.onpointermove=(e)=>{
-      if(!host._linesData)return;
-      const rect=host.getBoundingClientRect();
-      const sx=(e.clientX-rect.left)*(w/rect.width),sy=(e.clientY-rect.top)*(h/rect.height);
-      let best=null,bd=1e9;
-      for(const k of series){
-        for(const p of seriesPoints[k]){
-          const px=xToPx(p.x),py=yToPx(p.y);
-          const d=(px-sx)**2+(py-sy)**2;
-          if(d<bd){bd=d;best={...p,k}}
-        }
-      }
-      if(best&&bd<28*28){
-        const val=metricValue(best.k,best.it);
-        showTipRaw(best.it,best.k,val,e);
-      }else hideTip();
-    };
-    host.onpointerleave=()=>hideTip();
-    return;
-  }
 
   const xt=buildTicks(v.xLo,v.xHi,plotW,90);
   const yt=buildTicks(v.yLo,v.yHi,plotH,64);
@@ -338,32 +290,31 @@ function renderChart(){
     g.append(el("text",{x:padL-8,y:y+3.5,"text-anchor":"end",fill:isZero?"#5e6d67":"#87918c","font-size":"10.5"},METRICS[yk].tick(t)));
   }
 
-  const colorFor=(it)=>{if(it.__subject)return COLORS.subject;const t=Math.max(0,Math.min(1,(metricValue(ck,it)-b.cLo)/(b.cHi-b.cLo||1)));const hue=200-160*t;return `hsl(${hue} 45% ${50-12*t}%)`};
   const items=allItems();
   const pts=items.map(it=>{
     const xv=metricValue(xk,it),yv=metricValue(yk,it);
-    return{...it,color:colorFor(it),sx:xToPx(xv),sy:yToPx(yv),inView:xv>=axLo&&xv<=axHi&&yv>=ayLo&&yv<=ayHi}
+    return{...it,color:colorFor(ck,b,it),sx:xToPx(xv),sy:yToPx(yv),inView:xv>=axLo&&xv<=axHi&&yv>=ayLo&&yv<=ayHi}
   }).sort((a,b2)=>a.sy-b2.sy);
 
+  let trendFit=null;
   if(chart.trend){
     const fitPts=pts.filter(p=>p.inView).map(p=>({x:metricValue(xk,p),y:metricValue(yk,p)}));
-    const fit=lnTrend(fitPts);
-    if(fit){
+    trendFit=lnTrend(fitPts);
+    if(trendFit){
       const steps=80;let d="";
-      const xStart=Math.max(axLo,1e-9);
-      const lx0=Math.log(Math.max(xStart,1)),lx1=Math.log(Math.max(axHi,1));
+      const lx0=Math.log(Math.max(axLo,1e-9)),lx1=Math.log(Math.max(axHi,1e-9));
       for(let i=0;i<=steps;i++){
         const lx=lx0+(lx1-lx0)*i/steps;
         const x=Math.exp(lx);
-        const y=fit.a+fit.b*lx;
+        const y=trendFit.a+trendFit.b*lx;
         const px=xToPx(x),py=yToPx(y);
         if(py<padT-200||py>padT+plotH+200)continue;
         d+=(d?"L":"M")+px.toFixed(1)+","+py.toFixed(1);
       }
       if(d)g.append(el("path",{class:"trend",d}));
-      host._trend=fit;
-    }else{host._trend=null}
-  }else{host._trend=null}
+    }
+  }
+  host._trend=trendFit;
 
   for(const p of pts){
     if(!p.inView)continue;
@@ -380,37 +331,19 @@ function renderChart(){
     wrap.append(el("circle",{class:"hit",cx:p.sx,cy:p.sy,r:12,fill:"transparent"}));
     g.append(wrap);
   }
-
   const subj=pts.find(p=>p.__subject&&p.inView);
   if(subj){
     const tx=subj.sx+16,ty=subj.sy+4,tw=58;
     g.append(el("rect",{x:tx-6,y:ty-13,width:tw,height:19,rx:4,fill:"rgba(255,255,255,.94)",stroke:"#e6d8ae","stroke-width":1}));
     g.append(el("text",{x:tx,y:ty,fill:"#7a5a00","font-size":"11","font-weight":"700"},"Subject"));
   }
-
-  if(chart.mode==="both"&&subj){
-    const series=Object.keys(METRICS).filter(k=>chart.visible[k]);
-    if(series.length>=2){
-      const norm=(k,it)=>{let lo=Infinity,hi=-Infinity;for(const x of items){const val=metricValue(k,x);if(isFinite(val)){lo=Math.min(lo,val);hi=Math.max(hi,val)}}if(lo===hi)hi=lo+1;return Math.max(0,Math.min(1,(metricValue(k,it)-lo)/(hi-lo)))};
-      const baseX=subj.sx;
-      const ptsP=series.map((k,i)=>({k,n:norm(k,subj)}));
-      let d="";
-      ptsP.forEach((p,i)=>{const px=baseX+(i-(ptsP.length-1)/2)*22;const py=padT+plotH-p.n*plotH;d+=(i?"L":"M")+px.toFixed(1)+","+py.toFixed(1)});
-      g.append(el("path",{class:"profile",d}));
-      ptsP.forEach((p,i)=>{const px=baseX+(i-(ptsP.length-1)/2)*22;const py=padT+plotH-p.n*plotH;g.append(el("circle",{cx:px,cy:py,r:3,fill:COLORS[p.k]||"#315f69"}))});
-    }
-  }
-
   g.append(el("text",{x:padL+plotW/2,y:h-8,"text-anchor":"middle",fill:"#5e6d67","font-size":"11","font-weight":"600"},METRICS[xk].label));
   const yl=el("text",{x:14,y:padT+plotH/2,"text-anchor":"middle",fill:"#5e6d67","font-size":"11","font-weight":"600"},METRICS[yk].label);
   yl.setAttribute("transform",`rotate(-90 14 ${padT+plotH/2})`);g.append(yl);
 
   const shown=pts.filter(p=>p.inView).length-(subj?1:0);
   let note=`${shown} of ${pts.length-(subj?1:0)} comps in view · hover or tap a point`;
-  if(chart.trend&&host._trend){
-    const t=host._trend;
-    note+=` · ln fit y=${compactRp(t.a)}+${compactRp(t.b)}·ln(x) R²=${t.r2.toFixed(2)}`;
-  }
+  if(trendFit)note+=` · ln fit y=${compactRp(trendFit.a)}+${compactRp(trendFit.b)}·ln(x) R²=${trendFit.r2.toFixed(2)}`;
   g.append(el("text",{x:padL,y:h-8,fill:"#87918c","font-size":"10"},note));
   g.append(el("text",{x:padL+plotW,y:padT-5,"text-anchor":"end",fill:"#87918c","font-size":"10"},`colour: ${METRICS[ck].label}`));
 
@@ -428,9 +361,142 @@ function renderChart(){
   });
 }
 
+function chart2YValue(it){
+  if(chart2.tab==="building")return metricValue("building",it);
+  const land=metricValue("land",it),price=metricValue("price",it);
+  return land>0?price/land:0;
+}
+function chart2YFormat(v){
+  if(chart2.tab==="building")return compactNum(v)+" m²";
+  return compactRp(v)+"/m²";
+}
+function renderChart2(){
+  const host=document.getElementById("chart2");if(!host||!lastResult||!chart2.open)return;
+  const w=host.clientWidth||host.parentElement.clientWidth||800,h=host.clientHeight||Math.round(w*0.625);
+  host.setAttribute("viewBox",`0 0 ${w} ${h}`);
+  while(host.firstChild)host.removeChild(host.firstChild);
+  const xk="land";
+  const all=allItems();
+  let xLo=Infinity,xHi=-Infinity,yLo=Infinity,yHi=-Infinity;
+  for(const it of all){
+    const xv=metricValue(xk,it),yv=chart2YValue(it);
+    if(isFinite(xv)){xLo=Math.min(xLo,xv);xHi=Math.max(xHi,xv)}
+    if(isFinite(yv)){yLo=Math.min(yLo,yv);yHi=Math.max(yHi,yv)}
+  }
+  if(!isFinite(xLo)){xLo=0;xHi=1}
+  if(!isFinite(yLo)){yLo=0;yHi=1}
+  if(xLo===xHi)xHi=xLo+1;
+  if(yLo===yHi)yHi=yLo+1;
+  const xPad=(xHi-xLo)*0.06,yPad=(yHi-yLo)*0.06;
+  xLo-=xPad;xHi+=xPad;yLo-=yPad;yHi+=yPad;
+  if(xLo>0&&xLo<(xHi-xLo)*0.25)xLo=0;
+  if(yLo>0&&yLo<(yHi-yLo)*0.25)yLo=0;
+  const padL=64,padR=18,padT=18,padB=48;
+  const plotW=w-padL-padR,plotH=h-padT-padB;
+  const xt=buildTicks(xLo,xHi,plotW,90);
+  const yt=buildTicks(yLo,yHi,plotH,64);
+  const axLo=xt.lo,axHi=xt.hi,ayLo=yt.lo,ayHi=yt.hi;
+  const xToPx=val=>padL+((val-axLo)/(axHi-axLo||1))*plotW;
+  const yToPx=val=>padT+plotH-((val-ayLo)/(ayHi-ayLo||1))*plotH;
+  const g=el("g",{});host.append(g);
+  g.append(el("rect",{x:padL,y:padT,width:plotW,height:plotH,fill:"#ffffff",stroke:"#e0e5df","stroke-width":1}));
+  for(const t of xt.ticks){
+    const x=xToPx(t);if(x<padL-0.5||x>padL+plotW+0.5)continue;
+    const isZero=Math.abs(t)<1e-9;
+    g.append(el("line",{x1:x,y1:padT,x2:x,y2:padT+plotH,stroke:isZero?"#b9c5bd":"#eef1ec","stroke-width":isZero?1.3:1}));
+    g.append(el("line",{x1:x,y1:padT+plotH,x2:x,y2:padT+plotH+4,stroke:"#c3cec5","stroke-width":1}));
+    g.append(el("text",{x,y:padT+plotH+18,"text-anchor":"middle",fill:isZero?"#5e6d67":"#87918c","font-size":"10.5"},METRICS[xk].tick(t)));
+  }
+  for(const t of yt.ticks){
+    const y=yToPx(t);if(y<padT-0.5||y>padT+plotH+0.5)continue;
+    const isZero=Math.abs(t)<1e-9;
+    g.append(el("line",{x1:padL,y1:y,x2:padL+plotW,y2:y,stroke:isZero?"#b9c5bd":"#eef1ec","stroke-width":isZero?1.3:1}));
+    g.append(el("line",{x1:padL-4,y1:y,x2:padL,y2:y,stroke:"#c3cec5","stroke-width":1}));
+    g.append(el("text",{x:padL-8,y:y+3.5,"text-anchor":"end",fill:isZero?"#5e6d67":"#87918c","font-size":"10.5"},chart2YFormat(t)));
+  }
+  const pts=all.map(it=>{
+    const xv=metricValue(xk,it),yv=chart2YValue(it);
+    return{...it,sx:xToPx(xv),sy:yToPx(yv),inView:xv>=axLo&&xv<=axHi&&yv>=ayLo&&yv<=ayHi}
+  }).sort((a,b2)=>a.sy-b2.sy);
+  const fitPts=pts.filter(p=>p.inView).map(p=>({x:metricValue(xk,p),y:chart2YValue(p)}));
+  const trendFit=lnTrend(fitPts);
+  if(trendFit){
+    const steps=80;let d="";
+    const lx0=Math.log(Math.max(axLo,1e-9)),lx1=Math.log(Math.max(axHi,1e-9));
+    for(let i=0;i<=steps;i++){
+      const lx=lx0+(lx1-lx0)*i/steps;
+      const x=Math.exp(lx);
+      const y=trendFit.a+trendFit.b*lx;
+      const px=xToPx(x),py=yToPx(y);
+      if(py<padT-200||py>padT+plotH+200)continue;
+      d+=(d?"L":"M")+px.toFixed(1)+","+py.toFixed(1);
+    }
+    if(d)g.append(el("path",{class:"trend",d}));
+  }
+  for(const p of pts){
+    if(!p.inView)continue;
+    const isSubject=!!p.__subject;
+    const r=isSubject?8:5;
+    const wrap=el("g",{class:"pt",tabindex:"0",role:"button","aria-label":isSubject?"Subject property":(p.title||"Comparable")});
+    wrap.dataset.pid=String(p.id||"");
+    if(isSubject){
+      wrap.append(el("circle",{cx:p.sx,cy:p.sy,r:13,fill:"none",stroke:"rgba(224,161,0,.30)","stroke-width":2}));
+      wrap.append(el("circle",{cx:p.sx,cy:p.sy,r,fill:COLORS.subject,stroke:"#7a5a00","stroke-width":"2.5"}));
+    }else{
+      wrap.append(el("circle",{cx:p.sx,cy:p.sy,r,fill:"#5c7d8c",stroke:"#ffffff","stroke-width":1,opacity:"0.85"}));
+    }
+    wrap.append(el("circle",{class:"hit",cx:p.sx,cy:p.sy,r:12,fill:"transparent"}));
+    g.append(wrap);
+  }
+  const subj=pts.find(p=>p.__subject&&p.inView);
+  if(subj){
+    const tx=subj.sx+16,ty=subj.sy+4,tw=58;
+    g.append(el("rect",{x:tx-6,y:ty-13,width:tw,height:19,rx:4,fill:"rgba(255,255,255,.94)",stroke:"#e6d8ae","stroke-width":1}));
+    g.append(el("text",{x:tx,y:ty,fill:"#7a5a00","font-size":"11","font-weight":"700"},"Subject"));
+  }
+  g.append(el("text",{x:padL+plotW/2,y:h-8,"text-anchor":"middle",fill:"#5e6d67","font-size":"11","font-weight":"600"},METRICS[xk].label));
+  const yLabel=chart2.tab==="building"?"Building area (m²)":"Price per m² (asking)";
+  const yl=el("text",{x:14,y:padT+plotH/2,"text-anchor":"middle",fill:"#5e6d67","font-size":"11","font-weight":"600"},yLabel);
+  yl.setAttribute("transform",`rotate(-90 14 ${padT+plotH/2})`);g.append(yl);
+
+  const shown=pts.filter(p=>p.inView).length-(subj?1:0);
+  let note=`${shown} of ${pts.length-(subj?1:0)} comps in view`;
+  if(trendFit)note+=` · ln fit R²=${trendFit.r2.toFixed(2)}`;
+  g.append(el("text",{x:padL,y:h-8,fill:"#87918c","font-size":"10"},note));
+  g.append(el("text",{x:padL+plotW,y:padT-5,"text-anchor":"end",fill:"#87918c","font-size":"10"},chart2.tab==="building"?"density vs land":"implied rate vs land"));
+
+  host.querySelectorAll(".pt").forEach(node=>{
+    const pid=node.dataset.pid;
+    const item=all.find(x=>String(x.id||"")===pid);
+    if(!item)return;
+    const tipFn=(ev)=>showTip2(item,ev);
+    node.addEventListener("pointerenter",tipFn);
+    node.addEventListener("pointermove",positionTip);
+    node.addEventListener("pointerleave",hideTip);
+    node.addEventListener("focus",()=>showTip2(item,null,node));
+    node.addEventListener("blur",hideTip);
+    node.addEventListener("click",e=>{e.stopPropagation();openDetail(item)});
+    node.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openDetail(item)}});
+  });
+}
+function showTip2(item,ev,node){
+  const t=ensureTip();
+  const yv=chart2YValue(item);
+  const isSub=!!item.__subject;
+  const label=chart2.tab==="building"?"Building area":"Price per m²";
+  t.innerHTML=`<div class="h"><span>${isSub?"Subject property":"Comparable"}</span><span>${isSub?compactRp(lastResult.ask):compactRp(item.askingPrice)}</span></div>
+    <div class="r"><span>Location</span><b>${esc(loc(item))}</b></div>
+    <div class="r"><span>${label}</span><b>${esc(chart2YFormat(yv))}</b></div>
+    <div class="r"><span>LT / LB</span><b>${compactNum(item.landAreaSqm)} / ${compactNum(item.buildingAreaSqm)} m²</b></div>
+    <div class="m">${isSub?"Advised midpoint":"Click for full details"}</div>`;
+  t.hidden=false;
+  if(ev)positionTip(ev);
+  else if(node){const r=node.getBoundingClientRect();t.style.left=Math.min(window.innerWidth-t.offsetWidth-8,r.left)+"px";t.style.top=Math.max(8,r.top-t.offsetHeight-8)+"px"}
+}
+
 let tipEl=null;
 function ensureTip(){if(!tipEl){tipEl=document.createElement("div");tipEl.className="tip";tipEl.hidden=true;document.body.append(tipEl)}return tipEl}
-function tipHTML(it,seriesKey,seriesVal){
+function tipHTML(it){
   const isSub=!!it.__subject;
   const price=isSub?compactRp(lastResult.ask):compactRp(it.askingPrice);
   const rows=[
@@ -438,11 +504,9 @@ function tipHTML(it,seriesKey,seriesVal){
     ["LT / LB",`${compactNum(it.landAreaSqm)} / ${compactNum(it.buildingAreaSqm)} m²`],
     ["KT / KM",`${compactNum(it.bedrooms)} / ${compactNum(it.bathrooms)}`]
   ];
-  const extra=seriesKey?`<div class="r"><span>${METRICS[seriesKey].label}</span><b>${seriesKey==="price"?compactRp(seriesVal):compactNum(seriesVal)+(seriesKey==="land"||seriesKey==="building"?" m²":"")}</b></div>`:"";
   return `<div class="h"><span>${isSub?"Subject property":"Asking"}</span><span>${price}</span></div>
     <div class="r"><span>Location</span><b>${esc(loc(it))}</b></div>
     ${rows.map(([k,v])=>`<div class="r"><span>${k}</span><b>${esc(v)}</b></div>`).join("")}
-    ${extra}
     <div class="m">${isSub?"Advised midpoint":"Click for full details"}</div>`;
 }
 function showTip(item,ev,node){
@@ -456,12 +520,6 @@ function showTip(item,ev,node){
     t.style.top=Math.max(8,r.top-t.offsetHeight-8)+"px";
   }
 }
-function showTipRaw(item,seriesKey,val,ev){
-  const t=ensureTip();
-  t.innerHTML=tipHTML(item,seriesKey,val);
-  t.hidden=false;
-  if(ev)positionTip(ev);
-}
 function positionTip(ev){
   if(!tipEl||tipEl.hidden)return;
   const pad=12;
@@ -473,10 +531,7 @@ function positionTip(ev){
   tipEl.style.top=Math.max(pad,y)+"px";
 }
 function hideTip(){if(tipEl)tipEl.hidden=true}
-function openDetail(item){
-  selectedPoint=String(item.id||"");
-  renderDetail(item);
-}
+function openDetail(item){renderDetail(item)}
 function renderDetail(item){
   const host=document.getElementById("chartHost");
   const wrap=document.getElementById("detailHost")||(()=>{const d=document.createElement("div");d.id="detailHost";host.append(d);return d})();
@@ -501,7 +556,7 @@ function renderDetail(item){
     <div class="dh"><b>${isSub?"Subject property · advised midpoint":"Comparable details"}</b><button id="closeDetail" title="Close">×</button></div>
     <div class="detailgrid">${rows.map(([k,v])=>`<div class="it"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("")}${range}${notes}</div>
   </div>`;
-  document.getElementById("closeDetail").onclick=()=>{wrap.remove();selectedPoint=null};
+  document.getElementById("closeDetail").onclick=()=>{wrap.remove()};
   wrap.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
@@ -511,12 +566,11 @@ function buildChartPanel(){
   return `<div class="chartpanel">
     <div class="eyebrow">WHERE THE PROPERTY STANDS</div>
     <h3>Comparable cloud</h3>
-    <p class="desc">Each point is a listing in your library. The gold ring is the subject property at the advised midpoint. Hover a point for a compact summary, click for full details. Drag to pan, scroll or use +/− to zoom in freely; zoom out stops at the fitted view. Switch display mode to see a natural-log trend line or normalised multi-metric lines.</p>
+    <p class="desc">Each point is a listing in your library. The gold ring is the subject property at the advised midpoint. Hover a point for a compact summary, click for full details. Drag to pan, scroll or use +/− to zoom in freely; zoom out stops at the fitted view. Switch X/Y to look at a different relationship; the natural-log trend follows the plotted axes.</p>
     <div class="chartwrap">
-      <svg id="chart" role="img" aria-label="Comparable scatter and lines versus subject property"></svg>
+      <svg id="chart" role="img" aria-label="Comparable scatter versus subject property"></svg>
       <div class="legend" id="legend">${keys.map(k=>`<label><input type="checkbox" data-metric="${k}" ${chart.visible[k]?"checked":""}> <span class="swatch" data-swatch="${k}"></span>${METRICS[k].label}</label>`).join("")}</div>
       <div class="chartctl">
-        <label>Display <select id="mode"><option value="scatter" ${chart.mode==="scatter"?"selected":""}>Scatter</option><option value="lines" ${chart.mode==="lines"?"selected":""}>Lines (normalised)</option><option value="both" ${chart.mode==="both"?"selected":""}>Scatter + profile</option></select></label>
         <label>X <select id="xMetric">${opts(chart.xMetric)}</select></label>
         <label>Y <select id="yMetric">${opts(chart.yMetric)}</select></label>
         <label>Colour <select id="colorMetric">${opts(chart.colorMetric)}</select></label>
@@ -528,7 +582,28 @@ function buildChartPanel(){
       </div>
       <div class="axisnotes" id="axisnotes"></div>
     </div>
+    <div class="charttoggle">
+      <div><div class="eyebrow">SECOND RELATIONSHIP</div><div style="font-size:11px;color:#667470">Building area or implied price per m² against land area</div></div>
+      <button class="btn" id="toggleChart2">Show building-density chart</button>
+    </div>
     <div id="detailHost"></div>
+  </div>
+  <div class="chart2panel" id="chart2Panel">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+      <div>
+        <div class="eyebrow">DENSITY & RATE</div>
+        <h3 id="chart2Title">Building area vs land area</h3>
+      </div>
+      <div class="subtabs">
+        <button id="tabBuilding" class="on">Building vs land</button>
+        <button id="tabRate">Price/m² vs land</button>
+      </div>
+    </div>
+    <p class="desc" id="chart2Desc">Is the building density normal for the plot size? Same land X axis, its own Y axis, its own ln trend. Points outside the view are hidden.</p>
+    <div class="chartwrap">
+      <svg id="chart2" role="img" aria-label="Second relationship: building density or implied price per square metre versus land area"></svg>
+      <div class="axisnotes2" id="axisnotes2"></div>
+    </div>
   </div>`;
 }
 function paintSwatches(){document.querySelectorAll("[data-swatch]").forEach(e=>{const k=e.dataset.swatch;e.style.background=chart.visible[k]?({price:"#315f69",land:"#c78239",building:"#35785f",rooms:"#8a5a9e",baths:"#a24b4b"}[k]||"#9aa5a0"):"transparent";e.style.border=chart.visible[k]?"":"1.5px solid #c7cfc9"})}
@@ -537,16 +612,17 @@ function updateAxisNotes(){
   const off=[chart.xMetric,chart.yMetric,chart.colorMetric].filter(k=>!chart.visible[k]);
   const v=chart.view;
   let range="";
-  if(v&&chart.mode!=="lines")range=` · view: ${METRICS[chart.xMetric].tick(v.xLo)}–${METRICS[chart.xMetric].tick(v.xHi)} × ${METRICS[chart.yMetric].tick(v.yLo)}–${METRICS[chart.yMetric].tick(v.yHi)}`;
-  const modeText=chart.mode==="lines"?"Lines mode: every enabled series is normalised 0–100% on its own min–max. Hover a line for absolute values.":"Toggling a parameter only hides it from the chart; the estimate stays identical.";
-  e.innerHTML=(off.length?`Hidden from the chart (estimate unchanged): <b>${off.map(k=>METRICS[k].label).join(", ")}</b>`:modeText)+range;
+  if(v)range=` · view: ${METRICS[chart.xMetric].tick(v.xLo)}–${METRICS[chart.xMetric].tick(v.xHi)} × ${METRICS[chart.yMetric].tick(v.yLo)}–${METRICS[chart.yMetric].tick(v.yHi)}`;
+  e.innerHTML=(off.length?`Hidden from the chart (estimate unchanged): <b>${off.map(k=>METRICS[k].label).join(", ")}</b>`:`Toggling a parameter only hides it from the chart; the estimate stays identical.`)+range;
+  const e2=document.getElementById("axisnotes2");
+  if(e2)e2.innerHTML="Hover a point for exact values. Double-click to reset the second chart's view.";
 }
 function wireChart(){
   const svg=document.getElementById("chart");
   if(!svg)return;
-  paintSwatches();updateAxisNotes();requestAnimationFrame(renderChart);
+  paintSwatches();updateAxisNotes();requestAnimationFrame(()=>{renderChart();if(chart2.open)renderChart2()});
   let drag=null;
-  svg.addEventListener("pointerdown",e=>{if(chart.mode==="lines")return;svg.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,view:{...chart.view}};svg.classList.add("drag")});
+  svg.addEventListener("pointerdown",e=>{svg.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,view:{...chart.view}};svg.classList.add("drag")});
   svg.addEventListener("pointermove",e=>{
     if(!drag)return;
     const rect=svg.getBoundingClientRect();
@@ -555,8 +631,8 @@ function wireChart(){
     const vw=drag.view;
     const spanX=vw.xHi-vw.xLo,spanY=vw.yHi-vw.yLo;
     const nv={xLo:vw.xLo-dx*spanX,xHi:vw.xHi-dx*spanX,yLo:vw.yLo+dy*spanY,yHi:vw.yHi+dy*spanY};
-    const b=dataBounds();
-    chart.view={...clampView(nv,b,vw.fitSpanX,vw.fitSpanY),xMetric:chart.xMetric,yMetric:chart.yMetric,mode:chart.mode,fitSpanX:vw.fitSpanX,fitSpanY:vw.fitSpanY};
+    const b=dataBounds(chart.xMetric,chart.yMetric,null);
+    chart.view={...clampView(nv,b,vw.fitSpanX,vw.fitSpanY),xMetric:chart.xMetric,yMetric:chart.yMetric,fitSpanX:vw.fitSpanX,fitSpanY:vw.fitSpanY};
     renderChart();updateAxisNotes();
   });
   const stop=()=>{drag=null;svg.classList.remove("drag")};
@@ -564,7 +640,6 @@ function wireChart(){
   let wheelLock=false;
   svg.addEventListener("wheel",e=>{
     e.preventDefault();
-    if(chart.mode==="lines")return;
     if(wheelLock)return;
     wheelLock=true;setTimeout(()=>{wheelLock=false},140);
     const rect=svg.getBoundingClientRect();
@@ -574,19 +649,27 @@ function wireChart(){
     zoomAt(factor,fx,fy);
     renderChart();updateAxisNotes();
   },{passive:false});
-  svg.addEventListener("dblclick",()=>{if(chart.mode==="lines")return;chart.view=null;ensureView();renderChart();updateAxisNotes()});
+  svg.addEventListener("dblclick",()=>{chart.view=null;ensureView();renderChart();updateAxisNotes()});
   const fit=document.getElementById("resetView");
   if(fit)fit.onclick=()=>{chart.view=null;ensureView();renderChart();updateAxisNotes()};
   const zi=document.getElementById("zoomIn"),zo=document.getElementById("zoomOut");
-  if(zi)zi.onclick=()=>{if(chart.mode==="lines")return;zoomAt(1.5,0.5,0.5);renderChart();updateAxisNotes()};
-  if(zo)zo.onclick=()=>{if(chart.mode==="lines")return;zoomAt(1/1.5,0.5,0.5);renderChart();updateAxisNotes()};
+  if(zi)zi.onclick=()=>{zoomAt(1.5,0.5,0.5);renderChart();updateAxisNotes()};
+  if(zo)zo.onclick=()=>{zoomAt(1/1.5,0.5,0.5);renderChart();updateAxisNotes()};
   document.getElementById("legend").querySelectorAll("input[data-metric]").forEach(e=>e.addEventListener("change",()=>{chart.visible[e.dataset.metric]=e.checked;paintSwatches();updateAxisNotes();renderChart()}));
   for(const id of["xMetric","yMetric","colorMetric"]){const s=document.getElementById(id);if(!s)continue;s.addEventListener("change",()=>{chart[id]=s.value;chart.view=null;renderChart();updateAxisNotes()})}
-  const md=document.getElementById("mode");
-  if(md)md.addEventListener("change",()=>{chart.mode=md.value;chart.view=null;renderChart();updateAxisNotes()});
   const tr=document.getElementById("trend");
   if(tr)tr.addEventListener("change",()=>{chart.trend=tr.checked;renderChart()});
-  window.addEventListener("resize",renderChart);
+  const tog=document.getElementById("toggleChart2");
+  if(tog)tog.onclick=()=>{
+    chart2.open=!chart2.open;
+    document.getElementById("chart2Panel").classList.toggle("open",chart2.open);
+    tog.textContent=chart2.open?"Hide building-density chart":"Show building-density chart";
+    if(chart2.open)requestAnimationFrame(renderChart2);
+  };
+  const tb=document.getElementById("tabBuilding"),trate=document.getElementById("tabRate");
+  if(tb)tb.onclick=()=>{chart2.tab="building";tb.classList.add("on");trate.classList.remove("on");document.getElementById("chart2Title").textContent="Building area vs land area";document.getElementById("chart2Desc").textContent="Is the building density normal for the plot size? Same land X axis, its own Y axis, its own ln trend.";renderChart2()};
+  if(trate)trate.onclick=()=>{chart2.tab="rate";trate.classList.add("on");tb.classList.remove("on");document.getElementById("chart2Title").textContent="Price per m² vs land area";document.getElementById("chart2Desc").textContent="Is the implied asking rate per square metre in line with comparables at similar land sizes? Same land X axis, its own Y axis, its own ln trend.";renderChart2()};
+  window.addEventListener("resize",()=>{renderChart();if(chart2.open)renderChart2()});
 }
 document.getElementById("runEstimate").onclick=async e=>{const b=e.currentTarget;if(!comps.length){toast("Add at least one priced listing first.");showTab("comps");return}const subjectText=document.getElementById("subjectText").value.trim();if(!subjectText){toast("Paste the subject property's listing text first.");return}b.disabled=true;b.textContent="Comparing…";try{const system=`You are a cautious Indonesian property listing-price advisor. The office has ONLY asking-price listing comparables, no verified transaction data. Never call this a deal price, transaction estimate, fair market value or verified AVM. Use only supplied facts and comps. Do not invent facts or outside market data. Prioritize same type, nearest location, similar land/building area, rooms, road access and condition. First extract the subject property from the supplied listing text (ignoring any price in it), then compare it to the comparable listings. Respond JSON only: {"subject":{...extracted fields...},"suggestedLow":positive integer rupiah,"suggestedAsk":positive integer rupiah,"suggestedHigh":positive integer rupiah,"confidence":"low|medium|high","comparableIds":[ids actually used],"rationale":"short","caveats":[short limitations]}. Subject fields: title,propertyType,city,district,subdistrict,landAreaSqm,buildingAreaSqm,bedrooms,bathrooms,floors,roadAccess,condition,certificate. Low<=ask<=high. If fewer than 3 relevant comps or key facts are missing, use low confidence. These are advisory asking prices, not transaction prices.`;const d=await deepseek([{role:"system",content:system},{role:"user",content:JSON.stringify({task:"Extract the subject property, then estimate a listing asking-price range",subjectListingText:subjectText,comparableListings:comps.slice(0,80),currency:"IDR"})}],2500);const low=Number(d.suggestedLow),ask=Number(d.suggestedAsk),high=Number(d.suggestedHigh);if(!(low>0&&ask>=low&&high>=ask))throw Error("The model returned an invalid price range; retry.");let ids=Array.isArray(d.comparableIds)?d.comparableIds.filter(id=>comps.some(c=>c.id===id)):[];let conf=["low","medium","high"].includes(d.confidence)?d.confidence:"low";if(comps.length<3)conf="low";else if(comps.length<5&&conf==="high")conf="medium";lastResult={low,ask,high,ids,conf,rationale:String(d.rationale||"Based on the reviewed listings."),caveats:Array.isArray(d.caveats)?d.caveats:[],subject:d.subject||null};showResult()}catch(err){toast(err.message||"Estimate failed.")}finally{b.disabled=false;b.innerHTML="✦ Get asking-price advice →"}};
 function showResult(){
@@ -617,13 +700,25 @@ function showResult(){
       <div class="caveat">Asking-price listings only—not confirmed deals. Verify details and use agent judgment before sharing with a client.</div>
       <button class="btn primary reportbtn" id="openReport">Export report…</button>
     </div>`;
-  chart.view=null;
+  chart.view=null;chart2.view=null;chart2.open=false;
   wireChart();
   document.getElementById("openReport").onclick=openReportModal;
 }
 
 function snapshotChartSvg(){
   const src=document.getElementById("chart");
+  if(!src)return"";
+  const clone=src.cloneNode(true);
+  clone.querySelectorAll(".hit").forEach(n=>n.remove());
+  clone.setAttribute("xmlns",NS);
+  clone.setAttribute("width","900");
+  const vb=src.getAttribute("viewBox")||"0 0 900 560";
+  clone.setAttribute("viewBox",vb);
+  clone.removeAttribute("style");
+  return new XMLSerializer().serializeToString(clone);
+}
+function snapshotChart2Svg(){
+  const src=document.getElementById("chart2");
   if(!src)return"";
   const clone=src.cloneNode(true);
   clone.querySelectorAll(".hit").forEach(n=>n.remove());
@@ -644,6 +739,7 @@ function buildReportHTML(opts){
   const showTable=opts.table!==false;
   const showDetail=opts.detail!==false;
   const svg=showChart?snapshotChartSvg():"";
+  const svg2=showChart&&chart2.open?snapshotChart2Svg():"";
   const subjectPlace=[s.subdistrict,s.district,s.city].filter(Boolean).join(", ")||"—";
   const subjectFacts=[
     ["Property type",s.propertyType?TYPES[s.propertyType]||s.propertyType:"—"],
@@ -718,6 +814,9 @@ function buildReportHTML(opts){
   const chartBlock=showChart&&svg?`<h2>Where the property stands</h2>
     <p class="sub">Each point is a reviewed listing; the gold ring is the subject property at the advised midpoint. The chart reflects the current view in the app.</p>
     <div class="chartbox">${svg}</div>`:"";
+  const chart2Block=showChart&&svg2?`<h2>${chart2.tab==="building"?"Building area vs land area":"Price per m² vs land area"}</h2>
+    <p class="sub">${chart2.tab==="building"?"Is the building density normal for the plot size?":"Is the implied asking rate per square metre in line with comparables at similar land sizes?"}</p>
+    <div class="chartbox">${svg2}</div>`:"";
   const tableBlock=showTable&&used.length?`<h2>Comparable listings used (${used.length})</h2>
     <table><thead><tr><th>Listing</th><th>Type</th><th>Location</th><th>LT m²</th><th>LB m²</th><th>KT</th><th>KM</th><th>Access</th><th>Asking price</th></tr></thead>
     <tbody>${tableRows}</tbody></table>`:`<h2>Comparable listings used</h2><p class="sub">No specific comparables were attributed by the model for this estimate.</p>`;
@@ -755,6 +854,7 @@ function buildReportHTML(opts){
     </div>
   </div>
   ${chartBlock}
+  ${chart2Block}
   ${tableBlock}
   ${detailBlock}
   <div class="disclaimer">Asking-price listings only — not confirmed transactions. The estimate is an asking-price advisory, not a deal-price forecast, and does not account for condition, certificate, or access factors beyond what was supplied. Verify all details and apply agent judgment before sharing with a client.</div>

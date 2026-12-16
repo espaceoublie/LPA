@@ -117,36 +117,36 @@ const SUBJECT_ID="__subject__";
 function read(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}function save(){localStorage.setItem(STORE,JSON.stringify(comps));render()}
 function money(v){return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(v)||0)}
 function fmt(v){return v==null||v===""?"—":new Intl.NumberFormat("id-ID").format(v)}
-/* two-significant-figure rupiah formatter for derived numbers */
+/* three-significant-figure rupiah formatter for derived numbers */
 function sig2Rp(v){
   v=Number(v)||0;
   if(v<0)return"-"+sig2Rp(-v);
   if(v===0)return"Rp 0";
   const digits=Math.floor(Math.log10(v))+1;
-  const shift=digits-2;
+  const shift=digits-3;
   let pow=1;
   for(let i=0;i<shift;i++)pow*=10;
   const rounded=Math.round(v/pow)*pow;
   const abs=rounded;
-  if(abs>=1e12){const x=abs/1e12;return "Rp "+(x>=10?x.toFixed(0):x.toFixed(1).replace(/\.?0+$/,""))+" T"}
-  if(abs>=1e9){const x=abs/1e9;return "Rp "+(x>=10?x.toFixed(0):x.toFixed(1).replace(/\.?0+$/,""))+" M"}
-  if(abs>=1e6){const x=abs/1e6;return "Rp "+(x>=100?x.toFixed(0):x.toFixed(1).replace(/\.?0+$/,""))+" jt"}
-  if(abs>=1e3){const x=abs/1e3;return "Rp "+(x>=100?x.toFixed(0):x.toFixed(1).replace(/\.?0+$/,""))+" rb"}
+  if(abs>=1e12){const x=abs/1e12;return "Rp "+x.toFixed(x>=100?0:x>=10?1:2).replace(/\.?0+$/,"")+" T"}
+  if(abs>=1e9){const x=abs/1e9;return "Rp "+x.toFixed(x>=100?0:x>=10?1:2).replace(/\.?0+$/,"")+" M"}
+  if(abs>=1e6){const x=abs/1e6;return "Rp "+x.toFixed(x>=100?0:x>=10?1:2).replace(/\.?0+$/,"")+" jt"}
+  if(abs>=1e3){const x=abs/1e3;return "Rp "+x.toFixed(x>=100?0:x>=10?1:2).replace(/\.?0+$/,"")+" rb"}
   return "Rp "+Math.round(abs);
 }
-/* compact currency without "Rp" prefix, used in chart footers */
+/* compact currency without "Rp" prefix, used in chart footers (3 significant figures) */
 function sig2(v){
   v=Number(v)||0;
   if(v===0)return"0";
   const digits=Math.floor(Math.log10(Math.abs(v)))+1;
-  const shift=digits-2;
+  const shift=digits-3;
   let pow=1;
   for(let i=0;i<shift;i++)pow*=10;
   const rounded=Math.round(v/pow)*pow;
   const abs=Math.abs(rounded);
-  if(abs>=1e12){const x=abs/1e12;return (x>=10?x.toFixed(0):x.toFixed(1).replace(/\.?0+$/,""))+" T"}
-  if(abs>=1e9){const x=abs/1e9;return (x>=10?x.toFixed(0):x.toFixed(1).replace(/\.?0+$/,""))+" M"}
-  if(abs>=1e6){const x=abs/1e6;return (x>=100?x.toFixed(0):x.toFixed(1).replace(/\.?0+$/,""))+" jt"}
+  if(abs>=1e12){const x=abs/1e12;return x.toFixed(x>=100?0:x>=10?1:2).replace(/\.?0+$/,"")+" T"}
+  if(abs>=1e9){const x=abs/1e9;return x.toFixed(x>=100?0:x>=10?1:2).replace(/\.?0+$/,"")+" M"}
+  if(abs>=1e6){const x=abs/1e6;return x.toFixed(x>=100?0:x>=10?1:2).replace(/\.?0+$/,"")+" jt"}
   if(abs>=1e3){return Math.round(abs/1e3)+" rb"}
   return String(Math.round(abs));
 }

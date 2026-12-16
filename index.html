@@ -16,6 +16,87 @@
 #chart .trend-power{fill:none;stroke:#315f69;stroke-width:1.8;opacity:.85}
 #chart .trend-linear{fill:none;stroke:#c78239;stroke-width:1.4;stroke-dasharray:5 4;opacity:.8}
 #chart .trend-logx{fill:none;stroke:#8a5a9e;stroke-width:1.2;stroke-dasharray:2 4;opacity:.7}
+#chart .trend-neutral{stroke:#8a9590;opacity:.65;stroke-width:1.4}
+#chart .trend-neutral.trend-linear{stroke-dasharray:5 4}
+#chart .trend-neutral.trend-logx{stroke-dasharray:2 4}
+.chartctl label.curve{opacity:.55;text-decoration:line-through}
+.chartctl label.curve.on{opacity:1;text-decoration:none}
+.curvekey{padding:0 14px 10px;background:white;font-size:10px;color:#87918c}
+.legend{display:flex;gap:16px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);background:white;font-size:10.5px;color:#5e6d67}
+.legend label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;padding:3px 4px;border-radius:5px}
+.legend label:hover{background:#f2f5f2}
+.legend input{margin:0;accent-color:var(--blue)}
+.swatch{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+.chartctl{display:flex;gap:8px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);background:white;flex-wrap:wrap}
+.chartctl label{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;color:#71807c;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.chartctl select{height:30px;font-size:10.5px;padding:3px 8px;border:1px solid var(--line);border-radius:5px;background:white}
+.chartctl .btn{min-height:30px;padding:0 10px;font-size:10.5px}
+.chartctl .spacer{flex:1}
+.axisnotes{padding:9px 14px 11px;font-size:10px;color:#87918c;background:white;border-top:1px solid var(--line)}
+.axisnotes b{color:#5e6d67;font-weight:700}
+.reportbtn{margin-top:14px;width:100%;justify-content:center}
+.modal{position:fixed;inset:0;background:#172b2a66;display:none;place-items:center;padding:20px;z-index:6}
+.modal.open{display:grid}
+.modal .card2{width:min(560px,100%);max-height:92vh;overflow:auto;padding:20px;background:white;border-radius:10px;box-shadow:0 20px 50px rgba(20,40,35,.25)}
+.modal h2{font:500 22px Georgia,serif;margin:4px 0 10px}
+.modal label{display:block;margin:12px 0 4px;font-weight:600;font-size:11px;color:#4e5c56}
+.modal textarea{width:100%;min-height:100px;resize:vertical;border:1px solid var(--line);border-radius:5px;padding:8px;font:12px/1.6 ui-monospace,monospace;background:#fbfcfa}
+.modal .chk{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:11px;color:#4e5c56}
+.modal .chk input{margin:0;accent-color:var(--blue)}
+.modal .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.tip{position:fixed;z-index:20;pointer-events:none;background:#ffffff;border:1px solid #d8e0d8;border-radius:8px;box-shadow:0 10px 28px rgba(30,50,45,.16);padding:9px 11px;font-size:11px;color:#26332f;max-width:260px;line-height:1.45}
+.tip .h{font-weight:700;font-size:11px;margin-bottom:4px;color:#2d5d50;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.tip .h span:last-child{font-weight:700;color:#315f69}
+.tip .r{display:flex;justify-content:space-between;gap:10px;font-size:10.5px;color:#5e6d67}
+.tip .r b{font-weight:600;color:#26332f}
+.tip .m{color:#87918c;font-size:10px;margin-top:4px}
+.detailpanel{margin-top:12px;border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
+.detailpanel .dh{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#f4f7f3;border-bottom:1px solid var(--line)}
+.detailpanel .dh b{flex:1;font-size:13px;color:#2d5d50}
+.detailpanel .dh button{border:0;background:none;color:#71807c;font-size:16px;padding:0 4px;cursor:pointer}
+.detailgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 18px;padding:12px 14px;font-size:11.5px}
+.detailgrid .it{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #edf0eb;padding:4px 0}
+.detailgrid .it span:first-child{color:#71807c}
+.detailgrid .it span:last-child{font-weight:600;color:#26332f;text-align:right}
+.detailgrid .wide{grid-column:1/-1}
+.detailgrid .wide .it{flex-direction:column;align-items:flex-start;gap:2px}
+.detailgrid .wide .it span:last-child{text-align:left;font-weight:400;white-space:pre-wrap}
+.charttoggle{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.charttoggle .btn{min-height:28px;padding:0 10px;font-size:10px}
+.chart2panel{background:#fff;border:1px solid var(--line);border-radius:7px;padding:18px;margin-bottom:15px;box-shadow:0 4px 18px #20342e08;display:none}
+.chart2panel.open{display:block}
+.chart2panel h3{font:500 20px Georgia,serif;margin:6px 0 4px}
+.subtabs{display:flex;gap:8px;margin-top:4px}
+.subtabs button{height:28px;padding:0 10px;font-size:10px;border:1px solid var(--line);border-radius:5px;background:#fff;color:#63736d;font-weight:700}
+.subtabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+#chart2{display:block;width:100%;height:auto;aspect-ratio:16/10;min-height:340px;cursor:grab;touch-action:none;background:#ffffff;user-select:none}
+#chart2 text{font-family:Inter,system-ui,sans-serif;pointer-events:none}
+#chart2 .pt{cursor:pointer}
+#chart2 .hit{fill:transparent;cursor:pointer}
+#chart2 .trend{fill:none;stroke:#315f69;stroke-width:1.6;stroke-dasharray:5 4;opacity:.75}
+.axisnotes2{padding:9px 14px 11px;font-size:10px;color:#87918c;background:white;border-top:1px solid var(--line)}
+.subjedit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.subjedit .field input,.subjedit .field select{height:30px;font-size:10.5px}
+@media(max-width:700px){.shell{padding:0 15px}.top{height:60px}.hero{display:block;padding:26px 0 20px}.warning{max-width:none;margin-top:14px}.tabs{gap:14px}.tabs button{font-size:10px}.local{font-size:8px}.panel{padding:15px}.row{align-items:stretch}.row .btn{white-space:nowrap}.grid{grid-template-columns:1fr}.edit{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{padding-left:0;gap:8px}.loc{padding-left:0}.footer{display:block;line-height:2}.footer span{display:block}.sectiontop{align-items:start;gap:8px;flex-wrap:wrap}.sectiontop .btn{min-height:30px;padding:0 8px;font-size:9px}.legend{gap:10px;font-size:9.5px}.chartpanel{padding:14px}#chart{min-height:320px}.detailgrid{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 12px}.detailpanel .dh{padding:8px 12px}.tip{max-width:220px}.chart2panel{padding:14px}#chart2{min-height:300px}.subjedit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+=======
+
+index.html
+<<<<<<< SEARCH
+function fitLogX(points){return fitLogXImpl(points)}
+function fitLogXLegacy(points){
+  const xs=[],ys=[];
+  for(const p of points){const x=Number(p.x),y=Number(p.y);if(x>0&&isFinite(x)&&isFinite(y)){xs.push(Math.log(x));ys.push(y)}}
+  if(xs.length<2)return null;
+  const n=xs.length;let sx=0,sy=0,sxx=0,sxy=0;
+  for(let i=0;i<n;i++){sx+=xs[i];sy+=ys[i];sxx+=xs[i]*xs[i];sxy+=xs[i]*ys[i]}
+  const den=n*sxx-sx*sx;if(Math.abs(den)<1e-9)return null;
+  const b=(n*sxy-sx*sy)/den,a=(sy-b*sx)/n;
+  let ssTot=0,ssRes=0;const my=sy/n;
+  for(let i=0;i<n;i++){const fit=a+b*xs[i];ssTot+=(ys[i]-my)**2;ssRes+=(ys[i]-fit)**2}
+  const r2=ssTot>0?1-ssRes/ssTot:0;
+  return{a,b,r2,n,fn:x=>x>0?a+b*Math.log(x):NaN,label:`y=${sig2(a)}+${sig2(b)}·ln(x)`}
+}
+=======
 .legend{display:flex;gap:16px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);background:white;font-size:10.5px;color:#5e6d67}
 .legend label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;padding:3px 4px;border-radius:5px}
 .legend label:hover{background:#f2f5f2}
@@ -111,6 +192,7 @@ const COND_MODS={"new":1.08,"good":1.00,"fair":0.92,"renovation needed":0.80};
 let comps=read(STORE,[]), lastResult=null, sortMode="new", subjectFields=null;
 const settings=Object.assign({buildingCostPerSqm:4500000,marginPct:10,bandPct:8,minComps:3},read("listing-advisor.settings.v1",{}));
 const chart={view:null,xMetric:"land",yMetric:"price",colorMetric:"rooms",showPower:true,showLinear:true,showLogX:false,visible:{price:true,land:true,building:true,rooms:true,baths:true}};
+const DEFAULT_TREND={power:true,linear:true,logx:false};
 const chart2={open:false,tab:"building",view:null};
 const SUBJECT_ID="__subject__";
 function read(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}function save(){localStorage.setItem(STORE,JSON.stringify(comps));render()}
@@ -170,11 +252,6 @@ function sortedList(arr){
   }
   return a;
 }
-function render(){document.getElementById("count").textContent=comps.length;document.getElementById("count2").textContent=comps.length;document.getElementById("compReady").textContent=`${comps.length} priced listing${comps.length===1?"":"s"} in your local library`;const q=document.getElementById("search").value.toLowerCase();const filtered=sortedList(comps.filter(c=>`${c.title} ${loc(c)} ${c.propertyType}`.toLowerCase().includes(q)));const list=document.getElementById("list");
-list.innerHTML=filtered.length?filtered.map((c)=>`<article class="card" data-id="${esc(c.id)}"><div class="cardtop"><input class="title" data-key="title" value="${esc(c.title)}"><span class="price">${money(c.askingPrice)}</span><button class="remove" data-action="remove" title="Remove">×</button></div><div class="loc">⌖ ${esc(loc(c))}</div><div class="facts"><span class="chip">${esc(TYPES[c.propertyType]||"Property")}</span><span>LT ${fmt(c.landAreaSqm)} m²</span><span>LB ${fmt(c.buildingAreaSqm)} m²</span><span>${fmt(c.bedrooms)} KT</span><span>${fmt(c.bathrooms)} KM</span></div><details class="details"><summary>Review / edit extracted details</summary><div class="edit">${field("Type","propertyType",c.propertyType,"",Object.entries(TYPES))}${field("Asking price IDR","askingPrice",c.askingPrice,"number")}${field("City / regency","city",c.city)}${field("District","district",c.district)}${field("Kelurahan","subdistrict",c.subdistrict)}${field("Land area m²","landAreaSqm",c.landAreaSqm,"number")}${field("Building area m²","buildingAreaSqm",c.buildingAreaSqm,"number")}${field("Bedrooms","bedrooms",c.bedrooms,"number")}${field("Bathrooms","bathrooms",c.bathrooms,"number")}${field("Floors","floors",c.floors,"number")}${field("Road access","roadAccess",c.roadAccess)}${field("Condition","condition",c.condition)}${field("Certificate","certificate",c.certificate)}</div><div class="muted" style="padding:0 12px 10px">Edits save automatically in this browser.</div></details></article>`).join(""):`<div class="empty">${comps.length?"No matches. Try another search.":"Paste sale listings above to start a comparable set. No sample prices are preloaded."}</div>`;
-document.getElementById("next").style.display=comps.length?"flex":"none";
-list.querySelectorAll("[data-id]").forEach(card=>{const id=card.dataset.id;card.querySelector("[data-action=remove]").onclick=()=>{comps=comps.filter(c=>c.id!==id);save()};card.querySelectorAll("[data-key]").forEach(el=>el.addEventListener("change",()=>{const c=comps.find(x=>x.id===id);if(!c)return;let v=el.value;if(el.type==="number")v=v===""?null:Number(v);c[el.dataset.key]=v;save()}))});}
-document.getElementById("sort").onchange=e=>{sortMode=e.target.value;render()};
 function requiredKey(){const key=localStorage.getItem(KEY);if(!key){document.getElementById("keybox").classList.add("open");throw Error("Add your DeepSeek key first using the button at the top.")}return key}
 async function deepseek(messages,max=5000){const key=requiredKey();const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+key},body:JSON.stringify({model:"deepseek-chat",temperature:.1,max_tokens:max,response_format:{type:"json_object"},messages})});if(!r.ok){if(r.status===401||r.status===403)throw Error("DeepSeek rejected the key. Re-enter it in DeepSeek key settings.");throw Error(`DeepSeek request failed (HTTP ${r.status}).`)}const d=await r.json();const text=d.choices?.[0]?.message?.content;if(!text)throw Error("DeepSeek returned an empty response.");return JSON.parse(text.replace(/^```json\s*/i,"").replace(/\s*```$/,""))}
 function splitText(s,max=11000){const paras=s.split(/\n\s*\n+/).map(x=>x.trim()).filter(Boolean),out=[];let cur="";for(let p of paras){while(p.length>max){if(cur){out.push(cur);cur=""}let cut=p.lastIndexOf("\n",max);if(cut<max*.55)cut=p.lastIndexOf(" ",max);if(cut<max*.55)cut=max;out.push(p.slice(0,cut));p=p.slice(cut).trim()}if((cur?cur.length+2:0)+p.length>max){if(cur)out.push(cur);cur=""}cur=cur?cur+"\n\n"+p:p}if(cur)out.push(cur);return out}
@@ -184,6 +261,7 @@ document.getElementById("extract").onclick=async e=>{const button=e.currentTarge
 document.getElementById("settings").onclick=()=>{document.getElementById("apikey").value=localStorage.getItem(KEY)||"";document.getElementById("keybox").classList.add("open")};document.getElementById("cancelKey").onclick=()=>document.getElementById("keybox").classList.remove("open");document.getElementById("saveKey").onclick=()=>{const k=document.getElementById("apikey").value.trim();if(!k){localStorage.removeItem(KEY);toast("API key removed from this browser.")}else{localStorage.setItem(KEY,k);toast("DeepSeek key saved in this browser.")}document.getElementById("keybox").classList.remove("open")};document.getElementById("keybox").onclick=e=>{if(e.target.id==="keybox")e.currentTarget.classList.remove("open")};
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));function showTab(id){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===id));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id))}
 document.getElementById("goEstimate").onclick=()=>showTab("estimate");document.getElementById("searchBtn").onclick=()=>{const s=document.getElementById("search");s.style.display=s.style.display==="none"?"block":"none";s.focus()};document.getElementById("search").oninput=render;document.getElementById("export").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(comps,null,2)],{type:"application/json"}));a.download="listing-advisor-comparables.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};document.getElementById("clear").onclick=()=>{if(comps.length&&confirm("Clear all comparable data saved in this browser?")){comps=[];lastResult=null;save()}};
+document.getElementById("sort").onchange=e=>{sortMode=e.target.value;render()};
 
 const NS="http://www.w3.org/2000/svg";
 function metricValue(metric,item){const m=METRICS[metric];return m?Number(m.get(item))||0:0}
@@ -200,7 +278,8 @@ function zoomAt(factor,anchorFracX,anchorFracY){const b=dataBounds(chart.xMetric
 function colorFor(ck,b,it){if(it.__subject)return COLORS.subject;const t=Math.max(0,Math.min(1,(metricValue(ck,it)-b.cLo)/(b.cHi-b.cLo||1)));return `hsl(${200-160*t} 45% ${50-12*t}%)`}
 
 /* ---------- Fits: log-X, power law (log-log), linear ---------- */
-function fitLogX(points){
+function fitLogX(points){return fitLogXImpl(points)}
+function fitLogXImpl(points){
   const xs=[],ys=[];
   for(const p of points){const x=Number(p.x),y=Number(p.y);if(x>0&&isFinite(x)&&isFinite(y)){xs.push(Math.log(x));ys.push(y)}}
   if(xs.length<2)return null;
@@ -211,7 +290,7 @@ function fitLogX(points){
   let ssTot=0,ssRes=0;const my=sy/n;
   for(let i=0;i<n;i++){const fit=a+b*xs[i];ssTot+=(ys[i]-my)**2;ssRes+=(ys[i]-fit)**2}
   const r2=ssTot>0?1-ssRes/ssTot:0;
-  return{a,b,r2,n,fn:x=>a+b*Math.log(Math.max(x,1e-9)),label:`y=${sig2(a)}+${sig2(b)}·ln(x)`}
+  return{a,b,r2,n,fn:x=>x>0?a+b*Math.log(x):NaN,label:`y=${sig2(a)}+${sig2(b)}·ln(x)`}
 }
 function fitPower(points){
   const xs=[],ys=[];
@@ -229,7 +308,7 @@ function fitPower(points){
   let ssTot=0,ssRes=0;const my=points.reduce((s,p)=>s+(Number(p.y)||0),0)/points.length;
   for(const p of points){const y=Number(p.y)||0;if(!(p.x>0)||y<=0)continue;const fit=a*Math.pow(p.x,b);ssTot+=(y-my)**2;ssRes+=(y-fit)**2}
   const r2=ssTot>0?1-ssRes/ssTot:0;
-  return{a,b,r2,r2log,n,fn:x=>a*Math.pow(Math.max(x,1e-9),b),label:`y=${sig2(a)}·x^${b.toFixed(2)}`}
+  return{a,b,r2,r2log,n,fn:x=>x>0?a*Math.pow(x,b):NaN,label:`y=${sig2(a)}·x^${b.toFixed(2)}`}
 }
 function fitLinear(points){
   const xs=[],ys=[];
@@ -260,7 +339,7 @@ function deterministicEstimate(subject){
   const pts=usable.map(c=>({x:Number(c.landAreaSqm),y:Number(c.askingPrice)}));
   const power=fitPower(pts);
   const linear=fitLinear(pts);
-  const logx=fitLogX(pts);
+  const logx=fitLogXImpl(pts);
   if(!power)return{ok:false,reason:"Could not fit the power-law model on these comparables."};
   const landPredicted=power.fn(sLand);
   const compBuilds=usable.map(c=>Number(c.buildingAreaSqm)||0).filter(v=>v>0);
@@ -320,38 +399,11 @@ function renderChart(){
   for(const t of yt.ticks){const y=yToPx(t);if(y<padT-0.5||y>padT+plotH+0.5)continue;const isZero=Math.abs(t)<1e-9;g.append(el("line",{x1:padL,y1:y,x2:padL+plotW,y2:y,stroke:isZero?"#b9c5bd":"#eef1ec","stroke-width":isZero?1.3:1}));g.append(el("line",{x1:padL-4,y1:y,x2:padL,y2:y,stroke:"#c3cec5","stroke-width":1}));g.append(el("text",{x:padL-8,y:y+3.5,"text-anchor":"end",fill:isZero?"#5e6d67":"#87918c","font-size":"10.5"},METRICS[yk].tick(t)))}
   const items=allItems();
   const pts=items.map(it=>{const xv=metricValue(xk,it),yv=metricValue(yk,it);return{...it,color:colorFor(ck,b,it),sx:xToPx(xv),sy:yToPx(yv),inView:xv>=axLo&&xv<=axHi&&yv>=ayLo&&yv<=ayHi}}).sort((a,b2)=>a.sy-b2.sy);
-  /* Trend curves: computed on the points visible in the current view */
-  let drawnNotes=[];
-  if(xk==="land"&&yk==="price"){
-    const fitPts=pts.filter(p=>p.inView).map(p=>({x:metricValue(xk,p),y:metricValue(yk,p)}));
-    const drawCurve=(fit,cls,steps)=>{
-      if(!fit)return;
-      let d="";const lx0=Math.log(Math.max(axLo,1e-9)),lx1=Math.log(Math.max(axHi,1e-9));
-      for(let i=0;i<=steps;i++){
-        const t=i/steps;
-        let x;
-        if(cls==="trend-linear")x=axLo+(axHi-axLo)*t;
-        else x=Math.exp(lx0+(lx1-lx0)*t);
-        const y=fit.fn(x);
-        const px=xToPx(x),py=yToPx(y);
-        if(py<padT-200||py>padT+plotH+200)continue;
-        d+=(d?"L":"M")+px.toFixed(1)+","+py.toFixed(1);
-      }
-      if(d)g.append(el("path",{class:cls,d}));
-    };
-    if(chart.showLogX){
-      const f=fitLogX(fitPts);
-      if(f){drawCurve(f,"trend-logx",80);drawnNotes.push(`log-X R² ${f.r2.toFixed(2)}`)}
-    }
-    if(chart.showLinear){
-      const f=fitLinear(fitPts);
-      if(f){drawCurve(f,"trend-linear",60);drawnNotes.push(`linear R² ${f.r2.toFixed(2)}`)}
-    }
-    if(chart.showPower){
-      const f=fitPower(fitPts);
-      if(f){drawCurve(f,"trend-power",90);drawnNotes.push(`power R² ${f.r2.toFixed(2)}`)}
-    }
-  }
+  /* Trend curves: computed on the points visible in the current view, for any numeric axis pair */
+  const trend=drawTrends({g,pts,xk,yk,axLo,axHi,ayLo,ayHi,padL,padT,plotW,plotH,xToPx,yToPx});
+  const drawnNotes=trend.drawn;
+  paintCurveKey(trend.state);
+  updateAxisNotes();
   for(const p of pts){if(!p.inView)continue;const isSubject=!!p.__subject;const r=isSubject?8:5;const wrap=el("g",{class:"pt",tabindex:"0",role:"button","aria-label":isSubject?"Subject property":(p.title||"Comparable")});wrap.dataset.pid=String(p.id||"");if(isSubject){wrap.append(el("circle",{cx:p.sx,cy:p.sy,r:13,fill:"none",stroke:"rgba(224,161,0,.30)","stroke-width":2}));wrap.append(el("circle",{cx:p.sx,cy:p.sy,r,fill:p.color,stroke:"#7a5a00","stroke-width":"2.5"}))}else{wrap.append(el("circle",{cx:p.sx,cy:p.sy,r,fill:p.color,stroke:"#ffffff","stroke-width":1,opacity:"0.88"}))}wrap.append(el("circle",{class:"hit",cx:p.sx,cy:p.sy,r:12,fill:"transparent"}));g.append(wrap)}
   const subj=pts.find(p=>p.__subject&&p.inView);
   if(subj){const tx=subj.sx+16,ty=subj.sy+4,tw=58;g.append(el("rect",{x:tx-6,y:ty-13,width:tw,height:19,rx:4,fill:"rgba(255,255,255,.94)",stroke:"#e6d8ae","stroke-width":1}));g.append(el("text",{x:tx,y:ty,fill:"#7a5a00","font-size":"11","font-weight":"700"},"Subject"))}
@@ -363,6 +415,101 @@ function renderChart(){
   g.append(el("text",{x:padL,y:h-8,fill:"#87918c","font-size":"10"},note));
   g.append(el("text",{x:padL+plotW,y:padT-5,"text-anchor":"end",fill:"#87918c","font-size":"10"},`colour: ${METRICS[ck].label}`));
   host.querySelectorAll(".pt").forEach(node=>{const pid=node.dataset.pid;const item=items.find(x=>String(x.id||"")===pid);if(!item)return;node.addEventListener("pointerenter",e=>showTip(item,e));node.addEventListener("pointermove",positionTip);node.addEventListener("pointerleave",hideTip);node.addEventListener("focus",()=>showTip(item,null,node));node.addEventListener("blur",hideTip);node.addEventListener("click",e=>{e.stopPropagation();openDetail(item)});node.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openDetail(item)}})});
+}
+
+/* ---------- Trend overlays (plot-only; never used by the estimator) ---------- */
+function drawTrends(o){
+  const {g,pts,xk,yk,axLo,axHi,ayLo,ayHi,padL,padT,plotW,plotH,xToPx,yToPx}=o;
+  const fitPts=pts.filter(p=>p.inView).map(p=>({x:metricValue(xk,p),y:metricValue(yk,p)}));
+  const state={power:{on:!!chart.showPower,ok:false,note:""},linear:{on:!!chart.showLinear,ok:false,note:""},logx:{on:!!chart.showLogX,ok:false,note:""}};
+  const drawn=[];
+  const xs=fitPts.map(p=>p.x),ys=fitPts.map(p=>p.y);
+  const n=fitPts.length;
+  const xMin=xs.length?Math.min(...xs):NaN,yMin=ys.length?Math.min(...ys):NaN,yMax=ys.length?Math.max(...ys):NaN;
+  const xFlat=n>=1&&Math.max(...xs)===Math.min(...xs);
+  const yFlat=n>=1&&yMax===yMin;
+  const hasNaNX=xs.some(v=>!isFinite(v)),hasNaNY=ys.some(v=>!isFinite(v));
+  const isModelPair=xk==="land"&&yk==="price";
+  const curveClass=(kind,fit)=>`trend-${kind}`+(isModelPair?"":" trend-neutral");
+  const drawCurve=(fit,kind,steps,logDomain)=>{
+    let d="";
+    if(logDomain){
+      if(!(axLo>0))return"";
+      const lx0=Math.log(axLo),lx1=Math.log(axHi);
+      for(let i=0;i<=steps;i++){
+        const t=i/steps,x=Math.exp(lx0+(lx1-lx0)*t),y=fit.fn(x);
+        if(!isFinite(x)||!isFinite(y))continue;
+        const px=xToPx(x),py=yToPx(y);
+        if(py<padT-200||py>padT+plotH+200)continue;
+        d+=(d?"L":"M")+px.toFixed(1)+","+py.toFixed(1);
+      }
+    }else{
+      for(let i=0;i<=steps;i++){
+        const x=axLo+(axHi-axLo)*i/steps,y=fit.fn(x);
+        if(!isFinite(y))continue;
+        const px=xToPx(x),py=yToPx(y);
+        if(py<padT-200||py>padT+plotH+200)continue;
+        d+=(d?"L":"M")+px.toFixed(1)+","+py.toFixed(1);
+      }
+    }
+    if(!d)return"";
+    g.append(el("path",{class:curveClass(kind,fit),d}));
+    return d;
+  };
+  /* linear needs only two distinct x values */
+  if(chart.showLinear){
+    const st=state.linear;
+    if(n<3)st.note="needs 3+ points";
+    else if(hasNaNX||hasNaNY)st.note="non-numeric data";
+    else if(xFlat||yFlat)st.note="no variation";
+    else{
+      const f=fitLinear(fitPts);
+      if(f&&drawCurve(f,"linear",60,false)){st.ok=true;drawn.push(`linear R² ${f.r2.toFixed(2)}`)}
+      else st.note="fit failed";
+    }
+  }
+  const positive=(kind,domainName,domainCheck,reason)=>{
+    const st=state[kind];
+    if(n<3)st.note="needs 3+ points";
+    else if(hasNaNX||hasNaNY)st.note="non-numeric data";
+    else if(xFlat||yFlat)st.note="no variation";
+    else if(!domainCheck)st.note=reason;
+    else st.ok=true;
+    return st.ok;
+  };
+  /* power law needs x>0 and y>0 and a positive log-axis start */
+  if(chart.showPower){
+    const xPos=xMin>0,yPos=yMin>0;
+    const ok=positive("power","log-log",xPos&&yPos&&axLo>0&&ayLo>0,!xPos||!yPos?"needs positive values":"log axes reach 0");
+    if(ok){
+      const f=fitPower(fitPts);
+      if(f&&drawCurve(f,"power",90,true))drawn.push(`power R² ${f.r2.toFixed(2)}`);
+      else state.power.note="fit failed";
+    }
+  }
+  /* log-X needs x>0 and a positive axis start */
+  if(chart.showLogX){
+    const xPos=xMin>0;
+    const ok=positive("logx","log-X",xPos&&axLo>0,!xPos?"needs positive X":"axis reaches 0");
+    if(ok){
+      const f=fitLogXImpl(fitPts);
+      if(f&&drawCurve(f,"logx",80,true))drawn.push(`log-X R² ${f.r2.toFixed(2)}`);
+      else state.logx.note="fit failed";
+    }
+  }
+  return{drawn,state,isModelPair};
+}
+function paintCurveKey(state){
+  const key=document.getElementById("curveKey");if(!key)return;
+  const parts=[];
+  for(const [k,name] of[["power","power y=a·x^b"],["linear","linear"],["logx","log-X"]]){
+    const s=state[k];if(!s.on)continue;
+    parts.push(s.ok?`<b style="color:#315f69">${name} ✓</b>`:`<span>${name} — (${s.note})</span>`);
+  }
+  const isModelPair=chart.xMetric==="land"&&chart.yMetric==="price";
+  key.innerHTML=parts.length
+    ? (isModelPair?"Curves drawn from points in view: ":"Illustrative fits for this axis pair (the estimator still uses land → price): ")+parts.join(" · ")
+    : "No trend curves selected.";
 }
 
 /* ---------- Second chart ---------- */
@@ -444,14 +591,15 @@ function buildChartPanel(){
         <label>X <select id="xMetric">${opts(chart.xMetric)}</select></label>
         <label>Y <select id="yMetric">${opts(chart.yMetric)}</select></label>
         <label>Colour <select id="colorMetric">${opts(chart.colorMetric)}</select></label>
-        <label style="gap:4px"><input type="checkbox" id="showPower" ${chart.showPower?"checked":""} style="accent-color:var(--blue)"> power</label>
-        <label style="gap:4px"><input type="checkbox" id="showLinear" ${chart.showLinear?"checked":""} style="accent-color:var(--blue)"> linear</label>
-        <label style="gap:4px"><input type="checkbox" id="showLogX" ${chart.showLogX?"checked":""} style="accent-color:var(--blue)"> log-X</label>
+        <label class="curve on" id="lblPower" style="gap:4px"><input type="checkbox" id="showPower" ${chart.showPower?"checked":""} style="accent-color:var(--blue)"> power</label>
+        <label class="curve on" id="lblLinear" style="gap:4px"><input type="checkbox" id="showLinear" ${chart.showLinear?"checked":""} style="accent-color:var(--blue)"> linear</label>
+        <label class="curve on" id="lblLogX" style="gap:4px"><input type="checkbox" id="showLogX" ${chart.showLogX?"checked":""} style="accent-color:var(--blue)"> log-X</label>
         <span class="spacer"></span>
         <button class="btn" id="zoomOut" title="Zoom out (stops at fit)">−</button>
         <button class="btn" id="zoomIn" title="Zoom in">+</button>
         <button class="btn" id="resetView">Fit</button>
       </div>
+      <div class="curvekey" id="curveKey"></div>
       <div class="axisnotes" id="axisnotes"></div>
     </div>
     <div class="charttoggle">
@@ -466,7 +614,16 @@ function buildChartPanel(){
     <div class="chartwrap"><svg id="chart2" role="img" aria-label="Second relationship"></svg><div class="axisnotes2" id="axisnotes2"></div></div>
   </div>`;
 }
-function paintSwatches(){document.querySelectorAll("[data-swatch]").forEach(e=>{const k=e.dataset.swatch;e.style.background=chart.visible[k]?({price:"#315f69",land:"#c78239",building:"#35785f",rooms:"#8a5a9e",baths:"#a24b4b"}[k]||"#9aa5a0"):"transparent";e.style.border=chart.visible[k]?"":"1.5px solid #c7cfc9"})}
+function paintSwatches(){document.querySelectorAll("[data-swatch]").forEach(e=>{const k=e.dataset.swatch;e.style.background=chart.visible[k]?({price:"#315f69",land:"#c78239",building:"#35785f",rooms:"#8a5a9e",baths:"#a24b4b"}[k]||"#9aa5a0"):"transparent";e.style.border=chart.visible[k]?"":"1.5px solid #c7cfc9"});
+  const isModelPair=chart.xMetric==="land"&&chart.yMetric==="price";
+  for(const [id,k] of[["lblPower","showPower"],["lblLinear","showLinear"],["lblLogX","showLogX"]]){const lb=document.getElementById(id);if(!lb)continue;lb.classList.toggle("on",!!chart[k]);lb.style.opacity=isModelPair?"":"0.85"}
+  const power=document.getElementById("showPower"),logx=document.getElementById("showLogX");
+  const xm=METRICS[chart.xMetric],ym=METRICS[chart.yMetric];
+  const xPos=chart.xMetric!=="price"&&chart.xMetric!=="land"&&chart.xMetric!=="building"?false:true;
+  const yPos=true;
+  if(power)power.title="Power law y=a·x^b: needs positive X and Y values, at least 3 points in view.";
+  if(logx)logx.title="Log X fit y=a+b·ln(x): needs positive X values and at least 3 points in view.";
+}
 function updateAxisNotes(){
   const e=document.getElementById("axisnotes");if(!e)return;
   const off=[chart.xMetric,chart.yMetric,chart.colorMetric].filter(k=>!chart.visible[k]);
@@ -475,9 +632,19 @@ function updateAxisNotes(){
   e.innerHTML=(off.length?`Hidden from the chart (estimate unchanged): <b>${off.map(k=>METRICS[k].label).join(", ")}</b>`:`Toggling a parameter only hides it from the chart; the estimate stays identical.`)+range;
   const e2=document.getElementById("axisnotes2");if(e2)e2.innerHTML="Hover a point for exact values.";
 }
+function render(){
+  document.getElementById("count").textContent=comps.length;
+  document.getElementById("count2").textContent=comps.length;
+  document.getElementById("compReady").textContent=`${comps.length} priced listing${comps.length===1?"":"s"} in your local library`;
+  const q=document.getElementById("search").value.toLowerCase();
+  const filtered=sortedList(comps.filter(c=>`${c.title} ${loc(c)} ${c.propertyType}`.toLowerCase().includes(q)));
+  const list=document.getElementById("list");
+  list.innerHTML=filtered.length?filtered.map((c)=>`<article class="card" data-id="${esc(c.id)}"><div class="cardtop"><input class="title" data-key="title" value="${esc(c.title)}"><span class="price">${money(c.askingPrice)}</span><button class="remove" data-action="remove" title="Remove">×</button></div><div class="loc">⌖ ${esc(loc(c))}</div><div class="facts"><span class="chip">${esc(TYPES[c.propertyType]||"Property")}</span><span>LT ${fmt(c.landAreaSqm)} m²</span><span>LB ${fmt(c.buildingAreaSqm)} m²</span><span>${fmt(c.bedrooms)} KT</span><span>${fmt(c.bathrooms)} KM</span></div><details class="details"><summary>Review / edit extracted details</summary><div class="edit">${field("Type","propertyType",c.propertyType,"",Object.entries(TYPES))}${field("Asking price IDR","askingPrice",c.askingPrice,"number")}${field("City / regency","city",c.city)}${field("District","district",c.district)}${field("Kelurahan","subdistrict",c.subdistrict)}${field("Land area m²","landAreaSqm",c.landAreaSqm,"number")}${field("Building area m²","buildingAreaSqm",c.buildingAreaSqm,"number")}${field("Bedrooms","bedrooms",c.bedrooms,"number")}${field("Bathrooms","bathrooms",c.bathrooms,"number")}${field("Floors","floors",c.floors,"number")}${field("Road access","roadAccess",c.roadAccess)}${field("Condition","condition",c.condition)}${field("Certificate","certificate",c.certificate)}</div><div class="muted" style="padding:0 12px 10px">Edits save automatically in this browser.</div></details></article>`).join(""):`<div class="empty">${comps.length?"No matches. Try another search.":"Paste sale listings above to start a comparable set. No sample prices are preloaded."}</div>`;
+  document.getElementById("next").style.display=comps.length?"flex":"none";
+  list.querySelectorAll("[data-id]").forEach(card=>{const id=card.dataset.id;card.querySelector("[data-action=remove]").onclick=()=>{comps=comps.filter(c=>c.id!==id);save()};card.querySelectorAll("[data-key]").forEach(el=>el.addEventListener("change",()=>{const c=comps.find(x=>x.id===id);if(!c)return;let v=el.value;if(el.type==="number")v=v===""?null:Number(v);c[el.dataset.key]=v;save()}))});
+}
 function wireChart(){
   const svg=document.getElementById("chart");if(!svg)return;
-  paintSwatches();updateAxisNotes();requestAnimationFrame(()=>{renderChart();if(chart2.open)renderChart2()});
   let drag=null;
   svg.addEventListener("pointerdown",e=>{svg.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,view:{...chart.view}};svg.classList.add("drag")});
   svg.addEventListener("pointermove",e=>{if(!drag)return;const rect=svg.getBoundingClientRect();const plotW=Math.max(1,rect.width-64-18),plotH=Math.max(1,rect.height-18-48);const dx=(e.clientX-drag.x)/plotW,dy=(e.clientY-drag.y)/plotH;const vw=drag.view;const spanX=vw.xHi-vw.xLo,spanY=vw.yHi-vw.yLo;const nv={xLo:vw.xLo-dx*spanX,xHi:vw.xHi-dx*spanX,yLo:vw.yLo+dy*spanY,yHi:vw.yHi+dy*spanY};const b=dataBounds(chart.xMetric,chart.yMetric,null);chart.view={...clampView(nv,b,vw.fitSpanX,vw.fitSpanY),xMetric:chart.xMetric,yMetric:chart.yMetric,fitSpanX:vw.fitSpanX,fitSpanY:vw.fitSpanY};renderChart();updateAxisNotes()});
@@ -491,6 +658,7 @@ function wireChart(){
   if(zi)zi.onclick=()=>{zoomAt(1.5,0.5,0.5);renderChart();updateAxisNotes()};
   if(zo)zo.onclick=()=>{zoomAt(1/1.5,0.5,0.5);renderChart();updateAxisNotes()};
   document.getElementById("legend").querySelectorAll("input[data-metric]").forEach(e=>e.addEventListener("change",()=>{chart.visible[e.dataset.metric]=e.checked;paintSwatches();updateAxisNotes();renderChart()}));
+  paintSwatches();
   for(const id of["xMetric","yMetric","colorMetric"]){const s=document.getElementById(id);if(!s)continue;s.addEventListener("change",()=>{chart[id]=s.value;chart.view=null;renderChart();updateAxisNotes()})}
   const sp=document.getElementById("showPower"),sl=document.getElementById("showLinear"),sx=document.getElementById("showLogX");
   if(sp)sp.addEventListener("change",()=>{chart.showPower=sp.checked;renderChart()});
